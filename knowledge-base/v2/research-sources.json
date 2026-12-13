@@ -1,0 +1,136 @@
+[
+  {
+    "id": "R01",
+    "category": "psychological_research",
+    "title": "A Global Measure of Perceived Stress",
+    "authors": ["Sheldon Cohen", "Tom Kamarck", "Robin Mermelstein"],
+    "year": 1983,
+    "doi": "10.2307/2136404",
+    "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/html/pss.html",
+    "supportedConcepts": ["cảm nhận về áp lực", "khả năng kiểm soát chủ quan"],
+    "application": "Tham khảo khái niệm áp lực cảm nhận, tần suất tự báo cáo và cách diễn đạt về yêu cầu cuộc sống.",
+    "limitations": "PSS gốc hỏi về tháng vừa qua; My Bouquet dùng câu chữ tự soạn và khung hai tuần. Không sao chép câu hỏi bị giới hạn, không tính điểm PSS và không tuyên bố thang đo này đã được xác nhận."
+  },
+  {
+    "id": "R02",
+    "category": "psychological_research",
+    "title": "The World Health Organization-Five Well-Being Index (WHO-5)",
+    "authors": ["World Health Organization"],
+    "year": 2024,
+    "url": "https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+    "supportedConcepts": ["trải nghiệm cảm xúc tích cực", "năng lượng chủ quan", "sự thư giãn", "niềm vui hằng ngày"],
+    "application": "Tham khảo các khía cạnh hạnh phúc chủ quan và khung hồi tưởng hai tuần.",
+    "limitations": "WHO-5 gốc có sáu mức đáp ứng và cách tính điểm riêng. My Bouquet dùng năm mức vì thiết kế trò chơi, không tái tạo WHO-5 hoặc điểm số của chỉ số này."
+  },
+  {
+    "id": "R03",
+    "category": "psychological_research",
+    "title": "The Recovery Experience Questionnaire: Development and Validation of a Measure for Assessing Recuperation and Unwinding from Work",
+    "authors": ["Sabine Sonnentag", "Charlotte Fritz"],
+    "year": 2007,
+    "doi": "10.1037/1076-8998.12.3.204",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17638488/",
+    "supportedConcepts": ["tách rời tâm lý khỏi công việc", "thư giãn", "thời gian cá nhân", "phục hồi"],
+    "application": "Tham khảo khái niệm tạm rời trách nhiệm và dành thời gian phục hồi.",
+    "limitations": "Bài báo nghiên cứu phục hồi liên quan đến công việc; các câu hỏi của My Bouquet được viết mới, không phải bản dịch hay thang đo đã xác nhận. Trang PubMed không truy cập được trong lần kiểm tra; thông tin thư mục được đối chiếu qua Crossref."
+  },
+  {
+    "id": "R04",
+    "category": "official_health_guidance",
+    "title": "About Sleep",
+    "authors": ["Centers for Disease Control and Prevention"],
+    "year": 2024,
+    "url": "https://www.cdc.gov/sleep/about/",
+    "supportedConcepts": ["chất lượng giấc ngủ chủ quan", "cảm giác được nghỉ ngơi", "mối liên hệ giữa giấc ngủ và sức khỏe cảm xúc"],
+    "application": "Cung cấp bối cảnh sức khỏe chính thức cho câu hỏi tự cảm nhận sự hồi phục sau khi ngủ.",
+    "limitations": "Thông tin hướng dẫn không biến câu hỏi tự suy ngẫm thành công cụ sàng lọc rối loạn giấc ngủ; ứng dụng không đưa khuyến nghị điều trị."
+  },
+  {
+    "id": "R05",
+    "category": "psychological_research",
+    "title": "A Short Scale for Measuring Loneliness in Large Surveys: Results From Two Population-Based Studies",
+    "authors": ["Mary Elizabeth Hughes", "Linda J. Waite", "Louise C. Hawkley", "John T. Cacioppo"],
+    "year": 2004,
+    "doi": "10.1177/0164027504268574",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2394670/",
+    "supportedConcepts": ["cô đơn chủ quan", "thiếu đồng hành có ý nghĩa", "kết nối cảm xúc"],
+    "application": "Giúp phân biệt cảm nhận cô đơn với số lượng tiếp xúc hoặc cô lập xã hội khách quan.",
+    "limitations": "Bài báo bàn về đo lường trong khảo sát dân số, tập trung vào người lớn tuổi; câu hỏi My Bouquet là nội dung tự soạn và không phải thang đo UCLA."
+  },
+  {
+    "id": "R06",
+    "category": "psychological_research",
+    "title": "The Development and Validation of a Scale to Measure Self-Compassion",
+    "authors": ["Kristin D. Neff"],
+    "year": 2003,
+    "doi": "10.1080/15298860309027",
+    "url": "https://doi.org/10.1080/15298860309027",
+    "supportedConcepts": ["lòng tử tế với bản thân", "tự phán xét", "chấp nhận sự không hoàn hảo"],
+    "application": "Tham khảo khái niệm đối xử với bản thân bằng sự cảm thông khi gặp khó khăn.",
+    "limitations": "Bài báo phát triển một thang đo riêng. Câu hỏi My Bouquet được viết mới, không sao chép mục hỏi và không tính điểm self-compassion."
+  },
+  {
+    "id": "R07",
+    "category": "psychological_research",
+    "title": "The Multidimensional Scale of Perceived Social Support",
+    "authors": ["Gregory D. Zimet", "Nancy W. Dahlem", "Sara G. Zimet", "Gordon K. Farley"],
+    "year": 1988,
+    "doi": "10.1207/s15327752jpa5201_2",
+    "url": "https://doi.org/10.1207/s15327752jpa5201_2",
+    "supportedConcepts": ["cảm nhận có sẵn hỗ trợ tinh thần", "hỗ trợ từ các mối quan hệ có ý nghĩa"],
+    "application": "Tham khảo cảm nhận chủ quan rằng có thể tìm một người để chia sẻ khi gặp khó khăn.",
+    "limitations": "My Bouquet không đo kích thước, chất lượng hoặc nguồn hỗ trợ của mạng lưới xã hội và không tái tạo thang MSPSS."
+  },
+  {
+    "id": "R08",
+    "category": "psychological_research",
+    "title": "An Environmental Approach to Positive Emotion: Flowers",
+    "authors": ["Jeannette Haviland-Jones", "Holly Hale Rosario", "Patricia Wilson", "Terry R. McGuire"],
+    "year": 2005,
+    "doi": "10.1177/147470490500300109",
+    "url": "https://doi.org/10.1177/147470490500300109",
+    "supportedConcepts": ["hoa như một phương tiện gợi cảm xúc tích cực"],
+    "application": "Cung cấp bối cảnh nghiên cứu về phản ứng cảm xúc trước hoa nói chung.",
+    "limitations": "Không chứng minh từng loài hoa tương ứng với một mức cảm xúc cụ thể và không xác nhận hiệu quả của hoa pixel ảo."
+  },
+  {
+    "id": "F01",
+    "category": "flower_symbolism_reference",
+    "title": "Flowers and Their Meanings: The Language of Flowers",
+    "authors": ["Iowa State University Extension and Outreach"],
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers",
+    "supportedConcepts": ["một số ý nghĩa văn hóa được ghi nhận cho từng tên hoa"],
+    "application": "Đối chiếu những liên hệ biểu tượng cụ thể như đỗ quyên, hoa poppy trắng, iris, cẩm chướng, hồng, linh lan và coreopsis.",
+    "limitations": "Nguồn nêu rõ ý nghĩa thay đổi theo nguồn và có thể có nhiều cách hiểu; không xem biểu tượng văn hóa là tác động tâm lý hoặc ý nghĩa phổ quát."
+  },
+  {
+    "id": "F02",
+    "category": "flower_symbolism_reference",
+    "title": "The Language of Flowers: An Index of Flowers and Their Meanings",
+    "authors": ["LuEsther T. Mertz Library, New York Botanical Garden"],
+    "url": "https://libguides.nybg.org/c.php?g=655076&p=4597819",
+    "supportedConcepts": ["lịch sử floriography thế kỷ 19", "tính đa dạng của biểu tượng hoa", "honeysuckle gắn với fidelity trong một danh sách biểu tượng lịch sử"],
+    "application": "Bối cảnh lịch sử và đối chiếu một số nghĩa trong danh sách hoa, trong đó có honeysuckle/fidelity, để phân biệt biểu tượng văn hóa với diễn giải riêng của dự án.",
+    "limitations": "Trang nói đây là một mẫu từ điển lịch sử, không phải quy chuẩn thống nhất cho mọi thời đại hoặc nền văn hóa."
+  },
+  {
+    "id": "F03",
+    "category": "flower_symbolism_reference",
+    "title": "The Language of Flowers – a Lover’s Code",
+    "authors": ["Royal Horticultural Society Libraries Team"],
+    "url": "https://www.rhs.org.uk/education-learning/libraries-at-rhs/articles/the-language-of-flowers",
+    "supportedConcepts": ["lịch sử floriography", "ý nghĩa hoa biến đổi theo tác giả và thời kỳ"],
+    "application": "Dùng để nhấn mạnh tính lịch sử, thay đổi và không phổ quát của ngôn ngữ hoa.",
+    "limitations": "Tư liệu lịch sử về biểu tượng không phải bằng chứng khoa học về ảnh hưởng tâm lý."
+  },
+  {
+    "id": "B01",
+    "category": "botanical_reference",
+    "title": "Nelumbo nucifera",
+    "authors": ["North Carolina State University Extension"],
+    "url": "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/",
+    "supportedConcepts": ["sen là cây thủy sinh mọc ở vùng nước nông", "thân rễ bám trong bùn", "hoa vươn khỏi mặt nước"],
+    "application": "Xác minh đặc điểm sinh trưởng thực vật dùng làm ẩn dụ riêng cho F005.",
+    "limitations": "Đặc điểm thực vật chỉ gợi một ẩn dụ thiết kế, không chứng minh hoa sen có tác động trị liệu hoặc quan hệ với mức căng thẳng."
+  }
+]

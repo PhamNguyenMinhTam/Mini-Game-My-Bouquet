@@ -76,6 +76,10 @@ See the [architecture overview](docs/architecture/PROJECT_STRUCTURE.md), [API co
 
 Backend đọc dữ liệu JSON vào bộ nhớ khi khởi động, không sử dụng database và không lưu tiến trình người chơi.
 
+## Knowledge base nghiên cứu
+
+`knowledge-base/v2/` lưu bản nghiên cứu độc lập gồm 10 câu hỏi tự suy ngẫm, một thang trả lời năm mức, 50 ánh xạ hoa và 50 thông điệp. Đây không phải công cụ lâm sàng và chưa được nối vào gameplay hoặc API hiện tại. Xem [phương pháp](docs/research/RESEARCH_METHODOLOGY.md), [căn cứ câu hỏi](docs/research/QUESTIONNAIRE_EVIDENCE.md), [ánh xạ hoa](docs/research/FLOWER_MAPPING_EVIDENCE.md) và [giới hạn](docs/research/LIMITATIONS.md).
+
 ## Deploy và nộp HW4
 
 Xem [hướng dẫn deploy từng bước](docs/DEPLOYMENT.md). HW4 yêu cầu API Hello World dùng Node.js + Express được deploy trên Render; frontend Vercel là bước riêng để đưa game lên online.
@@ -107,6 +111,9 @@ cd backend
 npm test
 
 cd ../frontend
+npm test
+
+cd ../knowledge-base
 npm test
 ```
 

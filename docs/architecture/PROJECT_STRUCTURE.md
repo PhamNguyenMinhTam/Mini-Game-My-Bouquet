@@ -46,4 +46,8 @@ backend/
 
 The directories reflect implemented responsibilities only; no empty placeholders are required. The existing Vercel configuration remains in `frontend/`, and Render continues to use `backend/` as its root.
 
-Future research, algorithm, database, UI/UX, and deployment documentation can be added under `docs/research/`, `docs/algorithms/`, `docs/database/`, `docs/ui-ux/`, and `docs/deployment/` when those topics have verified project content. Those directories and speculative documents are intentionally not created in this step.
+## Research knowledge base
+
+`knowledge-base/` contains the versioned STEP 02 dataset, its validation and resolution helpers, and focused tests. Its 10-question, 50-flower design is kept separate from the deployed frontend and backend roots; it does not replace the current five-question gameplay or change the API.
+
+Research methods, source evidence, mapping, message design, and limitations are documented under `docs/research/`.

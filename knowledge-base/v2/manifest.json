@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "questionCount": 10,
+  "responseLevelCount": 5,
+  "flowerCount": 50,
+  "messageCount": 50,
+  "locale": "vi-VN",
+  "referencePeriodDays": 14,
+  "clinicalInstrument": false
+}

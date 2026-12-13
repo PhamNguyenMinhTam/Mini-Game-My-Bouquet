@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ACKNOWLEDGEMENT",
+    "order": 1,
+    "title": "Ghi nhận",
+    "questionIds": ["Q01", "Q02"],
+    "purpose": "Ghi nhận áp lực và những trải nghiệm tâm trí người chơi tự báo cáo."
+  },
+  {
+    "id": "RECOVERY",
+    "order": 2,
+    "title": "Nghỉ ngơi và phục hồi",
+    "questionIds": ["Q03", "Q04", "Q08"],
+    "purpose": "Suy ngẫm về nghỉ ngơi, năng lượng và thời gian dành cho bản thân."
+  },
+  {
+    "id": "CONNECTION",
+    "order": 3,
+    "title": "Kết nối",
+    "questionIds": ["Q05", "Q10"],
+    "purpose": "Suy ngẫm về các mối quan hệ có ý nghĩa và sự hỗ trợ tinh thần."
+  },
+  {
+    "id": "PERSPECTIVE",
+    "order": 4,
+    "title": "Góc nhìn",
+    "questionIds": ["Q06", "Q07"],
+    "purpose": "Gợi một góc nhìn dịu dàng về sự không chắc chắn và lòng tự trắc ẩn."
+  },
+  {
+    "id": "ENCOURAGEMENT",
+    "order": 5,
+    "title": "Động viên",
+    "questionIds": ["Q09"],
+    "purpose": "Khép lại phần chính bằng lời động viên nhẹ nhàng."
+  }
+]

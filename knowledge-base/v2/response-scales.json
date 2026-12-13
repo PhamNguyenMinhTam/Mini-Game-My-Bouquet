@@ -1,0 +1,16 @@
+[
+  {
+    "id": "frequency_5",
+    "type": "frequency",
+    "referencePeriodDays": 14,
+    "displayInstruction": "Trong 2 tuần gần đây...",
+    "scoreInterpretation": "Tần suất tự báo cáo để suy ngẫm cá nhân; không phải điểm số lâm sàng.",
+    "levels": [
+      {"value": 0, "responseId": "NEVER", "label": "Không bao giờ"},
+      {"value": 1, "responseId": "RARELY", "label": "Hiếm khi"},
+      {"value": 2, "responseId": "SOMETIMES", "label": "Thỉnh thoảng"},
+      {"value": 3, "responseId": "OFTEN", "label": "Khá thường xuyên"},
+      {"value": 4, "responseId": "VERY_OFTEN", "label": "Rất thường xuyên"}
+    ]
+  }
+]

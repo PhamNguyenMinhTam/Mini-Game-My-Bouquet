@@ -1,0 +1,952 @@
+[
+  {
+    "id": "F001",
+    "questionId": "Q01",
+    "answerValue": 0,
+    "vietnameseName": "Cúc họa mi trắng",
+    "englishName": "Daisy",
+    "botanicalName": "Bellis perennis",
+    "taxonomicRank": "species",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#F4C542",
+    "colorDescription": "White, yellow",
+    "symbolicTheme": "Sự giản dị và những ngày nhẹ nhàng",
+    "mappingRationale": "Ở câu hỏi “Áp lực và quá tải”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự giản dị và những ngày nhẹ nhàng” và lời nhắn mở đầu “Mình mong bạn sẽ giữ được những khoảng trời nhẹ nhõm như thế này.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E001"
+    ],
+    "spriteId": "flower_f001",
+    "messageId": "M001"
+  },
+  {
+    "id": "F002",
+    "questionId": "Q01",
+    "answerValue": 1,
+    "vietnameseName": "Oải hương tím",
+    "englishName": "Lavender",
+    "botanicalName": "Lavandula",
+    "taxonomicRank": "genus",
+    "primaryColor": "#A78BC1",
+    "secondaryColor": "#91A77B",
+    "colorDescription": "Lavender purple, sage green",
+    "symbolicTheme": "Một khoảng lặng",
+    "mappingRationale": "Ở câu hỏi “Áp lực và quá tải”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Một khoảng lặng” và lời nhắn mở đầu “Những áp lực nhỏ đôi khi vẫn ghé qua, nhưng mình mong bạn đừng quên dành cho bản thân một khoảng lặng, dù chỉ là vài phút thật chậm giữa một ngày bận rộn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E002"
+    ],
+    "spriteId": "flower_f002",
+    "messageId": "M002"
+  },
+  {
+    "id": "F003",
+    "questionId": "Q01",
+    "answerValue": 2,
+    "vietnameseName": "Cúc La Mã",
+    "englishName": "Chamomile",
+    "botanicalName": "Matricaria chamomilla",
+    "taxonomicRank": "species",
+    "primaryColor": "#F4EEDB",
+    "secondaryColor": "#E9B949",
+    "colorDescription": "Ivory, golden yellow",
+    "symbolicTheme": "Được nghỉ ngơi",
+    "mappingRationale": "Ở câu hỏi “Áp lực và quá tải”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Được nghỉ ngơi” và lời nhắn mở đầu “Nếu có những hôm mọi thứ bắt đầu trở nên nặng nề, bạn có thể tạm đặt chúng xuống một chút.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E003"
+    ],
+    "spriteId": "flower_f003",
+    "messageId": "M003"
+  },
+  {
+    "id": "F004",
+    "questionId": "Q01",
+    "answerValue": 3,
+    "vietnameseName": "Hoa đỗ quyên hồng",
+    "englishName": "Pink Azalea",
+    "botanicalName": "Rhododendron",
+    "taxonomicRank": "genus",
+    "primaryColor": "#E58FA7",
+    "secondaryColor": "#355E3B",
+    "colorDescription": "Rose pink, deep green",
+    "symbolicTheme": "Chăm sóc chính mình",
+    "mappingRationale": "Ở câu hỏi “Áp lực và quá tải”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Chăm sóc chính mình” và lời nhắn mở đầu “Có lẽ gần đây bạn đã dành rất nhiều sức lực để hoàn thành những điều mình phải làm.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E004"
+    ],
+    "spriteId": "flower_f004",
+    "messageId": "M004"
+  },
+  {
+    "id": "F005",
+    "questionId": "Q01",
+    "answerValue": 4,
+    "vietnameseName": "Sen hồng",
+    "englishName": "Sacred Lotus",
+    "botanicalName": "Nelumbo nucifera",
+    "taxonomicRank": "species",
+    "primaryColor": "#E78CAB",
+    "secondaryColor": "#FFFFFF",
+    "colorDescription": "Pink, white, green",
+    "symbolicTheme": "Sức sống giữa những điều khó khăn",
+    "mappingRationale": "Ở câu hỏi “Áp lực và quá tải”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sức sống giữa những điều khó khăn” và lời nhắn mở đầu “Khi những điều phải gánh vác trở nên quá nhiều, bạn không cần giải quyết tất cả cùng một lúc.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E005"
+    ],
+    "spriteId": "flower_f005",
+    "messageId": "M005"
+  },
+  {
+    "id": "F006",
+    "questionId": "Q02",
+    "answerValue": 0,
+    "vietnameseName": "Hoa chuông xanh",
+    "englishName": "Bluebell",
+    "botanicalName": "Hyacinthoides non-scripta",
+    "taxonomicRank": "species",
+    "primaryColor": "#729BD0",
+    "secondaryColor": "#8063A8",
+    "colorDescription": "Blue, violet",
+    "symbolicTheme": "Sự tĩnh lặng",
+    "mappingRationale": "Ở câu hỏi “Suy nghĩ và lo lắng kéo dài”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự tĩnh lặng” và lời nhắn mở đầu “Mình thích nghĩ rằng những phút giây tâm trí được yên tĩnh giống như tiếng chuông rất khẽ.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E006"
+    ],
+    "spriteId": "flower_f006",
+    "messageId": "M006"
+  },
+  {
+    "id": "F007",
+    "questionId": "Q02",
+    "answerValue": 1,
+    "vietnameseName": "Hoa nhài trắng",
+    "englishName": "Arabian Jasmine",
+    "botanicalName": "Jasminum sambac",
+    "taxonomicRank": "species",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#6C9A6B",
+    "colorDescription": "White, green",
+    "symbolicTheme": "Sự thư thái",
+    "mappingRationale": "Ở câu hỏi “Suy nghĩ và lo lắng kéo dài”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự thư thái” và lời nhắn mở đầu “Thỉnh thoảng, những suy nghĩ vẫn có thể ghé thăm ngay cả lúc bạn muốn nghỉ ngơi.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E007"
+    ],
+    "spriteId": "flower_f007",
+    "messageId": "M007"
+  },
+  {
+    "id": "F008",
+    "questionId": "Q02",
+    "answerValue": 2,
+    "vietnameseName": "Hoa cánh bướm",
+    "englishName": "Cosmos",
+    "botanicalName": "Cosmos bipinnatus",
+    "taxonomicRank": "species",
+    "primaryColor": "#E78CAB",
+    "secondaryColor": "#D4438E",
+    "colorDescription": "Pink, magenta, yellow",
+    "symbolicTheme": "Tìm lại sự cân bằng",
+    "mappingRationale": "Ở câu hỏi “Suy nghĩ và lo lắng kéo dài”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Tìm lại sự cân bằng” và lời nhắn mở đầu “Những điều chưa có lời giải có thể khiến tâm trí bạn trở nên bận rộn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E008"
+    ],
+    "spriteId": "flower_f008",
+    "messageId": "M008"
+  },
+  {
+    "id": "F009",
+    "questionId": "Q02",
+    "answerValue": 3,
+    "vietnameseName": "Diên vĩ tím",
+    "englishName": "Purple Iris",
+    "botanicalName": "Iris",
+    "taxonomicRank": "genus",
+    "primaryColor": "#8063A8",
+    "secondaryColor": "#D6A53D",
+    "colorDescription": "Violet, gold",
+    "symbolicTheme": "Hy vọng và niềm tin",
+    "mappingRationale": "Ở câu hỏi “Suy nghĩ và lo lắng kéo dài”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Hy vọng và niềm tin” và lời nhắn mở đầu “Mình mong bạn vẫn có thể giữ một chút niềm tin, ngay cả khi những suy nghĩ cứ nối tiếp nhau.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E009"
+    ],
+    "spriteId": "flower_f009",
+    "messageId": "M009"
+  },
+  {
+    "id": "F010",
+    "questionId": "Q02",
+    "answerValue": 4,
+    "vietnameseName": "Anh túc trắng",
+    "englishName": "White Poppy",
+    "botanicalName": "Papaver",
+    "taxonomicRank": "genus",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#B5C9A2",
+    "colorDescription": "White, pale green",
+    "symbolicTheme": "Sự an ủi",
+    "mappingRationale": "Ở câu hỏi “Suy nghĩ và lo lắng kéo dài”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự an ủi” và lời nhắn mở đầu “Nếu tâm trí bạn đã phải chạy thật xa và thật lâu, hãy thử cho nó một khoảng nghỉ nhỏ.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E010"
+    ],
+    "spriteId": "flower_f010",
+    "messageId": "M010"
+  },
+  {
+    "id": "F011",
+    "questionId": "Q03",
+    "answerValue": 0,
+    "vietnameseName": "Hướng dương",
+    "englishName": "Sunflower",
+    "botanicalName": "Helianthus annuus",
+    "taxonomicRank": "species",
+    "primaryColor": "#E9B949",
+    "secondaryColor": "#835F42",
+    "colorDescription": "Golden yellow, brown",
+    "symbolicTheme": "Ánh sáng và sức sống",
+    "mappingRationale": "Ở câu hỏi “Năng lượng tinh thần”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Ánh sáng và sức sống” và lời nhắn mở đầu “Mình vui khi biết rằng bạn vẫn còn năng lượng để tận hưởng những điều mình muốn làm.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E011"
+    ],
+    "spriteId": "flower_f011",
+    "messageId": "M011"
+  },
+  {
+    "id": "F012",
+    "questionId": "Q03",
+    "answerValue": 1,
+    "vietnameseName": "Thủy tiên vàng",
+    "englishName": "Daffodil",
+    "botanicalName": "Narcissus",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F4C542",
+    "secondaryColor": "#EF8A3B",
+    "colorDescription": "Yellow, orange",
+    "symbolicTheme": "Một khởi đầu tươi mới",
+    "mappingRationale": "Ở câu hỏi “Năng lượng tinh thần”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Một khởi đầu tươi mới” và lời nhắn mở đầu “Đôi khi năng lượng sẽ vơi đi một chút, như ánh nắng dịu xuống vào cuối ngày.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E012"
+    ],
+    "spriteId": "flower_f012",
+    "messageId": "M012"
+  },
+  {
+    "id": "F013",
+    "questionId": "Q03",
+    "answerValue": 2,
+    "vietnameseName": "Hoa nghệ tây",
+    "englishName": "Crocus",
+    "botanicalName": "Crocus",
+    "taxonomicRank": "genus",
+    "primaryColor": "#8B68AE",
+    "secondaryColor": "#EF8A3B",
+    "colorDescription": "Purple, orange",
+    "symbolicTheme": "Niềm vui nhỏ và sức sống",
+    "mappingRationale": "Ở câu hỏi “Năng lượng tinh thần”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Niềm vui nhỏ và sức sống” và lời nhắn mở đầu “Bạn không cần lúc nào cũng tràn đầy năng lượng.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E013"
+    ],
+    "spriteId": "flower_f013",
+    "messageId": "M013"
+  },
+  {
+    "id": "F014",
+    "questionId": "Q03",
+    "answerValue": 3,
+    "vietnameseName": "Hoa thạch nam trắng",
+    "englishName": "White Heather",
+    "botanicalName": "Erica",
+    "taxonomicRank": "genus",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#6C9A6B",
+    "colorDescription": "White, green",
+    "symbolicTheme": "Sự che chở",
+    "mappingRationale": "Ở câu hỏi “Năng lượng tinh thần”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự che chở” và lời nhắn mở đầu “Nếu bạn thường xuyên cảm thấy cạn sức, mình mong bạn có thể giảm bớt những kỳ vọng không thật sự cần thiết.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E014"
+    ],
+    "spriteId": "flower_f014",
+    "messageId": "M014"
+  },
+  {
+    "id": "F015",
+    "questionId": "Q03",
+    "answerValue": 4,
+    "vietnameseName": "Hoa mộc lan",
+    "englishName": "Magnolia",
+    "botanicalName": "Magnolia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F4EEDB",
+    "secondaryColor": "#E78CAB",
+    "colorDescription": "Ivory, pink",
+    "symbolicTheme": "Phẩm giá và sự trân trọng",
+    "mappingRationale": "Ở câu hỏi “Năng lượng tinh thần”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Phẩm giá và sự trân trọng” và lời nhắn mở đầu “Ngay cả khi hôm nay bạn chỉ có đủ năng lượng để chăm sóc những nhu cầu cơ bản của mình, giá trị của bạn vẫn không thay đổi.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E015"
+    ],
+    "spriteId": "flower_f015",
+    "messageId": "M015"
+  },
+  {
+    "id": "F016",
+    "questionId": "Q04",
+    "answerValue": 0,
+    "vietnameseName": "Hoa hellebore",
+    "englishName": "Hellebore",
+    "botanicalName": "Helleborus",
+    "taxonomicRank": "genus",
+    "primaryColor": "#C58CA2",
+    "secondaryColor": "#6C9A6B",
+    "colorDescription": "Dusty pink, green",
+    "symbolicTheme": "Một khoảng nghỉ được chờ đợi",
+    "mappingRationale": "Ở câu hỏi “Giấc ngủ và phục hồi”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Một khoảng nghỉ được chờ đợi” và lời nhắn mở đầu “Có lẽ những giấc ngủ gần đây chưa đem lại cho bạn sự nghỉ ngơi mà bạn cần.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E016"
+    ],
+    "spriteId": "flower_f016",
+    "messageId": "M016"
+  },
+  {
+    "id": "F017",
+    "questionId": "Q04",
+    "answerValue": 1,
+    "vietnameseName": "Dạ yến thảo tím",
+    "englishName": "Purple Petunia",
+    "botanicalName": "Petunia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#8B68AE",
+    "secondaryColor": "#FFFFFF",
+    "colorDescription": "Purple, white",
+    "symbolicTheme": "Cảm giác dễ chịu",
+    "mappingRationale": "Ở câu hỏi “Giấc ngủ và phục hồi”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Cảm giác dễ chịu” và lời nhắn mở đầu “Mình mong những giờ nghỉ của bạn sẽ dần trở thành khoảng thời gian thật dễ chịu, nơi những trách nhiệm của ngày hôm nay có thể được tạm khép lại.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E017"
+    ],
+    "spriteId": "flower_f017",
+    "messageId": "M017"
+  },
+  {
+    "id": "F018",
+    "questionId": "Q04",
+    "answerValue": 2,
+    "vietnameseName": "Dành dành",
+    "englishName": "Gardenia",
+    "botanicalName": "Gardenia jasminoides",
+    "taxonomicRank": "species",
+    "primaryColor": "#F2EBD8",
+    "secondaryColor": "#27523A",
+    "colorDescription": "Cream white, forest green",
+    "symbolicTheme": "Sự dịu dàng",
+    "mappingRationale": "Ở câu hỏi “Giấc ngủ và phục hồi”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự dịu dàng” và lời nhắn mở đầu “Những ngày thức dậy với cảm giác nhẹ nhõm xen lẫn những ngày còn mệt là điều bạn có thể quan sát mà không cần tự trách mình.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E018"
+    ],
+    "spriteId": "flower_f018",
+    "messageId": "M018"
+  },
+  {
+    "id": "F019",
+    "questionId": "Q04",
+    "answerValue": 3,
+    "vietnameseName": "Hoa trà trắng",
+    "englishName": "White Camellia",
+    "botanicalName": "Camellia japonica",
+    "taxonomicRank": "species",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#95B68B",
+    "colorDescription": "White, soft green",
+    "symbolicTheme": "Trân trọng sự bình yên",
+    "mappingRationale": "Ở câu hỏi “Giấc ngủ và phục hồi”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Trân trọng sự bình yên” và lời nhắn mở đầu “Thật đáng quý khi bạn đã có nhiều khoảng thời gian được hồi phục.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E019"
+    ],
+    "spriteId": "flower_f019",
+    "messageId": "M019"
+  },
+  {
+    "id": "F020",
+    "questionId": "Q04",
+    "answerValue": 4,
+    "vietnameseName": "Linh lan",
+    "englishName": "Lily of the Valley",
+    "botanicalName": "Convallaria majalis",
+    "taxonomicRank": "species",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#88A96E",
+    "colorDescription": "White, fresh green",
+    "symbolicTheme": "Niềm vui trở lại",
+    "mappingRationale": "Ở câu hỏi “Giấc ngủ và phục hồi”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Niềm vui trở lại” và lời nhắn mở đầu “Một buổi sáng thức dậy với tâm trí được nghỉ ngơi là một món quà nhỏ.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E020"
+    ],
+    "spriteId": "flower_f020",
+    "messageId": "M020"
+  },
+  {
+    "id": "F021",
+    "questionId": "Q05",
+    "answerValue": 0,
+    "vietnameseName": "Hồng phấn",
+    "englishName": "Pink Rose",
+    "botanicalName": "Rosa",
+    "taxonomicRank": "genus",
+    "primaryColor": "#E78CAB",
+    "secondaryColor": "#355E3B",
+    "colorDescription": "Pink, deep green",
+    "symbolicTheme": "Hạnh phúc trong kết nối",
+    "mappingRationale": "Ở câu hỏi “Kết nối và cảm giác cô đơn”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Hạnh phúc trong kết nối” và lời nhắn mở đầu “Mình mong bạn luôn có thể trân trọng những mối quan hệ khiến bản thân cảm thấy được là chính mình.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E021"
+    ],
+    "spriteId": "flower_f021",
+    "messageId": "M021"
+  },
+  {
+    "id": "F022",
+    "questionId": "Q05",
+    "answerValue": 1,
+    "vietnameseName": "Đậu thơm",
+    "englishName": "Sweet Pea",
+    "botanicalName": "Lathyrus odoratus",
+    "taxonomicRank": "species",
+    "primaryColor": "#BA9ACD",
+    "secondaryColor": "#E78CAB",
+    "colorDescription": "Lilac, pink",
+    "symbolicTheme": "Trân trọng những khoảnh khắc bên nhau",
+    "mappingRationale": "Ở câu hỏi “Kết nối và cảm giác cô đơn”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Trân trọng những khoảnh khắc bên nhau” và lời nhắn mở đầu “Đôi khi, một cuộc trò chuyện ngắn hay một tin nhắn hỏi thăm cũng đủ làm một ngày trở nên ấm áp hơn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E022"
+    ],
+    "spriteId": "flower_f022",
+    "messageId": "M022"
+  },
+  {
+    "id": "F023",
+    "questionId": "Q05",
+    "answerValue": 2,
+    "vietnameseName": "Cẩm chướng hồng",
+    "englishName": "Pink Carnation",
+    "botanicalName": "Dianthus caryophyllus",
+    "taxonomicRank": "species",
+    "primaryColor": "#E78CAB",
+    "secondaryColor": "#E67A6B",
+    "colorDescription": "Pink, coral",
+    "symbolicTheme": "Được nhớ đến và quan tâm",
+    "mappingRationale": "Ở câu hỏi “Kết nối và cảm giác cô đơn”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Được nhớ đến và quan tâm” và lời nhắn mở đầu “Nếu có những lúc bạn cảm thấy mình chưa thật sự được thấu hiểu, mong bạn vẫn cho bản thân cơ hội tìm kiếm những kết nối phù hợp.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E023"
+    ],
+    "spriteId": "flower_f023",
+    "messageId": "M023"
+  },
+  {
+    "id": "F024",
+    "questionId": "Q05",
+    "answerValue": 3,
+    "vietnameseName": "Lưu ly",
+    "englishName": "Forget-me-not",
+    "botanicalName": "Myosotis",
+    "taxonomicRank": "genus",
+    "primaryColor": "#86C4E8",
+    "secondaryColor": "#F4C542",
+    "colorDescription": "Sky blue, yellow",
+    "symbolicTheme": "Sự ghi nhớ và gắn bó",
+    "mappingRationale": "Ở câu hỏi “Kết nối và cảm giác cô đơn”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự ghi nhớ và gắn bó” và lời nhắn mở đầu “Cảm giác thiếu kết nối đôi khi có thể khiến một ngày trở nên dài hơn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E024"
+    ],
+    "spriteId": "flower_f024",
+    "messageId": "M024"
+  },
+  {
+    "id": "F025",
+    "questionId": "Q05",
+    "answerValue": 4,
+    "vietnameseName": "Hoa stock",
+    "englishName": "Stock Flower",
+    "botanicalName": "Matthiola incana",
+    "taxonomicRank": "species",
+    "primaryColor": "#8B68AE",
+    "secondaryColor": "#E78CAB",
+    "colorDescription": "Purple, pink, ivory",
+    "symbolicTheme": "Những sợi dây tình cảm",
+    "mappingRationale": "Ở câu hỏi “Kết nối và cảm giác cô đơn”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Những sợi dây tình cảm” và lời nhắn mở đầu “Nếu gần đây bạn thường xuyên cảm thấy cô đơn, mình mong bạn không phải giữ tất cả những cảm xúc ấy cho riêng mình.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E025"
+    ],
+    "spriteId": "flower_f025",
+    "messageId": "M025"
+  },
+  {
+    "id": "F026",
+    "questionId": "Q06",
+    "answerValue": 0,
+    "vietnameseName": "Tulip vàng",
+    "englishName": "Yellow Tulip",
+    "botanicalName": "Tulipa",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F4C542",
+    "secondaryColor": "#6C9A6B",
+    "colorDescription": "Yellow, green",
+    "symbolicTheme": "Sự lạc quan",
+    "mappingRationale": "Ở câu hỏi “Khả năng định hướng và kiểm soát”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Sự lạc quan” và lời nhắn mở đầu “Thật đẹp khi bạn có thể bước tiếp với một hướng đi mà mình cảm thấy phù hợp.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E026"
+    ],
+    "spriteId": "flower_f026",
+    "messageId": "M026"
+  },
+  {
+    "id": "F027",
+    "questionId": "Q06",
+    "answerValue": 1,
+    "vietnameseName": "Hoa liên kiều",
+    "englishName": "Forsythia",
+    "botanicalName": "Forsythia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F5D43D",
+    "secondaryColor": "#835F42",
+    "colorDescription": "Bright yellow, brown",
+    "symbolicTheme": "Chờ đón những điều mới",
+    "mappingRationale": "Ở câu hỏi “Khả năng định hướng và kiểm soát”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Chờ đón những điều mới” và lời nhắn mở đầu “Những lúc phải cân nhắc một lựa chọn mới cũng có thể mở ra những điều thú vị.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E027"
+    ],
+    "spriteId": "flower_f027",
+    "messageId": "M027"
+  },
+  {
+    "id": "F028",
+    "questionId": "Q06",
+    "answerValue": 2,
+    "vietnameseName": "Bồ công anh",
+    "englishName": "Dandelion",
+    "botanicalName": "Taraxacum",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F4C542",
+    "secondaryColor": "#6C9A6B",
+    "colorDescription": "Yellow, green, white",
+    "symbolicTheme": "Khả năng thích nghi",
+    "mappingRationale": "Ở câu hỏi “Khả năng định hướng và kiểm soát”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Khả năng thích nghi” và lời nhắn mở đầu “Không phải hành trình nào cũng có sẵn một con đường thật rõ ràng.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E028"
+    ],
+    "spriteId": "flower_f028",
+    "messageId": "M028"
+  },
+  {
+    "id": "F029",
+    "questionId": "Q06",
+    "answerValue": 3,
+    "vietnameseName": "Hoa diên vĩ xanh",
+    "englishName": "Blue Iris",
+    "botanicalName": "Iris",
+    "taxonomicRank": "genus",
+    "primaryColor": "#729BD0",
+    "secondaryColor": "#4F5FA8",
+    "colorDescription": "Blue, indigo, yellow",
+    "symbolicTheme": "Niềm tin trong sự không chắc chắn",
+    "mappingRationale": "Ở câu hỏi “Khả năng định hướng và kiểm soát”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Niềm tin trong sự không chắc chắn” và lời nhắn mở đầu “Bạn không nhất thiết phải biết chính xác mình sẽ ở đâu trong tương lai mới có thể bắt đầu.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E029"
+    ],
+    "spriteId": "flower_f029",
+    "messageId": "M029"
+  },
+  {
+    "id": "F030",
+    "questionId": "Q06",
+    "answerValue": 4,
+    "vietnameseName": "Hoa protea",
+    "englishName": "King Protea",
+    "botanicalName": "Protea cynaroides",
+    "taxonomicRank": "species",
+    "primaryColor": "#E78CAB",
+    "secondaryColor": "#712744",
+    "colorDescription": "Pink, burgundy, cream",
+    "symbolicTheme": "Thay đổi và sức sống",
+    "mappingRationale": "Ở câu hỏi “Khả năng định hướng và kiểm soát”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về khó khăn. Chủ đề “Thay đổi và sức sống” và lời nhắn mở đầu “Nếu hiện tại bạn vẫn chưa biết mình nên đi về đâu, hãy cho bản thân thời gian để thử nghiệm và thay đổi.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E030"
+    ],
+    "spriteId": "flower_f030",
+    "messageId": "M030"
+  },
+  {
+    "id": "F031",
+    "questionId": "Q07",
+    "answerValue": 0,
+    "vietnameseName": "Cẩm chướng đỏ",
+    "englishName": "Red Carnation",
+    "botanicalName": "Dianthus caryophyllus",
+    "taxonomicRank": "species",
+    "primaryColor": "#C84452",
+    "secondaryColor": "#A6253C",
+    "colorDescription": "Red, crimson",
+    "symbolicTheme": "Sự trân trọng",
+    "mappingRationale": "Ở câu hỏi “Sự tử tế với bản thân”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự trân trọng” và lời nhắn mở đầu “Mình mong bạn thử nói với bản thân bằng giọng điệu mà bạn sẽ dùng để an ủi một người mình yêu quý.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E031"
+    ],
+    "spriteId": "flower_f031",
+    "messageId": "M031"
+  },
+  {
+    "id": "F032",
+    "questionId": "Q07",
+    "answerValue": 1,
+    "vietnameseName": "Lan hồ điệp trắng",
+    "englishName": "White Phalaenopsis",
+    "botanicalName": "Phalaenopsis",
+    "taxonomicRank": "genus",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#F4E7A8",
+    "colorDescription": "White, pale yellow",
+    "symbolicTheme": "Vẻ đẹp và sự đáng quý",
+    "mappingRationale": "Ở câu hỏi “Sự tử tế với bản thân”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Vẻ đẹp và sự đáng quý” và lời nhắn mở đầu “Bạn không cần phải làm mọi việc thật hoàn hảo mới xứng đáng nhận được sự công nhận.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E032"
+    ],
+    "spriteId": "flower_f032",
+    "messageId": "M032"
+  },
+  {
+    "id": "F033",
+    "questionId": "Q07",
+    "answerValue": 2,
+    "vietnameseName": "Mẫu đơn hồng",
+    "englishName": "Pink Peony",
+    "botanicalName": "Paeonia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#E58FA7",
+    "secondaryColor": "#F5EBDD",
+    "colorDescription": "Rose pink, soft cream",
+    "symbolicTheme": "Nuôi dưỡng một cuộc sống dịu dàng",
+    "mappingRationale": "Ở câu hỏi “Sự tử tế với bản thân”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Nuôi dưỡng một cuộc sống dịu dàng” và lời nhắn mở đầu “Có lẽ bạn đang dần học cách chấp nhận những phần chưa hoàn thiện của mình.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E033"
+    ],
+    "spriteId": "flower_f033",
+    "messageId": "M033"
+  },
+  {
+    "id": "F034",
+    "questionId": "Q07",
+    "answerValue": 3,
+    "vietnameseName": "Hoa calla trắng",
+    "englishName": "White Calla Lily",
+    "botanicalName": "Zantedeschia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#F4C542",
+    "colorDescription": "White, yellow, green",
+    "symbolicTheme": "Vẻ đẹp của sự chấp nhận",
+    "mappingRationale": "Ở câu hỏi “Sự tử tế với bản thân”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Vẻ đẹp của sự chấp nhận” và lời nhắn mở đầu “Mình mong bạn tiếp tục gìn giữ khả năng nhìn nhận bản thân bằng sự cảm thông.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E034"
+    ],
+    "spriteId": "flower_f034",
+    "messageId": "M034"
+  },
+  {
+    "id": "F035",
+    "questionId": "Q07",
+    "answerValue": 4,
+    "vietnameseName": "Hồng trắng",
+    "englishName": "White Rose",
+    "botanicalName": "Rosa",
+    "taxonomicRank": "genus",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#F4EEDB",
+    "colorDescription": "White, ivory",
+    "symbolicTheme": "Sự trân trọng bản thân",
+    "mappingRationale": "Ở câu hỏi “Sự tử tế với bản thân”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự trân trọng bản thân” và lời nhắn mở đầu “Thật đáng quý khi bạn có thể ở bên bản thân bằng sự tử tế ngay cả trong những ngày chưa làm tốt.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E035"
+    ],
+    "spriteId": "flower_f035",
+    "messageId": "M035"
+  },
+  {
+    "id": "F036",
+    "questionId": "Q08",
+    "answerValue": 0,
+    "vietnameseName": "Hoa dâm bụt đỏ",
+    "englishName": "Red Hibiscus",
+    "botanicalName": "Hibiscus rosa-sinensis",
+    "taxonomicRank": "species",
+    "primaryColor": "#C84452",
+    "secondaryColor": "#EF8A3B",
+    "colorDescription": "Red, orange",
+    "symbolicTheme": "Trân trọng thời gian dành cho mình",
+    "mappingRationale": "Ở câu hỏi “Cân bằng giữa trách nhiệm và nghỉ ngơi”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Trân trọng thời gian dành cho mình” và lời nhắn mở đầu “Nếu những trách nhiệm đang chiếm gần hết thời gian của bạn, hãy thử giữ lại một khoảng nhỏ chỉ dành cho mình.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E036"
+    ],
+    "spriteId": "flower_f036",
+    "messageId": "M036"
+  },
+  {
+    "id": "F037",
+    "questionId": "Q08",
+    "answerValue": 1,
+    "vietnameseName": "Hoa violet tím",
+    "englishName": "Violet",
+    "botanicalName": "Viola",
+    "taxonomicRank": "genus",
+    "primaryColor": "#8B68AE",
+    "secondaryColor": "#8063A8",
+    "colorDescription": "Purple, violet, yellow",
+    "symbolicTheme": "Những điều nhỏ bé",
+    "mappingRationale": "Ở câu hỏi “Cân bằng giữa trách nhiệm và nghỉ ngơi”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Những điều nhỏ bé” và lời nhắn mở đầu “Bạn có thể bắt đầu chăm sóc sự cân bằng của mình bằng những khoảng nghỉ thật ngắn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E037"
+    ],
+    "spriteId": "flower_f037",
+    "messageId": "M037"
+  },
+  {
+    "id": "F038",
+    "questionId": "Q08",
+    "answerValue": 2,
+    "vietnameseName": "Hoa thu hải đường hồng",
+    "englishName": "Pink Begonia",
+    "botanicalName": "Begonia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#E88879",
+    "secondaryColor": "#6C9A6B",
+    "colorDescription": "Salmon pink, green",
+    "symbolicTheme": "Quan sát và điều chỉnh nhịp sống",
+    "mappingRationale": "Ở câu hỏi “Cân bằng giữa trách nhiệm và nghỉ ngơi”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Quan sát và điều chỉnh nhịp sống” và lời nhắn mở đầu “Có những ngày việc nghỉ ngơi sẽ dễ dàng hơn những ngày khác.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E038"
+    ],
+    "spriteId": "flower_f038",
+    "messageId": "M038"
+  },
+  {
+    "id": "F039",
+    "questionId": "Q08",
+    "answerValue": 3,
+    "vietnameseName": "Hoa lan Nam Phi",
+    "englishName": "Freesia",
+    "botanicalName": "Freesia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F0DB91",
+    "secondaryColor": "#EF8A3B",
+    "colorDescription": "Cream yellow, orange",
+    "symbolicTheme": "Những khoảng thời gian được tự do",
+    "mappingRationale": "Ở câu hỏi “Cân bằng giữa trách nhiệm và nghỉ ngơi”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Những khoảng thời gian được tự do” và lời nhắn mở đầu “Mình vui khi biết bạn đã có thể dành những khoảng thời gian cho riêng mình.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E039"
+    ],
+    "spriteId": "flower_f039",
+    "messageId": "M039"
+  },
+  {
+    "id": "F040",
+    "questionId": "Q08",
+    "answerValue": 4,
+    "vietnameseName": "Hoa mao lương cam",
+    "englishName": "Orange Ranunculus",
+    "botanicalName": "Ranunculus asiaticus",
+    "taxonomicRank": "species",
+    "primaryColor": "#EF8A3B",
+    "secondaryColor": "#D6A53D",
+    "colorDescription": "Orange, gold",
+    "symbolicTheme": "Một cuộc sống phong phú",
+    "mappingRationale": "Ở câu hỏi “Cân bằng giữa trách nhiệm và nghỉ ngơi”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Một cuộc sống phong phú” và lời nhắn mở đầu “Giữ được thời gian cho công việc, cho những người mình yêu quý và cho chính mình là điều đáng trân trọng.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E040"
+    ],
+    "spriteId": "flower_f040",
+    "messageId": "M040"
+  },
+  {
+    "id": "F041",
+    "questionId": "Q09",
+    "answerValue": 0,
+    "vietnameseName": "Hoa anh thảo vàng",
+    "englishName": "Yellow Primrose",
+    "botanicalName": "Primula vulgaris",
+    "taxonomicRank": "species",
+    "primaryColor": "#F4C542",
+    "secondaryColor": "#F4EEDB",
+    "colorDescription": "Yellow, ivory",
+    "symbolicTheme": "Một niềm vui đang được chờ đợi",
+    "mappingRationale": "Ở câu hỏi “Niềm vui trong đời sống”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Một niềm vui đang được chờ đợi” và lời nhắn mở đầu “Nếu những điều từng khiến bạn vui gần đây không còn mang lại nhiều cảm xúc, bạn không cần ép mình phải vui lên ngay.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E041"
+    ],
+    "spriteId": "flower_f041",
+    "messageId": "M041"
+  },
+  {
+    "id": "F042",
+    "questionId": "Q09",
+    "answerValue": 1,
+    "vietnameseName": "Cúc coreopsis",
+    "englishName": "Coreopsis",
+    "botanicalName": "Coreopsis",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F4C542",
+    "secondaryColor": "#EF8A3B",
+    "colorDescription": "Yellow, orange, brown",
+    "symbolicTheme": "Một tia sáng nhỏ",
+    "mappingRationale": "Ở câu hỏi “Niềm vui trong đời sống”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Một tia sáng nhỏ” và lời nhắn mở đầu “Niềm vui đôi khi xuất hiện thật khẽ, đến mức chúng ta dễ dàng bỏ qua.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E042"
+    ],
+    "spriteId": "flower_f042",
+    "messageId": "M042"
+  },
+  {
+    "id": "F043",
+    "questionId": "Q09",
+    "answerValue": 2,
+    "vietnameseName": "Hoa cúc zinnia trắng",
+    "englishName": "White Zinnia",
+    "botanicalName": "Zinnia",
+    "taxonomicRank": "genus",
+    "primaryColor": "#FFFFFF",
+    "secondaryColor": "#E9B949",
+    "colorDescription": "White, golden yellow",
+    "symbolicTheme": "Những điều tốt đẹp giản dị",
+    "mappingRationale": "Ở câu hỏi “Niềm vui trong đời sống”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Những điều tốt đẹp giản dị” và lời nhắn mở đầu “Mình mong những khoảnh khắc vui vẻ dù chưa xuất hiện thường xuyên vẫn có một chỗ riêng trong ký ức của bạn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E043"
+    ],
+    "spriteId": "flower_f043",
+    "messageId": "M043"
+  },
+  {
+    "id": "F044",
+    "questionId": "Q09",
+    "answerValue": 3,
+    "vietnameseName": "Hoa lan vũ nữ vàng",
+    "englishName": "Dancing Lady Orchid",
+    "botanicalName": "Oncidium",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F5D43D",
+    "secondaryColor": "#712744",
+    "colorDescription": "Bright yellow, burgundy",
+    "symbolicTheme": "Sự sinh động",
+    "mappingRationale": "Ở câu hỏi “Niềm vui trong đời sống”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự sinh động” và lời nhắn mở đầu “Thật vui khi cuộc sống của bạn vẫn có những khoảng thời gian khiến mình mỉm cười.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E044"
+    ],
+    "spriteId": "flower_f044",
+    "messageId": "M044"
+  },
+  {
+    "id": "F045",
+    "questionId": "Q09",
+    "answerValue": 4,
+    "vietnameseName": "Hoa dạ lan hương đỏ",
+    "englishName": "Red Hyacinth",
+    "botanicalName": "Hyacinthus orientalis",
+    "taxonomicRank": "species",
+    "primaryColor": "#C84452",
+    "secondaryColor": "#E67A6B",
+    "colorDescription": "Red, coral, green",
+    "symbolicTheme": "Niềm vui và sự vui tươi",
+    "mappingRationale": "Ở câu hỏi “Niềm vui trong đời sống”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Niềm vui và sự vui tươi” và lời nhắn mở đầu “Mình mong bạn tiếp tục tận hưởng những điều nhỏ bé làm cuộc sống trở nên nhiều màu sắc.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E045"
+    ],
+    "spriteId": "flower_f045",
+    "messageId": "M045"
+  },
+  {
+    "id": "F046",
+    "questionId": "Q10",
+    "answerValue": 0,
+    "vietnameseName": "Hoa violet xanh",
+    "englishName": "Blue Violet",
+    "botanicalName": "Viola",
+    "taxonomicRank": "genus",
+    "primaryColor": "#729BD0",
+    "secondaryColor": "#8063A8",
+    "colorDescription": "Blue, violet",
+    "symbolicTheme": "Sự hiện diện và đồng hành",
+    "mappingRationale": "Ở câu hỏi “Cảm nhận về sự hỗ trợ”, mức “Không bao giờ” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự hiện diện và đồng hành” và lời nhắn mở đầu “Nếu bạn chưa cảm thấy có một người phù hợp để tìm đến, mong bạn vẫn biết rằng việc cần sự hỗ trợ là một nhu cầu rất bình thường.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E046"
+    ],
+    "spriteId": "flower_f046",
+    "messageId": "M046"
+  },
+  {
+    "id": "F047",
+    "questionId": "Q10",
+    "answerValue": 1,
+    "vietnameseName": "Hoa cẩm tú cầu xanh",
+    "englishName": "Blue Hydrangea",
+    "botanicalName": "Hydrangea macrophylla",
+    "taxonomicRank": "species",
+    "primaryColor": "#729BD0",
+    "secondaryColor": "#A78BC1",
+    "colorDescription": "Blue, lavender",
+    "symbolicTheme": "Sự thấu hiểu",
+    "mappingRationale": "Ở câu hỏi “Cảm nhận về sự hỗ trợ”, mức “Hiếm khi” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự thấu hiểu” và lời nhắn mở đầu “Mình mong bạn có thể tìm được một không gian mà những điều mình chia sẻ được lắng nghe một cách chân thành.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E047"
+    ],
+    "spriteId": "flower_f047",
+    "messageId": "M047"
+  },
+  {
+    "id": "F048",
+    "questionId": "Q10",
+    "answerValue": 2,
+    "vietnameseName": "Hoa kim ngân",
+    "englishName": "Honeysuckle",
+    "botanicalName": "Lonicera",
+    "taxonomicRank": "genus",
+    "primaryColor": "#F4EBD5",
+    "secondaryColor": "#F4C542",
+    "colorDescription": "Cream, yellow",
+    "symbolicTheme": "Nuôi dưỡng kết nối",
+    "mappingRationale": "Ở câu hỏi “Cảm nhận về sự hỗ trợ”, mức “Thỉnh thoảng” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Nuôi dưỡng kết nối” và lời nhắn mở đầu “Những mối quan hệ an toàn có thể cần thời gian để được xây dựng.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E048"
+    ],
+    "spriteId": "flower_f048",
+    "messageId": "M048"
+  },
+  {
+    "id": "F049",
+    "questionId": "Q10",
+    "answerValue": 3,
+    "vietnameseName": "Hoa dạ lan hương xanh",
+    "englishName": "Blue Hyacinth",
+    "botanicalName": "Hyacinthus orientalis",
+    "taxonomicRank": "species",
+    "primaryColor": "#729BD0",
+    "secondaryColor": "#8B68AE",
+    "colorDescription": "Blue, purple",
+    "symbolicTheme": "Sự bền vững trong kết nối",
+    "mappingRationale": "Ở câu hỏi “Cảm nhận về sự hỗ trợ”, mức “Khá thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Sự bền vững trong kết nối” và lời nhắn mở đầu “Thật đáng quý khi bạn đã có những người mà mình có thể tìm đến khi gặp khó khăn.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E049"
+    ],
+    "spriteId": "flower_f049",
+    "messageId": "M049"
+  },
+  {
+    "id": "F050",
+    "questionId": "Q10",
+    "answerValue": 4,
+    "vietnameseName": "Hoa hồng đỏ",
+    "englishName": "Red Rose",
+    "botanicalName": "Rosa",
+    "taxonomicRank": "genus",
+    "primaryColor": "#C84452",
+    "secondaryColor": "#A6253C",
+    "colorDescription": "Red, crimson, green",
+    "symbolicTheme": "Tình yêu và sự quan tâm",
+    "mappingRationale": "Ở câu hỏi “Cảm nhận về sự hỗ trợ”, mức “Rất thường xuyên” giữ nguyên chiều tự báo cáo của người chơi về tích cực. Chủ đề “Tình yêu và sự quan tâm” và lời nhắn mở đầu “Mình vui khi biết rằng cuộc sống của bạn có những người sẵn lòng lắng nghe và ở bên.” được ghép như một diễn giải biên tập riêng; đây không phải đánh giá lâm sàng.",
+    "evidenceIds": [
+      "E050"
+    ],
+    "spriteId": "flower_f050",
+    "messageId": "M050"
+  }
+]
