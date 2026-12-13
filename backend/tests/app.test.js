@@ -1,7 +1,7 @@
-import {fetchLetter} from '../../frontend/src/api.js';
+import {fetchLetter} from '../../frontend/src/services/letterService.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createApp} from './app.js';
+import {createApp} from '../src/app.js';
 import {once} from 'node:events';
 
 test('HTTP API: homework endpoint, Excel letters, validation, CORS and 404',async()=>{

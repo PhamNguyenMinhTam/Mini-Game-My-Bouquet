@@ -1,6 +1,8 @@
 import React, {useRef,useId} from 'react';
-import {sprites} from './sprites.js';
-import {flowers,vaseColors,wallColors,arrangementDefaults,flowerIds} from './game-data.js';
+import {sprites} from './sprites/flowerSprites.js';
+import flowers from '../features/flowers/flowers.json' with {type:'json'};
+import {vaseColors,wallColors} from '../config/customization.js';
+import {arrangementDefaults,flowerIds} from '../features/bouquet/utils/arrangement.js';
 
 const glyphs={M:['10001','11011','10101','10101','10001','10001','10001'],Y:['10001','10001','01010','00100','00100','00100','00100'],B:['11110','10001','10001','11110','10001','10001','11110'],O:['01110','10001','10001','10001','10001','10001','01110'],U:['10001','10001','10001','10001','10001','10001','01110'],Q:['01110','10001','10001','10001','10101','10010','01101'],E:['11111','10000','10000','11110','10000','10000','11111'],T:['11111','00100','00100','00100','00100','00100','00100']};
 export function PixelTitle(){const uid=useId().replaceAll(':',''),text='MY BOUQUET';const cells=[...text].flatMap((c,i)=>(glyphs[c]||[]).flatMap((row,y)=>[...row].flatMap((v,x)=>v==='1'?[{x:i*6+x,y}]:[])));return <svg className="pixel-title" viewBox="-2 -2 64 13" role="img" aria-label="My Bouquet" shapeRendering="crispEdges"><defs><linearGradient id={uid} x1="0" y1="0" x2="0" y2="7" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff2cf"/><stop offset=".32" stopColor="#f9abc7"/><stop offset="1" stopColor="#c26998"/></linearGradient></defs><g fill="#53374f" stroke="#53374f" strokeWidth=".7" transform="translate(.7 1.2)">{cells.map((p,i)=><rect key={i} {...p} width="1" height="1"/>)}</g><g fill={`url(#${uid})`} stroke="#765069" strokeWidth=".12">{cells.map((p,i)=><rect key={i} {...p} width="1" height="1"/>)}</g><g className="logo-glints" fill="#fffce6"><path d="M2 0h1v1H2zM18 0h2v.4h-2zM30 0h2v.4h-2zM48 0h2v.4h-2z"/></g></svg>}

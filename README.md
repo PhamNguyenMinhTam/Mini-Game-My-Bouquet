@@ -30,25 +30,39 @@ My Bouquet là game web React phong cách pixel pastel về sự tự suy ngẫm
 Game - My Bouquet/
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx
-│   │   ├── api.js
-│   │   ├── game-data.js
-│   │   ├── pixel-art.jsx
-│   │   ├── Cottage.jsx
-│   │   ├── audio.js
-│   │   └── pixel.css
+│   │   ├── app/
+│   │   ├── components/common/
+│   │   ├── features/
+│   │   ├── graphics/
+│   │   ├── audio/
+│   │   ├── services/
+│   │   ├── storage/
+│   │   ├── styles/
+│   │   └── main.jsx
+│   ├── tests/
 │   └── package.json
 ├── backend/
 │   ├── src/
+│   │   ├── config/
+│   │   ├── routes/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   ├── middleware/
+│   │   ├── validators/
 │   │   ├── app.js
-│   │   ├── server.js
-│   │   └── app.test.js
-│   ├── data/
+│   │   └── server.js
+│   ├── data/legacy/letters/
+│   ├── tests/
 │   └── package.json
 ├── docs/
 ├── render.yaml
 └── README.md
 ```
+
+Frontend and backend keep deployment-local copies of the flower JSON. Vercel and Render use separate project roots, so importing a root-level shared module could break production builds. A frontend regression test checks that the two copies remain identical.
+
+See the [architecture overview](docs/architecture/PROJECT_STRUCTURE.md), [API contract](docs/api/API_CONTRACT.md), and [regression test report](docs/testing/REGRESSION_TEST_REPORT.md) for module responsibilities, data flow, and verification details.
 
 ## API
 

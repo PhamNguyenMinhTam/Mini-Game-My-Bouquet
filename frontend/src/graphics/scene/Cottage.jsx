@@ -1,5 +1,5 @@
 import React from 'react';
-import {Blossom} from './pixel-art.jsx';
+import {Blossom} from '../pixel-art.jsx';
 export default function Cottage(){return <svg className="room cottage" viewBox="0 0 320 210" role="img" aria-label="Ngôi nhà nhỏ giữa vườn hoa, chưa có bình hoa" shapeRendering="crispEdges">
  <path d="M0 0H320V210H0Z" fill="#ceeaf3"/><path d="M0 70H320V132H0Z" fill="#dff1ee"/><path d="M0 132H320V210H0Z" fill="#c5dd9e"/>
  <g className="cottage-clouds" fill="#fffdf6" stroke="#a8bec7"><path d="M24 36H31V29H45V33H54V40H61V47H24Z"/><path d="M245 52H252V43H267V47H276V55H283V61H245Z"/></g>

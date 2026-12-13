@@ -1,13 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {flowers,answerKey,bouquetId,flowerIds,normalizeSave,localDay} from './game-data.js';
-import {sprites} from './sprites.js';
+import {flowers,answerKey,bouquetId,flowerIds,normalizeSave,localDay} from '../src/game-data.js';
+import {sprites} from '../src/graphics/sprites/flowerSprites.js';
+import {readSave,writeSave} from '../src/storage/gameStorage.js';
 
 test('Every Excel combination resolves to the exact mapped flowers and nonempty letter',()=>{
  const keys=new Set(),ids=new Set(),letters=new Set();
  for(let group=1;group<=5;group++){
-  const records=JSON.parse(readFileSync(new URL(`../../backend/data/letters-${group}.json`,import.meta.url),'utf8'));
+  const records=JSON.parse(readFileSync(new URL(`../../backend/data/legacy/letters/letters-${group}.json`,import.meta.url),'utf8'));
   assert.equal(Object.keys(records).length,625);
   for(const [key,record] of Object.entries(records)){
    const answers=record.levels.map(v=>v-1);
@@ -41,3 +42,18 @@ test('Save validation protects new flower mapping and keeps valid customization'
  assert.equal(normalizeSave({version:2,answers:[3],complete:true}).complete,false);
 });
 test('Daily-care dates use the local calendar',()=>{assert.equal(localDay(new Date(2026,8,12,23,59)),'2026-09-12')});
+
+test('Deployment-local flower data stays byte-identical',()=>{
+ const frontend=readFileSync(new URL('../src/features/flowers/flowers.json',import.meta.url),'utf8');
+ const backend=readFileSync(new URL('../../backend/data/flowers.json',import.meta.url),'utf8');
+ assert.equal(frontend,backend);
+});
+
+test('Storage safely normalizes malformed data and keeps the existing key and format',()=>{
+ const entries=new Map([['my-bouquet-excel-v2','{malformed']]);
+ const storage={getItem:key=>entries.get(key)??null,setItem:(key,value)=>entries.set(key,value),removeItem:key=>entries.delete(key)};
+ assert.deepEqual(readSave(storage).answers,[]);
+ const save=normalizeSave({version:2,answers:[0,1,2],sound:false});
+ assert.equal(writeSave(save,storage),true);
+ assert.deepEqual(JSON.parse(entries.get('my-bouquet-excel-v2')),save);
+});
