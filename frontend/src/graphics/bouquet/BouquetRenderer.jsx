@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {flowerById} from '../../features/flowers/flowerCatalog.js';
-import {bouquetPlacements, clampFlowerPosition} from './arrangementEngine.js';
+import {bouquetPlacements, carePlacement, clampFlowerPosition, stemJoint} from './arrangementEngine.js';
 import {FlowerHead} from '../sprites/FlowerArt.jsx';
 
 const moves = {ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3]};
@@ -10,11 +10,8 @@ function swayStyle({rootX, rootY, index}) {
 }
 
 function Stem({flower}) {
-  const {x, y, rootX, rootY, sprite, scale} = flower;
-  const tipY = y + (sprite.anchor.y - 17) * scale;
-  const midX = .58 * x + .42 * rootX;
-  const midY = .58 * tipY + .42 * rootY;
-  const dx = flower.index % 2 ? 1 : -1;
+  const {x, rootX, rootY, sprite} = flower;
+  const {x: midX, y: midY, tipY, direction: dx} = stemJoint(flower);
   const width = sprite.leafShape === 'narrow' ? 8 : 13;
   return <g className="bouquet-stem canonical-sway-part" style={swayStyle(flower)} pointerEvents="none">
     <path d={`M${x} ${tipY}L${midX} ${midY}L${rootX} ${rootY}`} fill="none"
@@ -25,13 +22,14 @@ function Stem({flower}) {
   </g>;
 }
 
-export default function BouquetRenderer({ids, positions, shape, bouquetKey, selected, editable, onSelect, onMove, onTap}) {
+export default function BouquetRenderer({ids, positions, shape, bouquetKey, selected, editable, onSelect, onMove, onTap, needsWater}) {
   const drag = useRef(null);
   const frame = useRef(0);
   const [draft, setDraft] = useState(null);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
   const layout = useMemo(() => bouquetPlacements(ids, positions, shape, bouquetKey), [ids, positions, shape, bouquetKey]);
-  const displayed = layout.map(flower => draft?.index === flower.index ? {...flower, ...draft.point} : flower);
+  const displayed = layout.map(flower => draft?.index === flower.index ? {...flower, ...draft.point} :
+    carePlacement(flower, needsWater && !editable));
 
   function pointerPosition(event, inverse) {
     return new DOMPoint(event.clientX, event.clientY).matrixTransform(inverse);

@@ -2,6 +2,7 @@ import {normalizeNotifications} from '../features/notifications/notifications.js
 import {SAVE_VERSION, createDefaultSave, customizationSizes} from './saveSchema.js';
 import {arrangementDefaults, flowerIds as resolveFlowerIndexes} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
+import {normalizeDailyCare, normalizeFlowerCare, normalizeReflections} from '../features/daily-care/dailyCareModel.js';
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
 import {ARRANGEMENT_VERSION, restoreArrangement} from '../graphics/bouquet/arrangementEngine.js';
 import {normalizeHomeTheme} from '../config/homeThemes.js';
@@ -162,6 +163,11 @@ function normalizeV3Save(raw, base) {
 export function normalizeSave(raw) {
   const base = createDefaultSave();
   if (!isRecord(raw)) return base;
+  if (raw.version === 2 || (raw.version === SAVE_VERSION && supportedKnowledgeBaseVersions.has(raw.knowledgeBaseVersion))) {
+    base.dailyCare = normalizeDailyCare(raw);
+    base.flowerCare = normalizeFlowerCare(raw.flowerCare);
+    base.reflections = normalizeReflections(raw.reflections);
+  }
   if (raw.version === 2) {
     const migrated = normalizeLegacySave(raw, base);
     for (const [field, size] of Object.entries(customizationSizes)) {

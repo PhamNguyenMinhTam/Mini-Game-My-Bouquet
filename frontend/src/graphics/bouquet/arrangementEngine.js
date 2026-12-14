@@ -140,3 +140,12 @@ export function bouquetPlacements(ids, positions, shape, bouquetKey) {
     };
   }).sort((a, b) => a.layer - b.layer || a.y - b.y || a.index - b.index);
 }
+
+export function carePlacement(flower, needsWater) {
+  return needsWater ? {...flower, x: flower.x + (flower.index % 2 ? 3 : -3), y: flower.y + 7} : flower;
+}
+
+export function stemJoint({x, y, rootX, rootY, sprite, scale, index}) {
+  const tipY = y + (sprite.anchor.y - 17) * scale;
+  return {tipY, x: .58 * x + .42 * rootX, y: .58 * tipY + .42 * rootY, direction: index % 2 ? 1 : -1};
+}

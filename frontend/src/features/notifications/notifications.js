@@ -1,12 +1,7 @@
-import {careActions} from '../daily-care/dailyCareData.js';
+import {careActivities} from '../daily-care/dailyCareModel.js';
 
 export const HISTORY_LIMIT = 60;
 
-const dailyActivities = [
-  ['watering', 'Bình hoa đã được tưới nước.'],
-  ['light', 'Góc hoa đã đón một chút nắng.'],
-  ['pruning', 'Lá hoa đã được tỉa gọn.'],
-];
 
 export function normalizeNotifications(raw) {
   const items = new Map();
@@ -40,11 +35,11 @@ export function recordNotifications(state, events) {
   return {items: Array.from(items.values()).slice(-HISTORY_LIMIT)};
 }
 
-export function dailyCareEvents(day, care) {
-  return dailyActivities.map(([type, completed], index) => ({
-    id: `${day}:${type}`, type, title: careActions[index], localDate: day, relatedAction: 'care',
-    category: care[index] != null ? 'completed' : 'today',
-    message: care[index] != null ? completed : 'Bạn có thể ghé chăm bình hoa nếu muốn.',
+export function dailyCareEvents(day, completed) {
+  return careActivities.map(({id, label, message}) => ({
+    id: `${day}:${id}`, type: id, title: label, localDate: day, relatedAction: 'care',
+    category: completed.includes(id) ? 'completed' : 'today',
+    message: completed.includes(id) ? message : 'Bạn có thể ghé chăm bình hoa nếu muốn.',
   }));
 }
 

@@ -30,6 +30,8 @@ import SectionHeading from '../components/common/SectionHeading.jsx';
 import Choices from '../features/customization/Choices.jsx';
 import QuestionnaireScreen from '../features/questionnaire/QuestionnaireScreen.jsx';
 import DailyCareScreen from '../features/daily-care/DailyCareScreen.jsx';
+import {careActivities, finishCare, flowerCondition, normalizeFlowerCare, normalizeReflections} from '../features/daily-care/dailyCareModel.js';
+import './daily-care.css';
 
 const questionById = new Map(questions.map(question => [question.id, question]));
 const groupById = new Map(narrativeGroups.map(group => [group.id, group]));
@@ -55,8 +57,10 @@ export default function App() {
   const [inspectedSlot, setInspectedSlot] = useState(null);
   const [burst, setBurst] = useState(null);
   const [day, setDay] = useState(localDay);
-  const care = save.careDate === day ? save.care : [null, null, null];
-  const caredToday = care.every(answer => answer !== null);
+  const care = save.dailyCare.day === day ? save.dailyCare.completed : [];
+  const caredToday = care.length === careActivities.length;
+  const [activeCare, setActiveCare] = useState(null);
+  const careRun = useRef(null);
   const music = useGameAudio(save.sound);
   const burstTimer = useRef(null);
   const fxTimer = useRef(null);
@@ -82,6 +86,7 @@ export default function App() {
     ? save.positions
     : save.legacyBouquet.positions;
   const hasBouquet = v2BouquetActive || save.legacyBouquet.complete;
+  const condition = flowerCondition(save.flowerCare, day, displayedV2Flowers.length || displayedIndexes.length);
   const firstBouquetSetup = v2BouquetActive && !save.hasVase;
   const compositionBusy = compositionStatus === 'loading';
   const step = save.questionnaire.currentQuestionIndex;
@@ -95,11 +100,30 @@ export default function App() {
   useEffect(() => {
     if (!hasBouquet) return;
     setSave(current => {
-      const answers = current.careDate === day ? current.care : [];
-      const notifications = recordNotifications(current.notifications, dailyCareEvents(day, answers));
-      return notifications === current.notifications ? current : {...current, notifications};
+      const completed = current.dailyCare.day === day ? current.dailyCare.completed : [];
+      const notifications = recordNotifications(current.notifications, dailyCareEvents(day, completed));
+      const flowerCare = current.flowerCare.startedOn ? current.flowerCare :
+        {...current.flowerCare, startedOn: current.dailyCare.day || day};
+      return notifications === current.notifications && flowerCare === current.flowerCare ? current :
+        {...current, notifications, flowerCare};
     });
   }, [day, hasBouquet]);
+  useEffect(() => {
+    if (!activeCare) return;
+    const {id, duration, cues, day: actionDay, mode} = activeCare;
+    const timers = cues.map(([at, cue]) => setTimeout(() => music.play(cue), at));
+    timers.push(setTimeout(() => {
+      if (careRun.current !== activeCare) return;
+      setSave(current => {
+        const next = finishCare(current, actionDay, id, mode);
+        return next === current ? current : {...next,
+          notifications: recordNotifications(next.notifications, dailyCareEvents(actionDay, next.dailyCare.completed))};
+      });
+      careRun.current = null;
+      setActiveCare(null);
+    }, duration));
+    return () => timers.forEach(clearTimeout);
+  }, [activeCare, music.play]);
   useEffect(() => {
     if (!preferenceChanged.current && !hasPersistableData(save)) {
       setStorageError(false);
@@ -159,6 +183,8 @@ export default function App() {
     submission.current = null;
     preferenceChanged.current = false;
     setSave(createDefaultSave());
+    careRun.current = null;
+    setActiveCare(null);
     setNewFlowers([]);
     setCompositionStatus('idle');
     setCompositionError('');
@@ -169,6 +195,7 @@ export default function App() {
   }
 
   function go(next) {
+    if (careRun.current && next !== screen) return;
     sound();
     setScreen(next);
     setInspectedSlot(null);
@@ -280,6 +307,7 @@ export default function App() {
         ...current,
         questionnaire: {...current.questionnaire, status: 'completed'},
         activeBouquet,
+        flowerCare: normalizeFlowerCare({startedOn: eventDay}),
         notifications: recordNotifications(current.notifications, bouquetEvents(instanceId, eventDay, flowerIds.length,
           flowerIds.filter(id => !current.flowerJournal.unlockedFlowerIds.includes(id)).length)),
         positions: activeBouquet.positions.map(position => ({...position})),
@@ -385,17 +413,23 @@ export default function App() {
     go('care');
   }
 
-  function careAnswer(index, value) {
+  function startCare(id) {
     const today = localDay();
+    if (careRun.current || (save.dailyCare.day === today && save.dailyCare.completed.includes(id))) return;
+    const activity = careActivities.find(item => item.id === id);
+    if (!activity) return;
     setDay(today);
-    setSave(current => {
-      const progress = current.careDate === today ? current.care : [null, null, null];
-      const next = progress.map((answer, currentIndex) => currentIndex === index ? value : answer);
-      return {...current, careDate: today, care: next,
-        notifications: recordNotifications(current.notifications, dailyCareEvents(today, next))};
-    });
-    effect(['water', 'sun', 'scissors'][index]);
-    sound('bloom');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const run = {...activity, day: today, mode: save.theme, duration: reduced ? 350 : activity.duration,
+      cues: reduced ? activity.cues.slice(0, 1).map(([, cue]) => [0, cue]) : activity.cues};
+    careRun.current = run;
+    setActiveCare(run);
+  }
+
+  function reflectAnswer(questionId, value) {
+    setSave(current => ({...current, reflections: normalizeReflections({
+      ...current.reflections, [day]: {...current.reflections[day], [questionId]: value},
+    })}));
   }
 
   const titles = {
@@ -486,6 +520,8 @@ export default function App() {
               onSelect={setSelected}
               onMove={moveFlower}
               fx={fx}
+              care={activeCare}
+              condition={{...condition, target: care.includes('pruning') && !condition.pruned ? -1 : condition.target}}
               onBouquetTap={() => {effect('sparkle'); sound('bloom');}}
             />
           <div className="room-collection">
@@ -579,7 +615,7 @@ export default function App() {
             {save.legacyBouquet.complete && !v2BouquetActive && <p className="migration-notice" role="note">{legacyFlowersMigrationNotice}</p>}
             <div className="daily-note">
               <Icon name={caredToday ? 'heart' : 'water'} size={27}/>
-              <strong>Chăm hoa hôm nay · {care.filter(answer => answer !== null).length}/{care.length}</strong>
+              <strong>Chăm hoa hôm nay · {care.length}/{careActivities.length}</strong>
             </div>
             <div className="bouquet-actions">
               <button className="pixel-raised palette-yellow" onClick={() => {
@@ -594,7 +630,8 @@ export default function App() {
               </button>
             </div>
           </>}
-          {screen === 'care' && <DailyCareScreen care={care} careAnswer={careAnswer} go={go}/>}
+          {screen === 'care' && <DailyCareScreen day={day} completed={care} active={activeCare} theme={save.theme}
+            reflection={save.reflections[day] ?? {}} onCare={startCare} onAnswer={reflectAnswer} go={go}/>}
         </section>
       </div>
     </main>

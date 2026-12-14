@@ -148,35 +148,118 @@ try {
   await settings.getByRole('button',{name:'Đóng cài đặt'}).click();
   const bell=page.locator('.palette-bell');
   await bell.click();
-  assert.equal(await page.locator('.notification-item').count(),7);
-  await capture(page, 'bouquet-notifications');
-  assert.equal(await page.locator('.notification-count').innerText(),'7');
+  assert.equal(await page.locator('.notification-item').count(),8);
   await page.getByRole('button',{name:'Đóng thông báo'}).click();
   assert.equal(await page.locator('.notification-count').count(),0);
-  await page.getByRole('button',{name:'Chăm hoa',exact:true}).click();
-  await page.locator('.care-card .yes-no button').nth(1).click();
-  assert.match((await font(page.locator('.care-card h3').first()))[0],/Handjet/);
+
+  const openCare = () => page.getByRole('button',{name:'Chăm hoa',exact:true}).click();
+  await openCare();
+  const reflectionToggle = () => page.getByRole('button',{name:'Tự suy ngẫm hôm nay (tùy chọn)',exact:true}).click();
+  await reflectionToggle();
+  assert.equal(await page.locator('.daily-reflection h3').count(),4);
+  const firstReflection = await page.locator('.daily-reflection h3').first().innerText();
+  await page.locator('.daily-reflection .yes-no button').first().click();
+  assert.ok(await page.locator('.daily-reflection .care-response').isVisible());
+  assert.equal(await page.locator('.care-progress').innerText(),'0/4 hoạt động hôm nay');
+  await page.getByRole('button',{name:'Bỏ qua phần tự suy ngẫm'}).click();
+  await page.getByRole('button',{name:'Về góc nhỏ',exact:true}).click();
+  await page.reload();
+  await openCare();
+  await reflectionToggle();
+  assert.equal(await page.locator('.daily-reflection h3').first().innerText(),firstReflection);
+  assert.equal(await page.locator('.daily-reflection .yes-no button').first().getAttribute('aria-pressed'),'true');
+  await page.getByRole('button',{name:'Bỏ qua phần tự suy ngẫm'}).click();
+
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const careRoom = page.locator('.screen-care .room');
+  const activity = id => page.locator('.care-action-'+id);
+  await page.evaluate(() => {
+    const create = AudioContext.prototype.createBuffer;
+    window.careSoundCues = [];
+    AudioContext.prototype.createBuffer = function (...args) {
+      window.careSoundCues.push(args[1] / args[2]);
+      return create.apply(this, args);
+    };
+  });
+  await sound.click();
+  async function finishActivity(id, count) {
+    await page.waitForFunction(({id,count}) =>
+      !document.querySelector('.room').dataset.care &&
+      document.querySelector('.care-action-'+id).disabled &&
+      document.querySelector('.care-progress').textContent.startsWith(count+'/4'), {id,count});
+  }
+
+  await activity('watering').click();
+  assert.equal(await careRoom.getAttribute('data-care'),'watering');
+  assert.equal(await activity('pruning').isDisabled(),true);
+  assert.equal(await page.locator('.care-progress').innerText(),'0/4 hoạt động hôm nay');
+  await page.waitForTimeout(710);
+  assert.ok(await careRoom.locator('.care-water-stream').evaluate(element => Number(getComputedStyle(element).opacity) > .5));
+  await capture(page, 'care-watering');
+  await finishActivity('watering',1);
   await bell.click();
   assert.ok(await page.getByText('Bình hoa đã được tưới nước.').isVisible());
   assert.equal(await page.locator('.notification-count').innerText(),'1');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.notification-count').count(),0);
-  await page.locator('.care-card .yes-no button').nth(3).click();
-  assert.equal(await page.locator('.notification-count').innerText(),'1');
+
+  assert.equal(await careRoom.locator('.care-attached-leaf').count(),1);
+  await activity('pruning').click();
+  await page.waitForTimeout(650);
+  await capture(page, 'care-scissors');
+  await page.waitForTimeout(395);
+  assert.ok(await careRoom.locator('.care-falling-leaf').evaluate(element => Number(getComputedStyle(element).opacity) > .5));
+  assert.equal(await careRoom.locator('.care-attached-leaf').evaluate(element => getComputedStyle(element).visibility), 'hidden');
+  await capture(page, 'care-falling-leaf');
+  await finishActivity('pruning',2);
+  assert.equal(await careRoom.locator('.care-attached-leaf').count(),0);
+  assert.equal(await careRoom.locator('.care-cut-leaf-on-table').count(),1);
+
+  await activity('light').click();
+  assert.equal(await careRoom.getAttribute('data-light'),'night');
+  assert.ok(await careRoom.locator('.care-lamp-glow').isVisible());
+  await capture(page, 'care-night-light');
+  await finishActivity('light',3);
+
+  const positionsBefore = await careRoom.locator('.canonical-head').evaluateAll(heads => heads.map(head => head.getAttribute('transform')));
+  await activity('replace-water').click();
+  await page.waitForTimeout(1000);
+  assert.equal(await careRoom.locator('.care-bouquet').evaluate(element => getComputedStyle(element).translate), '0px -15px');
+  await capture(page, 'care-old-water');
+  await page.waitForTimeout(870);
+  await capture(page, 'care-fresh-water');
+  await finishActivity('replace-water',4);
+  assert.deepEqual(await careRoom.locator('.canonical-head').evaluateAll(heads => heads.map(head => head.getAttribute('transform'))), positionsBefore);
+  assert.deepEqual(await page.evaluate(() => window.careSoundCues.map(seconds => Math.round(seconds*100))), [55, 9, 55, 55]);
+
   await page.reload();
-  await page.locator('.screen-home').waitFor();
-  assert.equal(await page.locator('.notification-count').innerText(),'1');
-  await bell.click(); assert.equal(await page.locator('.notification-item').count(),7);
+  assert.ok(await page.getByText('Chăm hoa hôm nay · 4/4').isVisible());
+  assert.equal(await page.locator('.care-attached-leaf').count(),0);
+  assert.equal(await page.locator('.care-cut-leaf-on-table').count(),1);
+  assert.equal(await page.locator('.notification-count').innerText(),'3');
+  await bell.click();
   await page.mouse.click(60,125);
   assert.equal(await bell.getAttribute('aria-expanded'),'false');
   assert.equal(await page.locator('.notification-count').count(),0);
-  await page.getByRole('button',{name:'Chăm hoa',exact:true}).click();
-  await page.locator('.care-card .yes-no button').nth(5).click();
-  await bell.click();
-  assert.equal(await page.locator('.notification-count').innerText(),'1');
-  await bell.click();
-  assert.equal(await page.locator('.notification-count').count(),0);
-  await page.getByRole('button',{name:'Hoa được chăm rồi · Về góc nhỏ'}).click();
+
+  await modes.click();
+  assert.equal(await page.locator('.room').getAttribute('data-light'),'night');
+  await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+  await page.reload();
+  assert.equal(await page.locator('.room').getAttribute('data-needs-water'),'true');
+  await page.setViewportSize({width:390,height:840});
+  await openCare();
+  await activity('light').click();
+  await page.waitForTimeout(580);
+  assert.equal(await careRoom.getAttribute('data-light'),'day');
+  assert.equal(await careRoom.locator('.window-curtain').first().evaluate(element => getComputedStyle(element).translate),'-9px');
+  await capture(page, 'care-day-light-mobile');
+  await finishActivity('light',1);
+  await activity('watering').click();
+  await finishActivity('watering',2);
+  assert.equal(await careRoom.getAttribute('data-needs-water'),'false');
+  await page.getByRole('button',{name:'Về góc nhỏ',exact:true}).click();
+  await page.emulateMedia({reducedMotion:'reduce'});
   for(const width of [900,768,390,320]){
     await page.setViewportSize({width,height:840});
     const [viewport,body]=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
@@ -198,12 +281,10 @@ try {
     }
   }
   await page.setViewportSize({width:390,height:840});
-  await modes.click();
-  assert.equal(await modes.getAttribute('aria-pressed'), 'false');
   await capture(page, 'bouquet-mobile-room-day');
   await page.getByRole('button',{name:'Sổ hoa',exact:true}).click();
   await capture(page, 'bouquet-mobile-journal-day');
   await page.keyboard.press('Escape');
   assert.deepEqual(errors,[]);
-  console.log('Chrome passed: real API 200; navigation and palettes, invariant room, action and panel geometry, journal privacy and state, notification persistence, Handjet typography, one-click letter, 1440/900/768/390/320px.');
+  console.log('Chrome passed: real API 200; four care actions with visual phases and audio cues, optional reflection, saved condition and daily rollover, notification persistence, journal privacy, one-click letter, 1440/900/768/390/320px.');
 } finally {await browser.close();}

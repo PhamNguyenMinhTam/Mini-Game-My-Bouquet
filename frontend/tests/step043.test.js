@@ -12,12 +12,12 @@ import {deleteSavedData, readSave, writeSave} from '../src/storage/gameStorage.j
 const today = '2026-12-14';
 const presented = items => new Map(items.map(item => [item.id, item.category]));
 
-test('daily events change from available to completed even for a negative reflection answer', () => {
+test('daily events change from available to completed when an activity completes', () => {
   const state = recordNotifications({items: []}, dailyCareEvents(today, []));
   const read = markNotificationsRead(state, presented(state.items));
   assert.equal(recordNotifications(read, dailyCareEvents(today, [])), read);
-  const partial = recordNotifications(read, dailyCareEvents(today, [false, null, null]));
-  assert.equal(partial.items.length, 3);
+  const partial = recordNotifications(read, dailyCareEvents(today, ['watering']));
+  assert.equal(partial.items.length, 4);
   const [watering] = visibleNotifications(partial, today);
   assert.equal(watering.category, 'completed');
   assert.equal(watering.read, false);
@@ -30,12 +30,12 @@ test('bouquet notifications reflect new discoveries and persist with bounded his
   assert.equal(bouquetEvents('next', today, 10, 0).length, 3);
   const initial = recordNotifications({items: []}, events);
   assert.equal(recordNotifications(initial, events), initial);
-  let history = recordNotifications(initial, dailyCareEvents(today, [true]));
+  let history = recordNotifications(initial, dailyCareEvents(today, ['watering']));
   for (let index = 0; index < HISTORY_LIMIT; index++) {
     history = recordNotifications(history, bouquetEvents(`bouquet-${index}`, today, 10, 0));
   }
   assert.equal(history.items.length, HISTORY_LIMIT);
-  assert.equal(recordNotifications(history, dailyCareEvents(today, [true])), history);
+  assert.equal(recordNotifications(history, dailyCareEvents(today, ['watering'])), history);
   const notifications = markNotificationsRead(history, presented(history.items.slice(-1)));
   const values = new Map();
   const storage = {setItem: values.set.bind(values), getItem: values.get.bind(values), removeItem: values.delete.bind(values)};
@@ -49,10 +49,10 @@ test('bouquet notifications reflect new discoveries and persist with bounded his
 test('closing notifications only marks the presented versions of items read', () => {
   const first = recordNotifications({items: []}, dailyCareEvents(today, []));
   const session = presented(first.items);
-  const changed = recordNotifications(first, dailyCareEvents(today, [true]));
+  const changed = recordNotifications(first, dailyCareEvents(today, ['watering']));
   const next = recordNotifications(changed, bouquetEvents('next', today, 10, 0));
   const closed = markNotificationsRead(next, session);
-  assert.deepEqual(closed.items.filter(item => item.read).map(item => item.type), ['light', 'pruning']);
+  assert.deepEqual(closed.items.filter(item => item.read).map(item => item.type), ['pruning', 'light', 'replace-water']);
   assert.equal(closed.items.find(item => item.type === 'watering').read, false);
   assert.equal(markNotificationsRead(closed, presented(closed.items)).items.every(item => item.read), true);
 });

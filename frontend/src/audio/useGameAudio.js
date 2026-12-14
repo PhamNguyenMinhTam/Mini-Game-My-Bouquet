@@ -18,6 +18,20 @@ export function useGameAudio(enabled){
   if(kind==='hover'){if(!engine.current||engine.current.state!=='running')return;const now=performance.now();if(now-lastHover.current<140)return;lastHover.current=now;note(1174.66,engine.current.currentTime,.07,.007,'sine');return;}
   if(kind==='tap'){const now=performance.now();if(now-lastTap.current<80)return;lastTap.current=now;}
   if(force)active.current=true;wake();const ctx=engine.current;if(!ctx)return;
+  if(kind==='pour'||kind==='snip'){
+   const duration=kind==='pour'?.55:.09;
+   const buffer=ctx.createBuffer(1,Math.round(ctx.sampleRate*duration),ctx.sampleRate);
+   const samples=buffer.getChannelData(0);
+   for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+   const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   source.buffer=buffer;filter.type='bandpass';filter.frequency.value=kind==='pour'?1150:3200;filter.Q.value=.65;
+   const now=ctx.currentTime;
+   gain.gain.setValueAtTime(.001,now);
+   gain.gain.linearRampToValueAtTime(kind==='pour'?.055:.11,now+.018);
+   gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+   source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start();
+   return;
+  }
   const sequences={tap:[784,1047],bloom:[523,659,784],arrival:[659,784,1047,1319],letter:[523,784,659,1047,1568]};
   (sequences[kind]||sequences.tap).forEach((f,i)=>note(f,ctx.currentTime+i*(kind==='tap'?.035:.11),kind==='tap'?.09:.36,kind==='tap'?.033:.052,'sine'));
  },[wake,note]);

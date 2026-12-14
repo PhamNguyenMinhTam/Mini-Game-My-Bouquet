@@ -51,6 +51,8 @@ export function hasPersistableData(save) {
     save.complete ||
     save.notifications.items.length > 0 ||
     Boolean(save.careDate) ||
+    Boolean(save.dailyCare?.day) ||
+    Object.keys(save.reflections ?? {}).length > 0 ||
     !save.sound ||
     save.theme !== defaults.theme ||
     JSON.stringify(save.custom) !== JSON.stringify(defaults.custom);

@@ -1,8 +1,9 @@
 import RoomWindow from './scene/RoomWindow.jsx';
+import {CareScene, OlderLeaf, fallenLeafPosition} from './scene/CareScene.jsx';
 import {RoomDecoration, RoomShelves, RoomTable} from './scene/RoomFurniture.jsx';
 import {FlowerArt} from './sprites/FlowerArt.jsx';
 import BouquetRenderer from './bouquet/BouquetRenderer.jsx';
-import {SCENE_WIDTH, SCENE_HEIGHT, vaseGeometry} from './bouquet/arrangementEngine.js';
+import {SCENE_WIDTH, SCENE_HEIGHT, vaseGeometry, bouquetPlacements, carePlacement, stemJoint} from './bouquet/arrangementEngine.js';
 import React, {useRef,useId} from 'react';
 import {sprites} from './sprites/flowerSprites.js';
 import legacyFlowers from '../features/flowers/flowers.json' with {type:'json'};
@@ -53,7 +54,7 @@ const vasePaths=[
  'M-16 0H16V17H9V22H3V26H13V30H-13V26H-3V22H-9V17H-16Z',
  'M-11 0H11V5H17V23H11V29H-11V23H-17V5H-11Z',
 ];
-export function Vase({custom,x=0,y=0,mini=false,expanded=false}){const uid=useId();return <g transform={`translate(${x} ${y})`}><defs><clipPath id={uid}><path d={vasePaths[custom.shape]}/></clipPath></defs><path d={vasePaths[custom.shape]} fill={vaseColors[custom.color]} stroke="#49415e" strokeWidth={mini?1.5:2}/><g clipPath={`url(#${uid})`}><path d="M-20 17H20V29H-20Z" fill="#b6cbed" opacity=".36"/><path d="M-7 0L3 28M6 0L-2 28" stroke="#7c9e83" opacity=".5"/><path d="M-14 6H-10V14H-14ZM-10 3H-5V6H-10ZM-9 21H-6V24H-9Z" fill="#fffdf6"/><path d="M-22 27H22V31H-22Z" fill="#64496d" opacity=".25"/><path d="M-13 26H13" stroke="#eee9ff" strokeWidth="2"/><path d="M-12 3V25H-7V3Z" fill="#fff4e5" opacity=".5"/><path d="M13 2V28H18V2Z" fill="#a884a2" opacity=".35"/>{custom.decor===0?<path d="M0 14L-10 8V20L0 14L10 8V20ZM-2 14V23H-6V21H-4V14H4V21H6V23H2V14Z" fill="#fff6dc" stroke="#b99ca7" strokeWidth=".7"/>:custom.decor===1?<path d="M-7 10H-2V12H2V10H7V16H4V19H2V21H-2V19H-4V16H-7Z" fill="#fff3eb"/>:custom.decor===2?<g transform="translate(-7 7) scale(.9)"><Icon name="flower"/></g>:custom.decor===3?<path d="M-9 7H-6V10H-9ZM4 11H7V14H4ZM-4 20H-1V23H-4ZM6 23H9V26H6Z" fill="#fff5df"/>:<path d="M-20 8H20M-20 17H20M-20 26H20" stroke="#fff2dd" strokeWidth="3"/>}{!mini && <path className="room-vase-glint" d="M-10 9H-8V12H-6V14H-8V17H-10V14H-12V12H-10Z" fill="#fffdf1"/>}</g>{!expanded && <path d="M-10 1H10" stroke="#fff2e5" strokeWidth="2"/>}</g>}
+export function Vase({custom,x=0,y=0,mini=false,expanded=false}){const uid=useId();return <g transform={`translate(${x} ${y})`}><defs><clipPath id={uid}><path d={vasePaths[custom.shape]}/></clipPath></defs><path d={vasePaths[custom.shape]} fill={vaseColors[custom.color]} stroke="#49415e" strokeWidth={mini?1.5:2}/><g clipPath={`url(#${uid})`}><path className="care-vase-water" d="M-20 17H20V29H-20Z" fill="#b6cbed" opacity=".36"/><path d="M-7 0L3 28M6 0L-2 28" stroke="#7c9e83" opacity=".5"/><path d="M-14 6H-10V14H-14ZM-10 3H-5V6H-10ZM-9 21H-6V24H-9Z" fill="#fffdf6"/><path d="M-22 27H22V31H-22Z" fill="#64496d" opacity=".25"/><path d="M-13 26H13" stroke="#eee9ff" strokeWidth="2"/><path d="M-12 3V25H-7V3Z" fill="#fff4e5" opacity=".5"/><path d="M13 2V28H18V2Z" fill="#a884a2" opacity=".35"/>{custom.decor===0?<path d="M0 14L-10 8V20L0 14L10 8V20ZM-2 14V23H-6V21H-4V14H4V21H6V23H2V14Z" fill="#fff6dc" stroke="#b99ca7" strokeWidth=".7"/>:custom.decor===1?<path d="M-7 10H-2V12H2V10H7V16H4V19H2V21H-2V19H-4V16H-7Z" fill="#fff3eb"/>:custom.decor===2?<g transform="translate(-7 7) scale(.9)"><Icon name="flower"/></g>:custom.decor===3?<path d="M-9 7H-6V10H-9ZM4 11H7V14H4ZM-4 20H-1V23H-4ZM6 23H9V26H6Z" fill="#fff5df"/>:<path d="M-20 8H20M-20 17H20M-20 26H20" stroke="#fff2dd" strokeWidth="3"/>}{!mini && <path className="room-vase-glint" d="M-10 9H-8V12H-6V14H-8V17H-10V14H-12V12H-10Z" fill="#fffdf1"/>}</g>{!expanded && <path d="M-10 1H10" stroke="#fff2e5" strokeWidth="2"/>}</g>}
 function RoomVase({custom}) {
   const {x, y, scaleX, scaleY, mouthHalfWidth, lipOffset} = vaseGeometry(custom.shape);
   return <g pointerEvents="none">
@@ -121,10 +122,23 @@ function Plant({x, y}) {
   </g>;
 }
 
-export function Room({answers=[],flowerIndexes,custom,positions=arrangementDefaults,preview=false,showVase=true,editable=false,selected=0,onSelect,onMove,fx='',onBouquetTap,canonicalIds=[],bouquetKey}){
+export function Room({answers=[],flowerIndexes,custom,positions=arrangementDefaults,preview=false,showVase=true,editable=false,selected=0,onSelect,onMove,fx='',onBouquetTap,canonicalIds=[],bouquetKey,care,condition}){
  const ref=useRef(null),drag=useRef(null),uid=useId();const ids=flowerIndexes??(answers.length?flowerIds(answers):preview?[0,6,10,15,23]:[]);
+ const needsWater = Boolean(condition?.needsWater) && !editable;
+ const vase = vaseGeometry(custom.shape);
+ const mouth = canonicalIds.length ? {x: vase.x, y: vase.y + vase.lipOffset * vase.scaleY, halfWidth: vase.mouthHalfWidth} :
+   {x: 161, y: 130 + vase.lipOffset, halfWidth: vase.mouthHalfWidth / vase.scaleX};
+ const target = condition?.target ?? -1;
+ const light = care?.id === 'light' ? care.mode : condition?.light;
+ const roomPositions = canonicalIds.length || !needsWater ? positions : positions.map((point, index) =>
+   carePlacement({...point, index}, true));
+ const canonicalTarget = target >= 0 && canonicalIds.length && !editable
+   ? bouquetPlacements(canonicalIds, positions, custom.shape, bouquetKey).find(flower => flower.index === target) : null;
+ const legacyTarget = target >= 0 && !canonicalIds.length && !editable ? roomPositions[target] : null;
+ const leaf = canonicalTarget ? stemJoint(carePlacement(canonicalTarget, needsWater)) : legacyTarget ?
+   {x: (legacyTarget.x + 161) / 2, y: (legacyTarget.y + 5 + 137) / 2, direction: target % 2 ? 1 : -1} : null;
  const move=(event)=>{if(drag.current===null)return;const box=ref.current.getBoundingClientRect();const scale=Math.min(box.width/320,box.height/210);const ox=box.left+(box.width-320*scale)/2,oy=box.top+(box.height-210*scale)/2;onMove?.(drag.current,{x:Math.max(112,Math.min(199,Math.round((event.clientX-ox)/scale))),y:Math.max(43,Math.min(102,Math.round((event.clientY-oy)/scale)))});};
- return <svg ref={ref} className={`room ${fx?'room-active':''}`} viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} aria-label="Căn phòng hoa pixel pastel" role="group" shapeRendering="crispEdges" onPointerMove={move} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
+ return <svg ref={ref} className={`room ${fx?'room-active':''}`} viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} aria-label="Căn phòng hoa pixel pastel" role="group" data-care={care?.id} data-light={light} data-needs-water={needsWater} data-recent-care={Boolean(condition?.recent)} data-recent-water={Boolean(condition?.recentWater)} style={care ? {'--care-duration': care.duration+'ms'} : undefined} shapeRendering="crispEdges" onPointerMove={move} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
  <defs><pattern id={`${uid}wall`} width="16" height="16" patternUnits="userSpaceOnUse">{custom.pattern===1?<path d="M7 7H9V9H7Z" fill="#be9eb4" opacity=".65"/>:custom.pattern===2?<path d="M0 0H3V16H0Z" fill="#fff7ef" opacity=".6"/>:custom.pattern===3?<path d="M0 0V16M0 0H16" stroke="#fff5ed" strokeWidth="2"/>:custom.pattern===4?<path d="M7 4H9V6H11V8H9V10H7V8H5V6H7Z" fill="#c2a4b9" opacity=".72"/>:null}</pattern></defs>
  <path d="M0 0H320V210H0Z" className="room-wall-color" fill={wallColors[custom.wall]}/><path d="M0 0H320V167H0Z" fill={`url(#${uid}wall)`}/>
  <path d="M0 0H320V5H0Z" fill="var(--room-ceiling, #d4b4ce)"/><path d="M0 5H320V7H0Z" fill="var(--room-ceiling-light, #fff1eb)"/>
@@ -135,12 +149,14 @@ export function Room({answers=[],flowerIndexes,custom,positions=arrangementDefau
  <RoomTable/>
  <Plant x={68} y={124}/>
  <RoomDecoration isPet={custom.item === 3}><SideItem kind={custom.item} x={232} y={132}/></RoomDecoration>
- {canonicalIds.length ? <BouquetRenderer ids={canonicalIds} positions={positions} shape={custom.shape} bouquetKey={bouquetKey} selected={selected} editable={editable} onSelect={onSelect} onMove={onMove} onTap={onBouquetTap}/> : <g className={fx?'bouquet-care':'bouquet-idle'}>{ids.map((id,i)=>{const pos=positions[i];return <g key={`${id}-${i}`}><path d={`M${pos.x} ${pos.y+5}L161 137`} stroke="#6e886e" strokeWidth="2"/><path d={`M${(pos.x+161)/2} ${(pos.y+137)/2}h-7v-5h4v2h3Z`} fill="#a4bd8d" stroke="#809b78" strokeWidth=".5"/></g>})}{ids.map((id,i)=>{const pos=positions[i];return <g key={`${id}-head-${i}`} className={editable?'draggable-flower':''} onPointerDown={editable?e=>{e.preventDefault();drag.current=i;e.currentTarget.setPointerCapture(e.pointerId);onSelect?.(i)}:undefined} onClick={!editable?onBouquetTap:undefined}>{editable&&selected===i&&<path d={`M${pos.x-17} ${pos.y-17}h34v34h-34Z`} fill="#fff6e4" fillOpacity=".4" stroke="#9972a6" strokeDasharray="2 2"/>}<Blossom id={id} x={pos.x-15} y={pos.y-15} scale={1.2}/></g>})}</g>}
- {showVase && (canonicalIds.length ? <RoomVase custom={custom}/> : <g><path d="M146 157H176V161H146Z" fill="#76596f" opacity=".28"/><Vase custom={custom} x={161} y={130}/></g>)}
+ <g className="care-bouquet">
+ {canonicalIds.length ? <BouquetRenderer ids={canonicalIds} positions={positions} shape={custom.shape} bouquetKey={bouquetKey} selected={selected} editable={editable} onSelect={onSelect} onMove={onMove} onTap={onBouquetTap} needsWater={needsWater}/> : <g className={fx?'bouquet-care':'bouquet-idle'}>{ids.map((id,i)=>{const pos=roomPositions[i];return <g key={`${id}-${i}`}><path d={`M${pos.x} ${pos.y+5}L161 137`} stroke="#6e886e" strokeWidth="2"/><path d={`M${(pos.x+161)/2} ${(pos.y+137)/2}h-7v-5h4v2h3Z`} fill="#a4bd8d" stroke="#809b78" strokeWidth=".5"/></g>})}{ids.map((id,i)=>{const pos=roomPositions[i];return <g key={`${id}-head-${i}`} className={editable?'draggable-flower':''} onPointerDown={editable?e=>{e.preventDefault();drag.current=i;e.currentTarget.setPointerCapture(e.pointerId);onSelect?.(i)}:undefined} onClick={!editable?onBouquetTap:undefined}>{editable&&selected===i&&<path d={`M${pos.x-17} ${pos.y-17}h34v34h-34Z`} fill="#fff6e4" fillOpacity=".4" stroke="#9972a6" strokeDasharray="2 2"/>}<Blossom id={id} x={pos.x-15} y={pos.y-15} scale={1.2}/></g>})}</g>}
+ {leaf && !condition?.pruned && <OlderLeaf leaf={leaf} className="care-attached-leaf"/>}
+ </g>
+ {showVase && <g className="care-vase" style={{transformOrigin: mouth.x+'px '+mouth.y+'px'}}>{canonicalIds.length ? <RoomVase custom={custom}/> : <g><path d="M146 157H176V161H146Z" fill="#76596f" opacity=".28"/><Vase custom={custom} x={161} y={130}/></g>}</g>}
+ {leaf && condition?.pruned && <OlderLeaf leaf={fallenLeafPosition(leaf, mouth)} className="care-cut-leaf-on-table"/>}
+ {showVase && <CareScene active={care} mouth={mouth} leaf={leaf} light={light}/>}
  <path d="M3 146H7V150H3ZM306 122H310V126H306Z" fill="#fff7db"/>
- {fx==='water'&&<g className="water-drops" fill="#89bfdc">{Array.from({length:7},(_,i)=><path key={i} d={`M${130+i*10} ${40+(i%3)*9}h2v6h-2Z`}/>)}</g>}
- {fx==='sun'&&<g className="sun-glow" fill="#fff0a8" opacity=".55"><path d="M63 55L215 144H128Z"/><path d="M96 42H100V46H96ZM191 69H195V73H191Z"/></g>}
- {fx==='scissors'&&<g className="falling-leaves" fill="#9eb887"><path d="M136 104H142V108H136ZM176 97H183V101H176ZM157 113H164V116H157Z"/></g>}
  {(fx==='sparkle'||preview)&&<g className="twinkles" fill="#fff5c9"><path d="M108 63H110V67H114V69H110V73H108V69H104V67H108ZM202 57H204V60H207V62H204V65H202V62H199V60H202ZM185 116H187V119H190V121H187V124H185V121H182V119H185Z"/></g>}
  </svg>
 }

@@ -1,6 +1,7 @@
 import {defaults, customizationSizes} from '../config/customization.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
+import {normalizeFlowerCare} from '../features/daily-care/dailyCareModel.js';
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
 import {ARRANGEMENT_VERSION} from '../graphics/bouquet/arrangementEngine.js';
 import {defaultHomeTheme} from '../config/homeThemes.js';
@@ -54,6 +55,9 @@ export function createDefaultSave() {
     notifications: {items: []},
     careDate: '',
     care: Array(careQuestions.length).fill(null),
+    dailyCare: {day: '', completed: []},
+    flowerCare: normalizeFlowerCare(),
+    reflections: {},
     sound: true,
     theme: defaultHomeTheme,
   };
