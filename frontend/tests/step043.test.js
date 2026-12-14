@@ -52,7 +52,7 @@ test('closing notifications only marks the presented versions of items read', ()
   const changed = recordNotifications(first, dailyCareEvents(today, ['watering']));
   const next = recordNotifications(changed, bouquetEvents('next', today, 10, 0));
   const closed = markNotificationsRead(next, session);
-  assert.deepEqual(closed.items.filter(item => item.read).map(item => item.type), ['pruning', 'light', 'replace-water']);
+  assert.deepEqual(closed.items.filter(item => item.read).map(item => item.type), ['light', 'pruning', 'replace-water']);
   assert.equal(closed.items.find(item => item.type === 'watering').read, false);
   assert.equal(markNotificationsRead(closed, presented(closed.items)).items.every(item => item.read), true);
 });

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {careActivities, dailyQuestions, finishCare, flowerCondition, normalizeReflections} from '../src/features/daily-care/dailyCareModel.js';
+import {careActivities, carePresentation, dailyQuestions, finishCare, flowerCondition, nextCareActivity, splitGraphemes} from '../src/features/daily-care/dailyCareModel.js';
+import {dailyCareEvents, recordNotifications} from '../src/features/notifications/notifications.js';
 import {createDefaultSave} from '../src/storage/saveSchema.js';
 import {normalizeSave} from '../src/storage/saveValidation.js';
 
@@ -44,4 +45,28 @@ test('existing partial care saves retain completed actions without inventing a r
   assert.deepEqual(migrated.dailyCare, {day, completed: ['watering', 'pruning']});
   assert.deepEqual(migrated.reflections, {});
   assert.equal(migrated.flowerCare.prunedOn, '');
+});
+
+test('daily questions resume in order, and gentle care uses the same action and audio stages', () => {
+  assert.deepEqual(careActivities.map(activity => activity.id), ['watering', 'light', 'pruning', 'replace-water']);
+  assert.equal(nextCareActivity(['watering', 'pruning']).id, 'light');
+  assert.equal(nextCareActivity(careActivities.map(activity => activity.id)), undefined);
+  for (const activity of careActivities) {
+    const full = carePresentation(activity, false, false);
+    const gentle = carePresentation(activity, true, false);
+    assert.ok(gentle.duration > full.duration);
+    assert.deepEqual(gentle.cues.map(([, cue]) => cue), full.cues.map(([, cue]) => cue));
+    assert.ok(gentle.cues.every(([time]) => time < gentle.duration));
+  }
+  const complete = careActivities.map(activity => activity.id);
+  const state = recordNotifications({items: []}, dailyCareEvents(day, complete));
+  assert.equal(state.items.filter(item => item.id === day + ':daily-care').length, 1);
+  assert.equal(recordNotifications(state, dailyCareEvents(day, complete)), state);
+});
+
+test('thought typing retains composed Vietnamese characters', () => {
+  assert.deepEqual(splitGraphemes('a\u0306\u0301 o\u031b\u0309'), ['ắ', ' ', 'ở']);
+  for (const activity of careActivities) {
+    assert.equal(splitGraphemes(activity.thought).join(''), activity.thought.normalize('NFC'));
+  }
 });

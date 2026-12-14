@@ -1,30 +1,111 @@
-.care-activities {
+.gameplay-screen .care-progress { margin: 0 0 13px; color: var(--game-muted); }
+.care-question { display: grid; gap: 14px; }
+.care-question-action { display: flex; align-items: center; gap: 8px; color: var(--game-muted); }
+.care-question-action svg { width: 42px; height: 30px; }
+.care-question h2 {
+  color: var(--game-ink);
+  font: 730 clamp(24px, 3vw, 32px)/1.1 var(--game-pixel-font);
+  margin: 0;
+}
+.care-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.care-answers .pixel-raised { min-height: 54px; font: 750 24px/1 var(--game-pixel-font); }
+.care-action-status { min-height: 24px; margin: 0; color: var(--game-muted); }
+
+.care-thought {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  place-items: center;
+  width: min(29%, 264px);
+  min-height: 178px;
+  padding: 29px 24px;
+  border: 0;
+  background: none;
+  color: #59354c;
+  text-align: center;
+  cursor: pointer;
 }
-.gameplay-screen .care-activities .care-action {
-  --button-bg: var(--game-card);
-  --button-ink: var(--game-ink);
-  --button-edge: var(--game-edge);
-  --button-highlight: var(--game-raised);
-  --button-shadow: var(--game-shadow);
-  display: flex;
-  justify-content: flex-start;
-  min-height: 63px;
-  padding: 6px;
-  text-align: left;
-  font: 660 19px/1.05 var(--game-pixel-font);
+.care-thought[data-complete="true"] { cursor: default; }
+.care-cloud, .care-thought-text { animation: care-cloud-in 300ms 160ms ease-out both; }
+.care-cloud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.care-thought-text, .care-thought-sizing { grid-area: 1 / 1; font: 650 20px/1.12 var(--game-pixel-font); }
+.care-thought-text { position: relative; }
+.care-thought-sizing { visibility: hidden; }
+.care-thought-tail {
+  position: absolute;
+  left: -25px;
+  top: 72%;
+  width: 34px;
+  height: 32px;
 }
-.care-activities .care-action svg { width: 40px; height: 28px; }
-.care-action span { display: grid; gap: 4px; }
-.care-action small { font: 650 13px/1 system-ui, sans-serif; color: var(--game-muted); }
-.care-activities .care-action:disabled { cursor: default; transform: none; }
-.gameplay-screen .care-progress { margin: 9px 0 12px; color: var(--game-muted); }
-.daily-reflection .care-cards { margin-top: 12px; }
-.daily-reflection .yes-no { display: flex; flex-wrap: wrap; }
-.daily-reflection .yes-no button { flex: 1 1 auto; min-height: 40px; }
-.daily-reflection .care-response p { margin: 6px 0 0; }
+.care-thought-tail i {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff5df;
+  border: 2px solid #795169;
+  box-shadow: 1px 2px #ae748e80;
+  animation: care-bubble-in 215ms ease-out both;
+}
+.care-thought-tail i:nth-child(1) { width: 6px; left: 0; bottom: 1px; }
+.care-thought-tail i:nth-child(2) { width: 9px; left: 9px; bottom: 8px; animation-delay: 70ms; }
+.care-thought-tail i:nth-child(3) { width: 13px; left: 20px; bottom: 18px; animation-delay: 140ms; }
+.care-thought[data-revealed="true"] :is(.care-cloud, .care-thought-text, i) { animation: none; }
+@keyframes care-bubble-in { from { opacity: 0; scale: .5; } to { opacity: 1; scale: 1; } }
+@keyframes care-cloud-in { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+@media (max-width: 1100px) {
+  .care-thought { position: relative; top: auto; right: auto; width: min(88%, 410px); margin: 12px 8px 10px auto; min-height: 145px; }
+  .care-thought-tail { top: -16px; left: 13%; rotate: 66deg; }
+}
+
+.room {
+  --care-lift: -15px;
+  --care-vase-tilt: -17deg;
+  --care-sway-forward: 1.5deg;
+  --care-sway-back: -1deg;
+  --care-can-rise: 30deg;
+  --care-scissors-start: 32px;
+  --care-light-end: 1;
+  --care-petals-brightness: 1.2;
+  --care-tumble: 24deg;
+  --care-drift: 10px;
+}
+.room[data-gentle="true"] {
+  --care-lift: -11px;
+  --care-vase-tilt: -13deg;
+  --care-sway-forward: .65deg;
+  --care-sway-back: -.4deg;
+  --care-can-rise: 16deg;
+  --care-scissors-start: 24px;
+  --care-light-end: .68;
+  --care-petals-brightness: 1.08;
+  --care-tumble: 10deg;
+  --care-drift: 5px;
+}
+.room[data-gentle="true"] .window-curtain { transition-duration: 710ms; }
+.care-water-drop { animation: care-drop .68s linear infinite; }
+.care-window-dust rect { animation: care-dust 1.3s ease-in-out infinite; }
+.room[data-gentle="true"] .care-water-drop { animation-duration: .88s; }
+.room[data-gentle="true"] .care-window-dust rect { animation-duration: 1.55s; }
+.care-tumbling-leaf { transform-box: fill-box; transform-origin: center; animation: care-leaf-roll var(--care-duration) linear both; }
+@keyframes care-drop {
+  0% { translate: 0 0; opacity: 0; }
+  23%, 77% { opacity: 1; }
+  100% { translate: -1px 26px; opacity: 0; }
+}
+@keyframes care-dust {
+  0% { translate: 0 0; opacity: 0; }
+  44% { opacity: .9; }
+  100% { translate: var(--care-drift) 4px; opacity: 0; }
+}
+@keyframes care-leaf-roll {
+  0%, 48%, 100% { rotate: 0deg; }
+  67% { rotate: var(--care-tumble); }
+  83% { rotate: calc(var(--care-tumble) * -.65); }
+}
 
 .room[data-care] .canonical-sway-part { animation: none; }
 .room[data-light="day"] .window-curtain { translate: -9px 0; scale: .72 1; }
@@ -50,23 +131,23 @@
 .care-scissors .care-blade-bottom { --blade-turn: 12deg; animation: care-blades var(--care-duration) ease-in-out both; }
 .care-falling-leaf { animation: care-leaf-fall var(--care-duration) linear both; }
 
-@keyframes care-light-in { from {opacity: 0} to {opacity: 1} }
-@keyframes care-petal-light { 0%, 100% {filter: none} 45% {filter: brightness(1.2)} }
-@keyframes care-water-sway { 0%, 35%, 100% {rotate: 0deg} 55% {rotate: 1.5deg} 80% {rotate: -1deg} }
-@keyframes care-bouquet-lift { 0%, 100% {translate: 0 0} 22%, 85% {translate: 0 -15px} }
-@keyframes care-vase-tip { 0%, 18%, 55%, 100% {rotate: 0deg} 28%, 44% {rotate: -17deg} }
+@keyframes care-light-in { from {opacity: 0} to {opacity: var(--care-light-end)} }
+@keyframes care-petal-light { 0%, 100% {filter: none} 45% {filter: brightness(var(--care-petals-brightness))} }
+@keyframes care-water-sway { 0%, 35%, 100% {rotate: 0deg} 55% {rotate: var(--care-sway-forward)} 80% {rotate: var(--care-sway-back)} }
+@keyframes care-bouquet-lift { 0%, 100% {translate: 0 0} 22%, 85% {translate: 0 var(--care-lift)} }
+@keyframes care-vase-tip { 0%, 18%, 55%, 100% {rotate: 0deg} 28%, 44% {rotate: var(--care-vase-tilt)} }
 @keyframes care-vase-drain { 0%, 24% {opacity: .36} 44%, 57% {opacity: 0} 82%, 100% {opacity: .61} }
-@keyframes care-can-tilt { 0%, 100% {rotate: 30deg; opacity: 0} 12% {opacity: 1} 28%, 75% {rotate: 0deg; opacity: 1} }
+@keyframes care-can-tilt { 0%, 100% {rotate: var(--care-can-rise); opacity: 0} 12% {opacity: 1} 28%, 75% {rotate: 0deg; opacity: 1} }
 @keyframes care-watering-flow { 0%, 25%, 80%, 100% {opacity: 0} 27%, 75% {opacity: 1} }
-@keyframes care-fresh-tilt { 0%, 48%, 100% {rotate: 30deg} 58%, 84% {rotate: 0deg} }
+@keyframes care-fresh-tilt { 0%, 48%, 100% {rotate: var(--care-can-rise)} 58%, 84% {rotate: 0deg} }
 @keyframes care-fresh-water { 0%, 52%, 87%, 100% {opacity: 0} 57%, 82% {opacity: 1} }
 @keyframes care-old-water { 0%, 18%, 52%, 100% {opacity: 0} 25%, 46% {opacity: 1} }
 @keyframes care-flow-move { to {stroke-dashoffset: -8} }
 @keyframes care-scissors-in {
-  0% {translate: 32px 0; opacity: 0}
+  0% {translate: var(--care-scissors-start) 0; opacity: 0}
   9%, 57% {opacity: 1}
   42%, 53% {translate: 16px 0}
-  100% {translate: 34px 0; opacity: 0}
+  100% {translate: var(--care-scissors-start) 0; opacity: 0}
 }
 @keyframes care-blades { 0%, 40%, 62%, 100% {rotate: 0deg} 46%, 54% {rotate: var(--blade-turn)} }
 @keyframes care-leaf-cut { 0% {visibility: visible} 48%, 100% {visibility: hidden} }
@@ -79,11 +160,12 @@
 
 @media (max-width: 840px) {
   .gameplay-screen .screen-care .room-panel { position: sticky; top: 0; z-index: 2; }
-  .gameplay-screen .screen-care .room-collection { display: none; }
+  .gameplay-screen .screen-care .room-panel:has(.care-thought) { position: static; }
   .gameplay-screen .screen-care .room { max-height: min(40dvh, 320px); background: #f5e0e5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .room .window-curtain { transition: none; }
+  .care-thought :is(.care-cloud, .care-thought-text, i) { animation: none; }
   .room[data-care] *, .care-flow-highlight, .care-old-stream { animation: none !important; }
   .room[data-care="pruning"] .care-attached-leaf { visibility: hidden; }
   .room[data-care="pruning"] .care-scissors { translate: 16px 0; }

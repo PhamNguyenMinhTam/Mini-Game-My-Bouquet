@@ -1,11 +1,48 @@
 import bank from '../../../../knowledge-base/v2/daily-care.json' with {type: 'json'};
 
 export const careActivities = [
-  {id: 'watering', label: 'Tưới nước', message: 'Bình hoa đã được tưới nước.', duration: 1900, cues: [[510, 'pour']]},
-  {id: 'pruning', label: 'Tỉa lá', message: 'Lá già đã được tỉa gọn.', duration: 1750, cues: [[805, 'snip']]},
-  {id: 'light', label: 'Chăm ánh sáng', message: 'Góc hoa đã được chăm ánh sáng.', duration: 1500, cues: [[220, 'bloom']]},
-  {id: 'replace-water', label: 'Thay nước', message: 'Bình hoa đã có nước mới.', duration: 3000, cues: [[730, 'pour'], [1720, 'pour']]},
+  {
+    id: 'watering', label: 'Tưới nước', message: 'Bình hoa đã được tưới nước.', duration: 1900, cues: [[510, 'pour']],
+    question: 'Hôm nay, bạn đã nhớ uống nước chưa?',
+    thought: 'Nếu hôm nay bạn chưa kịp uống đủ nước, mình mong bạn sẽ dành một chút thời gian để chăm sóc bản thân nhé. Cùng tưới nước cho những bông hoa này nào!',
+  },
+  {
+    id: 'light', label: 'Đón ánh sáng', message: 'Góc hoa đã được chăm ánh sáng.', duration: 1500, cues: [[220, 'bloom']],
+    question: 'Hôm nay, bạn đã dành thời gian để nghỉ ngơi chưa?',
+    thought: 'Nếu hôm nay bạn chưa có thời gian nghỉ ngơi, hãy dành một khoảng nhỏ cho riêng mình nhé. Bạn cũng xứng đáng được đón nhận những điều ấm áp.',
+  },
+  {
+    id: 'pruning', label: 'Tỉa lá', message: 'Lá già đã được tỉa gọn.', duration: 1750, cues: [[805, 'snip']],
+    question: 'Hôm nay, bạn đã dành cho mình một chút dịu dàng chưa?',
+    thought: 'Đôi khi, chúng mình cũng cần nhẹ nhàng buông xuống những điều khiến bản thân mệt mỏi. Hãy dịu dàng với chính mình hơn một chút nhé.',
+  },
+  {
+    id: 'replace-water', label: 'Thay nước', message: 'Bình hoa đã có nước mới.', duration: 3000, cues: [[730, 'pour'], [1720, 'pour']],
+    question: 'Hôm nay, bạn đã dành thời gian cho một điều mình yêu thích chưa?',
+    thought: 'Nếu hôm nay bạn chưa có thời gian làm điều mình yêu thích, vẫn còn những khoảnh khắc khác đang chờ bạn. Mình mong bạn sẽ tìm được một niềm vui nhỏ cho riêng mình.',
+  },
 ];
+
+export function nextCareActivity(completed) {
+  return careActivities.find(activity => !completed.includes(activity.id));
+}
+
+export function carePresentation(activity, gentle, reduced) {
+  const pace = gentle ? 1.2 : 1;
+  return {
+    gentle,
+    duration: reduced ? 350 : Math.round(activity.duration * pace),
+    cues: reduced ? activity.cues.slice(0, 1).map(([, cue]) => [0, cue]) :
+      activity.cues.map(([at, cue]) => [Math.round(at * pace), cue]),
+  };
+}
+
+export function splitGraphemes(message) {
+  const text = message.normalize('NFC');
+  return typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter('vi', {granularity: 'grapheme'}).segment(text), item => item.segment)
+    : Array.from(text);
+}
 
 const legacyActivities = ['watering', 'light', 'pruning'];
 const activityIds = new Set(careActivities.map(activity => activity.id));

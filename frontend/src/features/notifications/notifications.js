@@ -36,11 +36,18 @@ export function recordNotifications(state, events) {
 }
 
 export function dailyCareEvents(day, completed) {
-  return careActivities.map(({id, label, message}) => ({
+  const events = careActivities.map(({id, label, message}) => ({
     id: `${day}:${id}`, type: id, title: label, localDate: day, relatedAction: 'care',
     category: completed.includes(id) ? 'completed' : 'today',
     message: completed.includes(id) ? message : 'Bạn có thể ghé chăm bình hoa nếu muốn.',
   }));
+  if (careActivities.every(({id}) => completed.includes(id))) {
+    events.push({
+      id: `${day}:daily-care`, type: 'daily-care', title: 'Đã chăm hoa hôm nay', localDate: day, relatedAction: 'care',
+      category: 'completed', message: 'Bình hoa đã được tưới, đón ánh sáng, tỉa lá và thay nước.',
+    });
+  }
+  return events;
 }
 
 export function bouquetEvents(id, day, flowerCount, discoveryCount) {

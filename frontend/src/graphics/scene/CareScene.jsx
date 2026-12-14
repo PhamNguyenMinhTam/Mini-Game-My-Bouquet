@@ -52,7 +52,7 @@ export function fallenLeafPosition(leaf, mouth) {
   return {...leaf, x: mouth.x + side * Math.max(46, mouth.halfWidth + 22), y: 147};
 }
 
-function Pour({mouth, replacement}) {
+function Pour({mouth, replacement, gentle}) {
   return <g transform={`translate(${mouth.x} ${mouth.y})`} className={replacement ? 'care-fresh-pour' : undefined}>
     <g transform="translate(1 -29)">
       <g className="care-can" transform="rotate(-24)">
@@ -63,6 +63,9 @@ function Pour({mouth, replacement}) {
       <path d="M1 -28Q-3 -17 0 0" stroke="#729fc5" strokeWidth="3" fill="none"/>
       <path d="M1 -28Q-3 -17 0 0" className="care-flow-highlight" stroke="#d0f2f3" strokeDasharray="2 5" fill="none"/>
       <path d="M-6 -2H-4V0H-6ZM4 -2H6V0H4Z" fill="#bfebef"/>
+      {Array.from({length: gentle ? 2 : 5}, (_, index) => <rect key={index}
+        className="care-water-drop" x={index % 2 ? 2 : -2} y="-26" width="1.5" height="2"
+        fill="#bce8f0" style={{animationDelay: `${-index * .14}s`}}/>)}
     </g>
   </g>;
 }
@@ -72,19 +75,24 @@ export function CareScene({active, mouth, leaf, light}) {
   const landed = leaf && fallenLeafPosition(leaf, mouth);
   return <g className="room-care-illustration" pointerEvents="none" aria-hidden="true">
     {light === 'day' && <path className="care-window-rays" d="M53 69L122 113H140ZM55 79L111 125H124ZM56 62L148 99H163Z" fill="#fff3b0" opacity=".48"/>}
+    {id === 'light' && light === 'day' && <g className="care-window-dust" fill="#fff6cf">
+      {Array.from({length: active.gentle ? 3 : 8}, (_, index) =>
+        <rect key={index} x={61 + index * 8} y={72 + index * 4 + (index % 2) * 7} width="2" height="2"
+          style={{animationDelay: `${-index * .17}s`}}/>)}
+    </g>}
     {light === 'night' && <g className="care-lamp-glow">
       <path d="M292 153H306L317 177H280Z" fill="#ffd790" opacity=".33"/>
       <path d="M298 153H303L310 171H288Z" fill="#ffe1a5" opacity=".37"/>
     </g>}
     <path d="M291 165H307V168H291Z" fill="#927481" opacity=".26"/>
     <g transform="translate(299 154)" opacity={light === 'night' ? 1 : .8}><CareTool id="light" mode="night"/></g>
-    {id === 'watering' && <Pour mouth={mouth}/>}
+    {id === 'watering' && <Pour mouth={mouth} gentle={active.gentle}/>}
     {id === 'pruning' && leaf && <>
       <g transform={`translate(${leaf.x} ${leaf.y}) scale(${leaf.direction} 1)`}>
         <g className="care-scissors"><CareTool id="pruning"/></g>
       </g>
       <g style={{'--fall-y': `${landed.y - leaf.y}px`, '--fall-x': `${landed.x - leaf.x}px`}} className="care-falling-leaf">
-        <OlderLeaf leaf={leaf}/>
+        <OlderLeaf leaf={leaf} className="care-tumbling-leaf"/>
       </g>
     </>}
     {id === 'replace-water' && <>
@@ -93,7 +101,7 @@ export function CareScene({active, mouth, leaf, light}) {
         <path d="M28 25H50V28H28Z" fill="#9eb7b1"/>
         <path className="care-old-stream" d={`M${mouth.halfWidth} -2Q29 4 34 25`} fill="none" stroke="#9bab91" strokeWidth="3" strokeDasharray="6 2"/>
       </g>
-      <Pour mouth={mouth} replacement/>
+      <Pour mouth={mouth} replacement gentle={active.gentle}/>
     </>}
   </g>;
 }

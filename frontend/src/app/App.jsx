@@ -11,7 +11,6 @@ import FlowerJournal from '../features/flowers/FlowerJournal.jsx';
 import NotificationPanel from '../features/notifications/NotificationPanel.jsx';
 import {bouquetEvents, dailyCareEvents, markNotificationsRead, recordNotifications, visibleNotifications} from '../features/notifications/notifications.js';
 import './step043.css';
-import legacyFlowers from '../features/flowers/flowers.json' with {type: 'json'};
 import {flowerIndex, flowerById, v2Flowers} from '../features/flowers/flowerCatalog.js';
 import {questions, levels, responseScale, narrativeGroups} from '../features/questionnaire/questionnaireData.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
@@ -30,12 +29,12 @@ import SectionHeading from '../components/common/SectionHeading.jsx';
 import Choices from '../features/customization/Choices.jsx';
 import QuestionnaireScreen from '../features/questionnaire/QuestionnaireScreen.jsx';
 import DailyCareScreen from '../features/daily-care/DailyCareScreen.jsx';
-import {careActivities, finishCare, flowerCondition, normalizeFlowerCare, normalizeReflections} from '../features/daily-care/dailyCareModel.js';
+import CareThought from '../features/daily-care/CareThought.jsx';
+import {careActivities, carePresentation, finishCare, flowerCondition, nextCareActivity, normalizeFlowerCare} from '../features/daily-care/dailyCareModel.js';
 import './daily-care.css';
 
 const questionById = new Map(questions.map(question => [question.id, question]));
 const groupById = new Map(narrativeGroups.map(group => [group.id, group]));
-const legacyFlowerName = index => legacyFlowers[index]?.name ?? 'Hoa phiên bản cũ';
 const legacyFlowersMigrationNotice = 'My Bouquet vừa có thêm những bông hoa và lời nhắn mới. Bạn có thể tạo một bình hoa mới từ bộ câu hỏi đã được mở rộng nhé.';
 
 export default function App() {
@@ -60,6 +59,7 @@ export default function App() {
   const care = save.dailyCare.day === day ? save.dailyCare.completed : [];
   const caredToday = care.length === careActivities.length;
   const [activeCare, setActiveCare] = useState(null);
+  const [careResult, setCareResult] = useState(null);
   const careRun = useRef(null);
   const music = useGameAudio(save.sound);
   const burstTimer = useRef(null);
@@ -86,7 +86,7 @@ export default function App() {
     ? save.positions
     : save.legacyBouquet.positions;
   const hasBouquet = v2BouquetActive || save.legacyBouquet.complete;
-  const condition = flowerCondition(save.flowerCare, day, displayedV2Flowers.length || displayedIndexes.length);
+  const condition = flowerCondition(save.flowerCare, activeCare?.day ?? day, displayedV2Flowers.length || displayedIndexes.length);
   const firstBouquetSetup = v2BouquetActive && !save.hasVase;
   const compositionBusy = compositionStatus === 'loading';
   const step = save.questionnaire.currentQuestionIndex;
@@ -185,6 +185,7 @@ export default function App() {
     setSave(createDefaultSave());
     careRun.current = null;
     setActiveCare(null);
+    setCareResult(null);
     setNewFlowers([]);
     setCompositionStatus('idle');
     setCompositionError('');
@@ -195,7 +196,11 @@ export default function App() {
   }
 
   function go(next) {
-    if (careRun.current && next !== screen) return;
+    if (screen === 'care' && next !== 'care') {
+      careRun.current = null;
+      setActiveCare(null);
+      setCareResult(null);
+    }
     sound();
     setScreen(next);
     setInspectedSlot(null);
@@ -410,26 +415,27 @@ export default function App() {
   }
 
   function openCare() {
+    setDay(localDay());
     go('care');
   }
 
-  function startCare(id) {
+  function startCare(id, answer) {
     const today = localDay();
-    if (careRun.current || (save.dailyCare.day === today && save.dailyCare.completed.includes(id))) return;
-    const activity = careActivities.find(item => item.id === id);
-    if (!activity) return;
+    if (careRun.current || careResult) return;
+    const activity = nextCareActivity(save.dailyCare.day === today ? save.dailyCare.completed : []);
     setDay(today);
+    if (activity?.id !== id) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const run = {...activity, day: today, mode: save.theme, duration: reduced ? 350 : activity.duration,
-      cues: reduced ? activity.cues.slice(0, 1).map(([, cue]) => [0, cue]) : activity.cues};
+    const gentle = answer === false;
+    const run = {id, day: today, mode: save.theme, ...carePresentation(activity, gentle, reduced)};
     careRun.current = run;
     setActiveCare(run);
+    setCareResult({...activity, gentle});
   }
 
-  function reflectAnswer(questionId, value) {
-    setSave(current => ({...current, reflections: normalizeReflections({
-      ...current.reflections, [day]: {...current.reflections[day], [questionId]: value},
-    })}));
+  function continueCare() {
+    if (caredToday) go('home');
+    else setCareResult(null);
   }
 
   const titles = {
@@ -452,10 +458,7 @@ export default function App() {
   const previewFlowers = screen === 'reflect'
     ? questions.map(({id}, index) => answerVector[index] === null ? null : resolveFlower(id, answerVector[index]))
     : null;
-  const inspectedFlower = inspectedSlot === null ? null : previewFlowers
-    ? previewFlowers[inspectedSlot]
-    : flowerById(displayedV2Flowers[inspectedSlot]);
-  const inspectedLegacy = inspectedSlot !== null && !previewFlowers ? displayedIndexes[inspectedSlot] : undefined;
+  const inspectedFlower = inspectedSlot === null ? null : previewFlowers?.[inspectedSlot];
   const letterNetwork = v2BouquetActive ? {status: 'ready', data: save.activeBouquet.letter} : legacyLetter.network;
   const secondaryActions = [
     ...(screen === 'reflect' ? [
@@ -486,9 +489,10 @@ export default function App() {
     if (event.pointerType === 'mouse' && button && !button.contains(event.relatedTarget)) music.play('hover');
   }} onClickCapture={event => {
     const button = event.target.closest('button:not(:disabled)');
-    if (!button || button.classList.contains('letter-envelope')) return;
+    if (!button || button.matches('.letter-envelope, .care-thought')) return;
     music.wake();
     music.play('tap');
+    if (button.matches('.care-answers button')) return;
     const rect = button.getBoundingClientRect();
     setBurst({
       x: event.detail ? event.clientX : rect.left + rect.width / 2,
@@ -524,32 +528,25 @@ export default function App() {
               condition={{...condition, target: care.includes('pruning') && !condition.pruned ? -1 : condition.target}}
               onBouquetTap={() => {effect('sparkle'); sound('bloom');}}
             />
-          <div className="room-collection">
-            <div className="collection-toolbar">
-              <span>Bộ hoa của bạn</span>
-            </div>
+          {screen === 'care' && careResult?.gentle && <CareThought key={careResult.id} message={careResult.thought}/>}
+          {previewFlowers && <div className="room-collection">
+            <div className="collection-toolbar"><span>Bộ hoa của bạn</span></div>
             <div className="flower-tray" aria-label="Mười vị trí hoa trong bó">
-              {Array.from({length: questions.length}, (_, index) => {
-                const flowerIndexValue = previewFlowers ? undefined : displayedIndexes[index];
-                const v2Flower = previewFlowers ? previewFlowers[index] : flowerById(displayedV2Flowers[index]);
-                const hasFlower = Boolean(v2Flower) || flowerIndexValue !== undefined;
-                const name = v2Flower?.vietnameseName ?? (flowerIndexValue !== undefined ? legacyFlowerName(flowerIndexValue) : null);
-                return <button disabled={!hasFlower} className={`tray-cell ${hasFlower ? 'has-flower' : ''} ${(screen === 'arrange' ? selected === index : inspectedSlot === index) ? 'selected' : ''}`} key={v2Flower?.id ?? index} onClick={() => {
-                  if (screen === 'arrange') setSelected(index);
-                  else setInspectedSlot(index);
-                  sound();
-                }} aria-label={name ? `Chọn ${name}` : `Chỗ hoa ${index + 1}`} aria-pressed={hasFlower ? (screen === 'arrange' ? selected === index : inspectedSlot === index) : undefined}>
-                  {hasFlower ? <FlowerIcon id={flowerIndexValue} flowerId={v2Flower?.id} stem={false} name={name}/> : <span className="empty-slot">?</span>}
-                  <small>{name ?? `Hoa ${index + 1}`}</small>
-                </button>;
-              })}
+              {previewFlowers.map((flower, index) => <button type="button" disabled={!flower}
+                className={['tray-cell', flower && 'has-flower', inspectedSlot === index && 'selected'].filter(Boolean).join(' ')}
+                key={questions[index].id} onClick={() => {setInspectedSlot(index); sound();}}
+                aria-label={flower ? `Chọn ${flower.vietnameseName}` : `Chỗ hoa ${index + 1}`}
+                aria-pressed={flower ? inspectedSlot === index : undefined}>
+                {flower ? <FlowerIcon flowerId={flower.id} stem={false} name={flower.vietnameseName}/> :
+                  <span className="empty-slot">?</span>}
+                <small>{flower?.vietnameseName ?? `Hoa ${index + 1}`}</small>
+              </button>)}
             </div>
-            {screen !== 'arrange' && (inspectedFlower || inspectedLegacy !== undefined) && <section className="flower-detail slot-detail" aria-live="polite">
-              {inspectedFlower ? <FlowerDetails flower={inspectedFlower}/> :
-                <><FlowerIcon id={inspectedLegacy}/><strong>{legacyFlowerName(inspectedLegacy)}</strong></>}
+            {inspectedFlower && <section className="flower-detail slot-detail" aria-live="polite">
+              <FlowerDetails flower={inspectedFlower}/>
               <CloseButton className="close-detail" onClick={() => setInspectedSlot(null)} aria-label="Đóng chi tiết hoa"/>
             </section>}
-          </div>
+          </div>}
         </section>
         <section className="interaction-panel">
           <h1 className={screen === 'reflect' ? 'game-sr-only' : 'panel-title'} ref={heading} tabIndex={-1}>{titles[screen]}</h1>
@@ -615,7 +612,7 @@ export default function App() {
             {save.legacyBouquet.complete && !v2BouquetActive && <p className="migration-notice" role="note">{legacyFlowersMigrationNotice}</p>}
             <div className="daily-note">
               <Icon name={caredToday ? 'heart' : 'water'} size={27}/>
-              <strong>Chăm hoa hôm nay · {care.length}/{careActivities.length}</strong>
+              <strong>Chăm hoa hôm nay: {care.length}/{careActivities.length}</strong>
             </div>
             <div className="bouquet-actions">
               <button className="pixel-raised palette-yellow" onClick={() => {
@@ -630,8 +627,8 @@ export default function App() {
               </button>
             </div>
           </>}
-          {screen === 'care' && <DailyCareScreen day={day} completed={care} active={activeCare} theme={save.theme}
-            reflection={save.reflections[day] ?? {}} onCare={startCare} onAnswer={reflectAnswer} go={go}/>}
+          {screen === 'care' && <DailyCareScreen completed={care} active={activeCare} result={careResult} theme={save.theme}
+            onAnswer={startCare} onContinue={continueCare} onLeave={() => go('home')}/>}
         </section>
       </div>
     </main>

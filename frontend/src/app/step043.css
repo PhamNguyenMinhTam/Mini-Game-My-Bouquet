@@ -230,9 +230,7 @@ body:has(.flower-journal-dialog[open]) { overflow: hidden; }
 
 @media (min-width: 841px) {
   .gameplay-screen .screen-home .play-layout { align-items: stretch; }
-  .gameplay-screen .screen-home .room-panel { display: contents; }
-  .screen-home .room { grid-area: 1 / 1; align-self: start; }
-  .screen-home .room-collection { grid-area: 2 / 1; }
+  .gameplay-screen .screen-home .room-panel { align-self: start; }
   .gameplay-screen .screen-home .interaction-panel {
     display: flex;
     flex-direction: column;
