@@ -31,7 +31,7 @@ test('Version 2.2 contains the complete and internally valid research dataset', 
   assert.equal(knowledgeBase.supportiveStrategies.length, 10);
   assert.equal(knowledgeBase.flowerVisualSpecifications.length, 50);
   assert.equal(knowledgeBase.graphicsProductionManifest.entries.length, 50);
-  assert.equal(knowledgeBase.flowerVisualSpecifications.filter(item => item.graphicsReady).length, 30);
+  assert.equal(knowledgeBase.flowerVisualSpecifications.filter(item => item.graphicsReady).length, 50);
   assert.equal(knowledgeBase.flowerEvidence.filter(item => item.type === 'documented_symbolism').length, 16);
   assert.equal(knowledgeBase.flowerEvidence.filter(item => item.type === 'botanical_metaphor').length, 1);
   assert.equal(knowledgeBase.flowerEvidence.filter(item => item.type === 'project_interpretation').length, 33);
@@ -47,8 +47,9 @@ test('Version 2.2 contains the complete and internally valid research dataset', 
     [],
   );
   assert.ok(knowledgeBase.researchSources.some(source => source.verificationStatus === 'pending_verification'));
-  assert.equal(knowledgeBase.releaseManifest.botanicalReadiness.readyForStep04, false);
-  assert.equal(knowledgeBase.releaseManifest.botanicalReadiness.visualVerificationPendingFlowerIds.length, 20);
+  assert.equal(knowledgeBase.releaseManifest.botanicalReadiness.readyForStep04, true);
+  assert.equal(knowledgeBase.releaseManifest.botanicalReadiness.identityVerifiedCount, 50);
+  assert.deepEqual(knowledgeBase.releaseManifest.botanicalReadiness.visualVerificationPendingFlowerIds, []);
   const honeysuckleEvidence = knowledgeBase.flowerEvidence.find(item => item.flowerId === 'F048');
   assert.equal(honeysuckleEvidence.sourceId, 'F02');
   assert.equal(honeysuckleEvidence.supportedConcept, 'Fidelity');

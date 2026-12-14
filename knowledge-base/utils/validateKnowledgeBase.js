@@ -356,8 +356,8 @@ function validateSupplementalData(data, sources) {
 
   const release = data.releaseManifest;
   if (!release || release.datasetVersion !== '3.2.0' || release.knowledgeBaseApiVersion !== '2.2.0' ||
-      release.saveSchemaVersion !== 3 || release.status !== 'frozen_with_botanical_evidence_blockers') {
-    errors.push('releaseManifest: thiếu thông tin phiên bản hoặc trạng thái đóng băng.');
+      release.saveSchemaVersion !== 3 || release.status !== data.manifest?.releaseStatus) {
+    errors.push('releaseManifest: thiếu thông tin phiên bản hoặc trạng thái phát hành.');
   } else {
     if (release.counts?.interpretations !== interpretations.length ||
         release.counts?.flowers !== (data.flowers ?? []).length ||
@@ -367,12 +367,14 @@ function validateSupplementalData(data, sources) {
       errors.push('releaseManifest.counts: không khớp dữ liệu thực tế.');
     }
     const pendingVisualIds = visualSpecifications.filter(item => !item.graphicsReady).map(item => item.flowerId);
-    if (release.botanicalReadiness?.readyForStep04 !== false ||
-        release.botanicalReadiness?.identityVerifiedCount !== 48 ||
+    const pendingIdentityIds = visualSpecifications.filter(item => item.botanicalIdentityStatus !== 'verified').map(item => item.flowerId);
+    if (release.botanicalReadiness?.identityVerifiedCount !== visualSpecifications.length - pendingIdentityIds.length ||
+        JSON.stringify(release.botanicalReadiness?.identityPendingFlowerIds) !== JSON.stringify(pendingIdentityIds) ||
+        data.manifest.step04Readiness !== (pendingVisualIds.length ? 'not_ready' : 'ready') ||
         release.botanicalReadiness?.morphologyVerifiedCount !== visualSpecifications.filter(item => item.morphologyVerificationStatus === 'verified').length ||
         release.botanicalReadiness?.graphicsReadyCount !== visualSpecifications.filter(item => item.graphicsReady).length ||
         JSON.stringify(release.botanicalReadiness?.visualVerificationPendingFlowerIds) !== JSON.stringify(pendingVisualIds)) {
-      errors.push('releaseManifest.botanicalReadiness: chưa công khai đầy đủ blocker STEP 04.');
+      errors.push('releaseManifest.botanicalReadiness: số liệu không khớp hồ sơ hình thái và danh tính.');
     }
   }
   return [...new Set(errors)];

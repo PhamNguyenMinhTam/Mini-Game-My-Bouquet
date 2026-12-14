@@ -17,8 +17,7 @@
 
 ## Hoa và đồ họa
 
-- 48/50 botanical identities đã đối chiếu bằng hồ sơ taxon-specific; F030 (`Protea cynaroides`) và F033 (`Paeonia`) vẫn pending.
-- 30/50 visual specs đủ chứng cứ hình thái phân biệt và màu trong phạm vi nguồn đã đọc; 20 specs còn một phần claim hình thái cần xác minh thêm.
+- STEP 03.2 ghi nhận 48/50 danh tính và 30/50 đặc tả đủ bằng chứng. STEP 04 đã bổ sung nguồn cho F030, F033 và các đặc điểm dùng để dựng 50 mẫu hoa. Phạm vi đối chiếu và giới hạn của từng mẫu nằm trong [đặc tả hình thái](../ui-ux/FLOWER_VISUAL_SPECIFICATIONS.md).
 - Tên hiển thị tiếng Việt chưa được rà soát độc lập với nguồn danh pháp thực vật tiếng Việt.
 - Hồ sơ hình ảnh được liệt kê làm liên kết tham khảo, nhưng ảnh nhúng chưa được kiểm tra độc lập dưới dạng ảnh.
 - Palette HEX, tỷ lệ đầu hoa/thân và giản lược pixel-art là quyết định thiết kế, không phải kết quả khoa học.

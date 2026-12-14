@@ -7,13 +7,13 @@ My Bouquet là game web React phong cách pixel pastel về sự tự suy ngẫm
 ## Tính năng chính
 
 - 10 câu hỏi với 5 mức trả lời, tạo ra 9.765.625 tổ hợp bó hoa bằng mã cơ số 5.
-- 50 loại hoa với tên, ý nghĩa và thông điệp; 25 loài hoa và thư cũ vẫn được giữ cho save phiên bản trước.
+- 50 mẫu hoa pixel art có tên, ý nghĩa và thông điệp. Bộ sưu tập 25 mẫu hoa và thư của phiên bản trước vẫn có trong tiến trình cũ.
 - Lá thư năm đoạn được backend ghép tất định từ 10 thông điệp đã chọn.
-- Kéo, chạm hoặc dùng nút điều khiển để sắp xếp hoa.
+- Xếp 10 bông hoa theo ba lớp. Kéo chuột, kéo bằng cảm ứng hoặc dùng phím mũi tên để chỉnh và lưu vị trí.
 - Tùy chỉnh bình hoa, tường, cửa sổ và đồ vật trong phòng.
 - Mở phong thư để đọc nội dung được tạo từ backend; API thư cũ vẫn tương thích.
 - Chăm hoa hằng ngày bằng các hoạt động tưới nước, đón nắng và tỉa lá.
-- Sổ hoa theo dõi các loài hoa đã mở khóa.
+- Sổ hoa theo dõi các mẫu đã khám phá, có bộ lọc và thông tin thực vật theo từng mẫu.
 - Nhạc nền và hiệu ứng âm thanh được tạo bằng Web Audio API.
 - Tiến trình chơi và tùy chỉnh được lưu trong LocalStorage của trình duyệt.
 
@@ -86,6 +86,8 @@ Backend không sử dụng database và không lưu tiến trình người chơi
 `knowledge-base/v2/` là nguồn chuẩn cho 10 câu hỏi tự suy ngẫm, thang trả lời năm mức, 50 ánh xạ hoa và 50 thông điệp. Nội dung không phải công cụ lâm sàng; không tính điểm, chẩn đoán hoặc phân loại người chơi. Tệp runtime chỉ chứa dữ liệu cần cho gameplay; `research-metadata.json`, nguồn nghiên cứu và bằng chứng hoa được ghép vào bộ dữ liệu nghiên cứu đầy đủ khi kiểm định. Xem [khung nghiên cứu](docs/research/RESEARCH_FRAMEWORK.md), [căn cứ câu hỏi](docs/research/QUESTIONNAIRE_EVIDENCE.md), [ánh xạ hoa](docs/research/FLOWER_MAPPING_EVIDENCE.md) và [giới hạn](docs/research/LIMITATIONS.md).
 
 Xem thêm [thiết kế thuật toán STEP 03](docs/step03/IMPLEMENTATION.md), [API và migration](docs/step03/API_AND_STORAGE.md), [benchmark](docs/step03/BENCHMARK.md) và [báo cáo kiểm thử](docs/testing/REGRESSION_TEST_REPORT.md).
+
+STEP 04 thêm [bộ mẫu hoa](docs/ui-ux/FLOWER_GRAPHICS_CATALOG.md), [bố cục bó hoa](docs/algorithms/BOUQUET_ARRANGEMENT_ENGINE.md) và [kiểm thử đồ họa](docs/testing/STEP04_TEST_REPORT.md). Khi chạy frontend cục bộ, mở `/flower-gallery.html` để xem 50 sprite.
 
 ## Deploy và nộp HW4
 

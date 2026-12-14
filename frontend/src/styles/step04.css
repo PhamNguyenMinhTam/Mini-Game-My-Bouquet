@@ -1,0 +1,94 @@
+.screen-arrange .room {
+  touch-action: none;
+}
+.canonical-head {
+  outline: none;
+}
+.canonical-head .flower-hit-area {
+  stroke: transparent;
+}
+.canonical-head.draggable-flower .flower-hit-area,
+.canonical-head.draggable-flower .flower-head-pixels {
+  touch-action: none;
+}
+.canonical-head .flower-head-pixels {
+  pointer-events: none;
+}
+.canonical-head[aria-pressed="true"] .flower-hit-area,
+.canonical-head:focus-visible .flower-hit-area {
+  fill: #fff5df55;
+  stroke: #654570;
+  stroke-dasharray: 2 2;
+}
+.canonical-head .flower-head-pixels {
+  transform-origin: 18px 31px;
+  transition: transform 140ms ease-out;
+}
+.canonical-head.draggable-flower:hover .flower-head-pixels {
+  transform: scale(1.05);
+}
+.canonical-bouquet[data-dragging="true"] .flower-head-pixels {
+  transition: none;
+}
+.canonical-bouquet[data-arranging="false"] .canonical-sway-part {
+  animation: canonical-sway 6s ease-in-out infinite;
+}
+.screen-arrange .flower-head-pixels,
+.flower-reveal .canonical-flower,
+.unlock-card .canonical-flower {
+  animation: canonical-bloom 380ms ease-out both;
+}
+.canonical-flower.locked {
+  filter: grayscale(1) brightness(.48);
+  opacity: .47;
+}
+.flower-information {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.flower-information p strong {
+  display: block;
+}
+.flower-information details {
+  margin-top: .65rem;
+  font-size: .8rem;
+}
+.flower-information summary {
+  cursor: pointer;
+}
+.flower-evidence ul {
+  padding-left: 1.2rem;
+}
+.unlock-card {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .6rem;
+  background: #ffefdb;
+  color: #654570;
+  font-size: .8rem;
+}
+.unlock-card .canonical-flower {
+  width: 30px;
+  height: 38px;
+}
+@keyframes canonical-bloom {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@keyframes canonical-sway {
+  0%, 100% { transform: rotate(-.32deg); }
+  50% { transform: rotate(.32deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .canonical-bouquet[data-arranging="false"] .canonical-sway-part,
+  .screen-arrange .flower-head-pixels,
+  .flower-reveal .canonical-flower,
+  .unlock-card .canonical-flower {
+    animation: none;
+    transition: none;
+  }
+  .canonical-head.draggable-flower:hover .flower-head-pixels {
+    transform: none;
+  }
+}

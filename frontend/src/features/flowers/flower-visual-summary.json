@@ -1,0 +1,689 @@
+{
+  "F001": {
+    "shape": "Nhiều cánh tia hẹp, thường màu trắng, bao quanh đĩa vàng.",
+    "ready": true,
+    "sources": [
+      [
+        "Bellis perennis",
+        "https://plants.ces.ncsu.edu/plants/bellis-perennis/"
+      ],
+      [
+        "Bellis perennis ? English Daisy",
+        "https://ag.missouristate.edu/PBTrewatha/english-daisy.htm"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F002": {
+    "shape": "Cụm hoa ống nhỏ, mọc dày thành bông tím trên cuống dài không phân nhánh; lá hẹp màu xanh xám.",
+    "ready": true,
+    "sources": [
+      [
+        "Lavandula angustifolia",
+        "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/"
+      ],
+      [
+        "English lavender",
+        "https://www.rhs.org.uk/plants/91398/lavandula-angustifolia/details"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F003": {
+    "shape": "Cụm hoa đầu nhỏ kiểu cúc; hoa tia trắng quanh đĩa vàng.",
+    "ready": true,
+    "sources": [
+      [
+        "Matricaria chamomilla",
+        "https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F004": {
+    "shape": "Nhiều hoa hình phễu tụ thành chùm ở đầu cành.",
+    "ready": true,
+    "sources": [
+      [
+        "Rhododendron (azalea group)",
+        "https://plants.ces.ncsu.edu/plants/rhododendron/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F005": {
+    "shape": "Hoa lớn hình chén, hồng hoặc trắng, mọc trên cuống cứng phía trên lá; đế mang quả có mặt dẹt.",
+    "ready": true,
+    "sources": [
+      [
+        "Nelumbo nucifera",
+        "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/"
+      ]
+    ],
+    "symbolism": "botanical_metaphor",
+    "symbolismSource": [
+      "Nelumbo nucifera",
+      "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/"
+    ]
+  },
+  "F006": {
+    "shape": "Chùm hoa rủ một phía trên thân; mỗi hoa dạng chuông.",
+    "ready": true,
+    "sources": [
+      [
+        "Hyacinthoides non-scripta",
+        "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bluebell/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F007": {
+    "shape": "Hoa trắng hình sao và lá kép mọc đối của Jasminum officinale.",
+    "ready": true,
+    "sources": [
+      [
+        "Jasminum officinale",
+        "https://plants.ces.ncsu.edu/plants/jasminum-officinale/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F008": {
+    "shape": "Cụm hoa đầu kiểu cúc trên cuống mảnh.",
+    "ready": true,
+    "sources": [
+      [
+        "Cosmos bipinnatus",
+        "https://plants.ces.ncsu.edu/plants/cosmos-bipinnatus/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F009": {
+    "shape": "Hoa lớn có cấu trúc ba cánh đài dựng và ba thùy rủ.",
+    "ready": true,
+    "sources": [
+      [
+        "Iris",
+        "https://plants.ces.ncsu.edu/plants/iris/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F010": {
+    "shape": "Hoa đơn với cánh mỏng quanh cụm nhị và bầu quả ở tâm.",
+    "ready": true,
+    "sources": [
+      [
+        "Papaver",
+        "https://plants.ces.ncsu.edu/plants/papaver/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F011": {
+    "shape": "Cụm hoa đầu lớn trên thân đứng.",
+    "ready": true,
+    "sources": [
+      [
+        "Helianthus annuus",
+        "https://plants.ces.ncsu.edu/plants/helianthus-annuus/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F012": {
+    "shape": "Hoa đơn có sáu phiến bao hoa và loa kèn trung tâm.",
+    "ready": true,
+    "sources": [
+      [
+        "Narcissus",
+        "https://plants.ces.ncsu.edu/plants/narcissus/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F013": {
+    "shape": "Hoa dạng cốc màu tím nhạt đến tím đỏ, tâm cam và lá dạng dải.",
+    "ready": true,
+    "sources": [
+      [
+        "Crocus tommasinianus",
+        "https://plants.ces.ncsu.edu/plants/crocus-tommasinianus/"
+      ],
+      [
+        "Crocus tommasinianus ? early crocus",
+        "https://www.rhs.org.uk/plants/25699/crocus-tommasinianus/details"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F014": {
+    "shape": "Cành mang nhiều hoa nhỏ dạng bình hoặc chuông.",
+    "ready": true,
+    "sources": [
+      [
+        "Erica carnea",
+        "https://plants.ces.ncsu.edu/plants/erica-carnea/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F015": {
+    "shape": "Chi Magnolia có hoa dạng sao, bát hoặc cốc, bao gồm sắc hồng, trắng và kem. Sprite chọn dạng bát.",
+    "ready": true,
+    "sources": [
+      [
+        "Magnolia",
+        "https://plants.ces.ncsu.edu/plants/magnolia/"
+      ],
+      [
+        "How to grow magnolias",
+        "https://www.rhs.org.uk/plants/magnolia/growing-guide"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F016": {
+    "shape": "Hoa đơn hoặc chùm thưa, thường hướng xuống.",
+    "ready": true,
+    "sources": [
+      [
+        "Helleborus",
+        "https://plants.ces.ncsu.edu/plants/helleborus/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F017": {
+    "shape": "Hoa dạng phễu trên cuống; có thể mọc đơn hoặc thành nhóm.",
+    "ready": true,
+    "sources": [
+      [
+        "Petunia × hybrida",
+        "https://plants.ces.ncsu.edu/plants/petunia-x-hybrida/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F018": {
+    "shape": "Một số giống có hoa kép trắng kem; các lớp xoáy của sprite là cách điệu.",
+    "ready": true,
+    "sources": [
+      [
+        "Gardenia jasminoides",
+        "https://plants.ces.ncsu.edu/plants/gardenia-jasminoides/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F019": {
+    "shape": "Hoa nách lá, có kiểu kép, kể cả các giống hoa kép trắng. Mẫu trong game không gán giống cụ thể.",
+    "ready": true,
+    "sources": [
+      [
+        "Camellia japonica",
+        "https://plants.ces.ncsu.edu/plants/camellia-japonica/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F020": {
+    "shape": "Chùm hoa cong rủ với nhiều chuông nhỏ.",
+    "ready": true,
+    "sources": [
+      [
+        "Convallaria majalis",
+        "https://plants.ces.ncsu.edu/plants/convallaria-majalis/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F021": {
+    "shape": "Radially arranged rose flower; form may be single or more petalled in cultivated roses.",
+    "ready": true,
+    "sources": [
+      [
+        "Rosa",
+        "https://plants.ces.ncsu.edu/plants/rosa/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F022": {
+    "shape": "Hoa kiểu họ Đậu, thân leo có tua cuốn. Giống Memories có sắc tím mauve.",
+    "ready": true,
+    "sources": [
+      [
+        "Lathyrus odoratus",
+        "https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/"
+      ],
+      [
+        "Lathyrus odoratus 'Memories'",
+        "https://www.rhs.org.uk/plants/178575/lathyrus-odoratus-memories/details"
+      ],
+      [
+        "Lathyrus odoratus ? sweet pea",
+        "https://www.rhs.org.uk/plants/25520/lathyrus-odoratus/details"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F023": {
+    "shape": "Cánh xếp nếp, dạng bán kép hoặc kép; hoa ở đầu cuống dài.",
+    "ready": true,
+    "sources": [
+      [
+        "Dianthus caryophyllus",
+        "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F024": {
+    "shape": "Cụm hoa nhỏ màu xanh mọc thành chùm cuộn.",
+    "ready": true,
+    "sources": [
+      [
+        "Myosotis sylvatica",
+        "https://plants.ces.ncsu.edu/plants/myosotis-sylvatica/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F025": {
+    "shape": "Cụm hoa dày dạng bông.",
+    "ready": true,
+    "sources": [
+      [
+        "Matthiola incana",
+        "https://plants.ces.ncsu.edu/plants/matthiola-incana/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F026": {
+    "shape": "Hoa đơn đứng, dạng cốc hoặc chuông, thường có sáu phiến bao hoa xếp hai vòng.",
+    "ready": true,
+    "sources": [
+      [
+        "Tulipa",
+        "https://plants.ces.ncsu.edu/plants/tulipa/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F027": {
+    "shape": "Hoa vàng có bốn thùy sâu, nở trên cành trước lá.",
+    "ready": true,
+    "sources": [
+      [
+        "Forsythia",
+        "https://plants.ces.ncsu.edu/plants/forsythia/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F028": {
+    "shape": "Đầu hoa đơn màu vàng trên cuống rỗng.",
+    "ready": true,
+    "sources": [
+      [
+        "Taraxacum officinale",
+        "https://plants.ces.ncsu.edu/plants/taraxacum-officinale/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F029": {
+    "shape": "Hoa lớn có ba cánh dựng và ba cánh rủ đặc trưng.",
+    "ready": true,
+    "sources": [
+      [
+        "Iris",
+        "https://plants.ces.ncsu.edu/plants/iris/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F030": {
+    "shape": "Cụm đầu lớn dạng bát, có lá bắc đỏ, hồng hoặc kem; lá thân hình bầu dục và dai.",
+    "ready": true,
+    "sources": [
+      [
+        "Protea cynaroides ? king protea",
+        "https://www.rhs.org.uk/plants/13930/protea-cynaroides/details"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F031": {
+    "shape": "Cánh xếp nếp, dạng bán kép hoặc kép. Sắc đỏ thẫm là lựa chọn của trò chơi.",
+    "ready": true,
+    "sources": [
+      [
+        "Dianthus caryophyllus",
+        "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F032": {
+    "shape": "Cụm hoa dạng chùm cong trên cuống.",
+    "ready": true,
+    "sources": [
+      [
+        "Phalaenopsis",
+        "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F033": {
+    "shape": "Một số mẫu Paeonia thân thảo có hoa kép hồng nhiều lớp cánh. Sprite minh họa cấp chi.",
+    "ready": true,
+    "sources": [
+      [
+        "Paeonia ? Herbaceous Types",
+        "https://plants.ces.ncsu.edu/plants/paeonia-herbaceous-types/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F034": {
+    "shape": "Cụm hoa đứng; mỗi cụm có một mo trắng bao quanh trục hoa.",
+    "ready": true,
+    "sources": [
+      [
+        "Zantedeschia",
+        "https://plants.ces.ncsu.edu/plants/zantedeschia/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F035": {
+    "shape": "Radially arranged rose flower; form may be single or more petalled in cultivated roses.",
+    "ready": true,
+    "sources": [
+      [
+        "Rosa",
+        "https://plants.ces.ncsu.edu/plants/rosa/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F036": {
+    "shape": "Hoa đơn lớn ở đầu cành.",
+    "ready": true,
+    "sources": [
+      [
+        "Hibiscus rosa-sinensis",
+        "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F037": {
+    "shape": "Hoa đơn hoặc cụm nhỏ.",
+    "ready": true,
+    "sources": [
+      [
+        "Viola sororia",
+        "https://plants.ces.ncsu.edu/plants/viola-sororia/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F038": {
+    "shape": "Hoa đơn hoặc cụm tùy giống.",
+    "ready": true,
+    "sources": [
+      [
+        "Begonia",
+        "https://plants.ces.ncsu.edu/plants/begonia/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F039": {
+    "shape": "Cụm hoa một phía trên cành cong.",
+    "ready": true,
+    "sources": [
+      [
+        "Freesia",
+        "https://plants.ces.ncsu.edu/plants/freesia/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F040": {
+    "shape": "Các dạng làm vườn có hoa dạng chén bán kép hoặc kép, gồm dạng cam.",
+    "ready": true,
+    "sources": [
+      [
+        "Ranunculus asiaticus",
+        "https://plants.ces.ncsu.edu/plants/ranunculus-asiaticus/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F041": {
+    "shape": "Hoa vàng nhạt với tâm vàng đậm; cuống hoa riêng vươn lên từ hoa thị lá.",
+    "ready": true,
+    "sources": [
+      [
+        "Primula vulgaris",
+        "https://plants.ces.ncsu.edu/plants/primula-vulgaris/"
+      ],
+      [
+        "Common primrose",
+        "https://www.rhs.org.uk/plants/13904/primula-vulgaris-subsp-vulgaris-pr-prim/details"
+      ],
+      [
+        "Primrose — Wildflowers of Ireland",
+        "https://www.wildflowersofireland.net/plants/primrose/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F042": {
+    "shape": "Cụm hoa đầu dạng cúc trên thân phân nhánh.",
+    "ready": true,
+    "sources": [
+      [
+        "Coreopsis grandiflora",
+        "https://plants.ces.ncsu.edu/plants/coreopsis-grandiflora/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F043": {
+    "shape": "Cụm hoa đầu lớn trên thân cứng.",
+    "ready": true,
+    "sources": [
+      [
+        "Zinnia elegans",
+        "https://plants.ces.ncsu.edu/plants/zinnia-elegans/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F044": {
+    "shape": "Cụm hoa phân nhánh với hoa lan nhỏ.",
+    "ready": true,
+    "sources": [
+      [
+        "Oncidium",
+        "https://plants.ces.ncsu.edu/plants/oncidium/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F045": {
+    "shape": "Woodstock có cụm đứng màu tím mận, thân tím sẫm và lá xanh bóng.",
+    "ready": true,
+    "sources": [
+      [
+        "Hyacinthus orientalis",
+        "https://plants.ces.ncsu.edu/plants/hyacinthus-orientalis/"
+      ],
+      [
+        "Hyacinthus orientalis 'Woodstock'",
+        "https://www.rhs.org.uk/plants/115682/hyacinthus-orientalis-woodstock/details"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F046": {
+    "shape": "Hoa đơn hoặc chùm nhỏ.",
+    "ready": true,
+    "sources": [
+      [
+        "Viola sororia",
+        "https://plants.ces.ncsu.edu/plants/viola-sororia/"
+      ]
+    ],
+    "symbolism": "project_interpretation",
+    "symbolismSource": null
+  },
+  "F047": {
+    "shape": "Một số dạng cẩm tú cầu có cụm tròn kiểu mophead gồm nhiều hoa nhỏ; màu có thể xanh lam.",
+    "ready": true,
+    "sources": [
+      [
+        "Hydrangea macrophylla",
+        "https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F048": {
+    "shape": "Hoa ống hai môi, mọc thành cặp ở nách lá và đổi từ trắng sang vàng.",
+    "ready": true,
+    "sources": [
+      [
+        "Lonicera japonica",
+        "https://plants.ces.ncsu.edu/plants/lonicera-japonica/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "The Language of Flowers: An Index of Flowers and Their Meanings",
+      "https://libguides.nybg.org/c.php?g=655076&p=4597819"
+    ]
+  },
+  "F049": {
+    "shape": "Bông hoa dày mọc dựng từ gốc.",
+    "ready": true,
+    "sources": [
+      [
+        "Hyacinthus orientalis",
+        "https://plants.ces.ncsu.edu/plants/hyacinthus-orientalis/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  },
+  "F050": {
+    "shape": "Radially arranged rose flower; form may be single or more petalled in cultivated roses.",
+    "ready": true,
+    "sources": [
+      [
+        "Rosa",
+        "https://plants.ces.ncsu.edu/plants/rosa/"
+      ]
+    ],
+    "symbolism": "documented_symbolism",
+    "symbolismSource": [
+      "Flowers and Their Meanings: The Language of Flowers",
+      "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers"
+    ]
+  }
+}

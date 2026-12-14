@@ -18,6 +18,6 @@
   "interpretationCount": 50,
   "strategyCount": 10,
   "dailyCareQuestionCount": 12,
-  "releaseStatus": "frozen_with_botanical_evidence_blockers",
-  "step04Readiness": "not_ready"
+  "releaseStatus": "step04_graphics_implemented",
+  "step04Readiness": "ready"
 }

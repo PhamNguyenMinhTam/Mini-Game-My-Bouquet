@@ -64,7 +64,7 @@ test('Legacy Excel letter datasets remain compatible without changing their iden
   assert.equal(legacyBouquetId([4, 4, 4, 4, 4]), 3125);
 });
 
-test('Legacy sprites stay available and V2 flower IDs use temporary generic rendering', () => {
+test('The 25 legacy sprites remain available and distinct', () => {
   assert.equal(legacyFlowers.length, 25);
   assert.equal(sprites.length, 25);
   assert.equal(new Set(sprites.map(sprite => JSON.stringify(sprite.map(([x, y]) => [x, y])))).size, 25);

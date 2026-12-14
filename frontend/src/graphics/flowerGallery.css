@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  color: #48374b;
+  background: #f8ebea;
+  font: 15px/1.45 system-ui, sans-serif;
+}
+main { max-width: 1280px; margin: auto; padding: 24px; }
+.contact-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 10px; }
+figure { margin: 0; padding: 8px; text-align: center; background: #fff6e7; border: 1px solid #d6b7c6; }
+figure svg { width: 74px; height: 102px; }
+figcaption span { display: block; font-size: 11px; }

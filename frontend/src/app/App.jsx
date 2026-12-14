@@ -6,6 +6,8 @@ import legacyFlowers from '../features/flowers/flowers.json' with {type: 'json'}
 import {flowerIndex, flowerById} from '../features/flowers/flowerCatalog.js';
 import {questions, levels, responseScale, narrativeGroups} from '../features/questionnaire/questionnaireData.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
+import {ARRANGEMENT_VERSION, clampFlowerPosition, defaultArrangement} from '../graphics/bouquet/arrangementEngine.js';
+import FlowerDetails from '../features/flowers/FlowerDetails.jsx';
 import {resolveFlower} from '../../../knowledge-base/utils/resolveKnowledgeBase.js';
 import {vaseColors, wallColors, shapeNames, decorNames, patternNames, windowNames, itemNames} from '../config/customization.js';
 import {readSave, writeSave, deleteSavedData, hasPersistableData} from '../storage/gameStorage.js';
@@ -33,6 +35,7 @@ export default function App() {
   });
   const [editTab, setEditTab] = useState('vase');
   const [selected, setSelected] = useState(0);
+  const [newFlowers, setNewFlowers] = useState([]);
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
   const [letter, setLetter] = useState(null);
@@ -67,9 +70,7 @@ export default function App() {
   const v2BouquetActive = save.activeBouquet.flowerIds.length === questions.length;
   const displayedV2Flowers = v2BouquetActive ? save.activeBouquet.flowerIds : [];
   const displayedLegacyFlowers = displayedV2Flowers.length ? [] : save.legacyBouquet.flowerIds;
-  const displayedIndexes = displayedV2Flowers.length
-    ? displayedV2Flowers.map(flowerIndex)
-    : displayedLegacyFlowers;
+  const displayedIndexes = displayedLegacyFlowers;
   const displayedPositions = displayedV2Flowers.length
     ? save.positions
     : save.legacyBouquet.positions;
@@ -81,9 +82,8 @@ export default function App() {
     screen === 'custom' ? (editTab === 'vase' ? 2 : 3) : screen === 'letter' ? 4 : -1;
   const bookList = flowers.filter(flower => {
     if (bookFilter === 'all') return true;
-    if (bookFilter === 'unlocked') return save.flowerJournal.unlockedFlowerIds.includes(flower.id);
-    const groupId = bookFilter.slice('group:'.length);
-    return groupById.get(groupId)?.questionIds.includes(flower.questionId) ?? false;
+    const unlocked = save.flowerJournal.unlockedFlowerIds.includes(flower.id);
+    return bookFilter === 'unlocked' ? unlocked : !unlocked;
   });
 
   useEffect(() => {
@@ -164,6 +164,7 @@ export default function App() {
     clearTimeout(letterTimer.current);
     setSave(createDefaultSave());
     setCare([null, null, null]);
+    setNewFlowers([]);
     setLetter(null);
     setLetterError('');
     setCompositionStatus('idle');
@@ -190,6 +191,7 @@ export default function App() {
     setOpened(false);
     setOpening(false);
     setSelected(0);
+    setNewFlowers([]);
     setSave(current => ({
       ...current,
       questionnaire: {
@@ -259,6 +261,9 @@ export default function App() {
       }
       const flowerIds = result.flowers.map(flower => flower.flowerId);
       flowerIds.forEach(flowerIndex);
+      const positions = defaultArrangement(flowerIds, result.bouquetKey);
+      if (positions.length !== questions.length) throw new Error('Bó hoa chưa đầy đủ. Bạn thử lại nhé.');
+      setNewFlowers(flowerIds.filter(id => !save.flowerJournal.unlockedFlowerIds.includes(id)));
       const activeBouquet = {
         instanceId: null,
         bouquetId: result.bouquetId,
@@ -268,7 +273,8 @@ export default function App() {
         compositionVersion: result.compositionVersion,
         answers: answerVector.slice(),
         flowerIds,
-        positions: arrangementDefaults.map(position => ({...position})),
+        arrangementVersion: ARRANGEMENT_VERSION,
+        positions,
         letter: result,
       };
       setSave(current => ({
@@ -359,16 +365,21 @@ export default function App() {
   }
 
   function moveFlower(index, position) {
-    setSave(current => ({...current, positions: current.positions.map((item, currentIndex) =>
-      currentIndex === index ? position : item)}));
+    setSave(current => {
+      const clamped = clampFlowerPosition(current.activeBouquet.flowerIds[index], position);
+      if (!clamped) return current;
+      const positions = current.positions.map((item, currentIndex) =>
+        currentIndex === index ? {...item, ...clamped} : item);
+      return {...current, positions, activeBouquet: {...current.activeBouquet, arrangementVersion: ARRANGEMENT_VERSION, positions}};
+    });
   }
 
   function nudge(dx, dy) {
     const position = save.positions[selected];
     if (!position) return;
     moveFlower(selected, {
-      x: Math.max(100, Math.min(205, position.x + dx)),
-      y: Math.max(35, Math.min(110, position.y + dy)),
+      x: position.x + dx,
+      y: position.y + dy,
     });
     sound();
   }
@@ -396,7 +407,7 @@ export default function App() {
     ? null
     : (() => {
       const flower = resolveFlower(currentQuestion.id, selectedValue);
-      return {...flower, index: flowerIndex(flower.id)};
+      return flower;
     })();
   const letterText = letter?.letter?.fullText ?? letter?.text ?? '';
 
@@ -442,7 +453,7 @@ export default function App() {
             </div>}
           </div>
           <Btn icon="book" onClick={openBook} aria-current={screen === 'journal' ? 'page' : undefined}>
-            Sổ hoa <b>{save.flowerJournal.unlockedFlowerIds.length}/50</b>
+            Sổ hoa <b>{save.flowerJournal.unlockedFlowerIds.length}/{flowers.length}</b>
           </Btn>
           <button className={`sound-button ${save.sound ? 'sound-on' : ''}`} aria-label={save.sound ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={save.sound} onClick={() => {
             update({sound: !save.sound});
@@ -466,7 +477,7 @@ export default function App() {
 
         {screen === 'journal' ? <section className="journal-layout">
           <div className="journal-toolbar">
-            <p>Mỗi cảm xúc đều có một bông hoa của riêng mình.</p>
+            <p>Bạn đã khám phá {save.flowerJournal.unlockedFlowerIds.length}/{flowers.length} mẫu hoa.</p>
             <Btn onClick={() => go(returnScreen)} icon="home">Quay lại</Btn>
           </div>
           {save.flowerJournal.legacyUnlockedIds.length > 0 && <p className="legacy-journal-note">
@@ -475,8 +486,8 @@ export default function App() {
           <div className="book-filters" aria-label="Lọc sổ hoa">
             {[
               ['all', 'Tất cả'],
-              ['unlocked', 'Đã tìm thấy'],
-              ...narrativeGroups.slice().sort((left, right) => left.order - right.order).map(group => [`group:${group.id}`, group.title]),
+              ['unlocked', 'Đã khám phá'],
+              ['locked', 'Chưa khám phá'],
             ].map(([value, label]) => <button key={value} aria-pressed={bookFilter === value} className={bookFilter === value ? 'active' : ''} onClick={() => {
               setBookFilter(value);
               sound();
@@ -484,25 +495,20 @@ export default function App() {
           </div>
           <div className="journal-grid">{bookList.map(flower => {
             const unlocked = save.flowerJournal.unlockedFlowerIds.includes(flower.id);
-            const index = flowerIndex(flower.id);
             return <button className={`journal-card ${unlocked ? 'unlocked' : ''}`} key={flower.id} onClick={() => {
               setBookFlower(flower.id);
               sound();
-            }} aria-label={unlocked ? `Xem ${flower.vietnameseName}` : `Hoa ${flower.vietnameseName} chưa mở khóa`}>
+            }} aria-label={unlocked ? `Xem ${flower.vietnameseName}` : 'Xem mẫu hoa chưa mở khóa'}>
               <span className="flower-number">{flower.id.slice(1)}</span>
-              <FlowerIcon id={index} generic name={flower.vietnameseName} locked={!unlocked}/>
+              <FlowerIcon flowerId={flower.id} name={flower.vietnameseName} locked={!unlocked}/>
               <strong>{unlocked ? flower.vietnameseName : 'Chưa hé nở'}</strong>
-              <small>{unlocked ? flower.englishName : 'Một điều dịu dàng đang đợi'}</small>
+              <small>{unlocked ? flower.symbolicTheme : 'Một điều dịu dàng đang đợi'}</small>
               {unlocked ? <span className="unlocked-label">Đã tìm thấy</span> : <Icon name="lock" size={13}/>}
             </button>;
           })}</div>
           {bookFlower && <section className="flower-detail" aria-live="polite">
-            <FlowerIcon id={flowerIndex(bookFlower)} generic name={flowerById(bookFlower).vietnameseName} locked={!save.flowerJournal.unlockedFlowerIds.includes(bookFlower)}/>
-            <div>
-              <h2>{save.flowerJournal.unlockedFlowerIds.includes(bookFlower) ? flowerById(bookFlower).vietnameseName : 'Một bông hoa chưa hé nở'}</h2>
-              <p>{save.flowerJournal.unlockedFlowerIds.includes(bookFlower) ? flowerById(bookFlower).symbolicTheme : 'Hãy tiếp tục lắng nghe cảm xúc thật của mình. Ý nghĩa của bông hoa sẽ xuất hiện khi bạn tìm thấy nó.'}</p>
-              {save.flowerJournal.unlockedFlowerIds.includes(bookFlower) && <small>{flowerById(bookFlower).englishName} · Hình minh họa tạm thời</small>}
-            </div>
+            {save.flowerJournal.unlockedFlowerIds.includes(bookFlower) ? <FlowerDetails flower={flowerById(bookFlower)}/> :
+              <><FlowerIcon flowerId={bookFlower} locked/><div><h2>Một bông hoa chưa hé nở</h2><p>Thông tin sẽ xuất hiện khi bạn tìm thấy mẫu hoa này.</p></div></>}
             <button className="close-detail" onClick={() => setBookFlower(null)} aria-label="Đóng chi tiết hoa">×</button>
           </section>}
           {save.flowerJournal.legacyUnlockedIds.length > 0 && <section className="legacy-journal">
@@ -519,10 +525,11 @@ export default function App() {
               ? <Cottage/>
               : <Room
                 flowerIndexes={displayedIndexes}
-                genericFlowers={displayedV2Flowers.length > 0}
+                canonicalIds={displayedV2Flowers}
+                bouquetKey={save.activeBouquet.bouquetKey}
                 custom={save.custom}
                 positions={displayedPositions.length ? displayedPositions : arrangementDefaults}
-                showVase={save.hasVase || ['custom', 'letter', 'home', 'care'].includes(screen)}
+                showVase={v2BouquetActive || save.hasVase || ['custom', 'letter', 'home', 'care'].includes(screen)}
                 editable={screen === 'arrange' && displayedV2Flowers.length === questions.length}
                 selected={selected}
                 onSelect={setSelected}
@@ -540,12 +547,13 @@ export default function App() {
               {Array.from({length: questions.length}, (_, index) => {
                 const flowerIndexValue = displayedIndexes[index];
                 const v2Flower = displayedV2Flowers[index] ? flowerById(displayedV2Flowers[index]) : null;
+                const hasFlower = Boolean(v2Flower) || flowerIndexValue !== undefined;
                 const name = v2Flower?.vietnameseName ?? (flowerIndexValue !== undefined ? legacyFlowerName(flowerIndexValue) : null);
-                return <button disabled={flowerIndexValue === undefined || screen !== 'arrange'} className={`tray-cell ${flowerIndexValue !== undefined ? 'has-flower' : ''} ${screen === 'arrange' && selected === index ? 'selected' : ''}`} key={index} onClick={() => {
+                return <button disabled={!hasFlower || screen !== 'arrange'} className={`tray-cell ${hasFlower ? 'has-flower' : ''} ${screen === 'arrange' && selected === index ? 'selected' : ''}`} key={v2Flower?.id ?? index} onClick={() => {
                   setSelected(index);
                   sound();
                 }} aria-label={name ? `Chọn ${name}` : `Chỗ hoa ${index + 1}`} aria-pressed={screen === 'arrange' ? selected === index : undefined}>
-                  {flowerIndexValue === undefined ? <span className="empty-slot">?</span> : <FlowerIcon id={flowerIndexValue} stem={false} generic={Boolean(v2Flower)} name={name}/>}
+                  {hasFlower ? <FlowerIcon id={flowerIndexValue} flowerId={v2Flower?.id} stem={false} name={name}/> : <span className="empty-slot">?</span>}
                   <small>{name ?? `Hoa ${index + 1}`}</small>
                 </button>;
               })}
@@ -580,17 +588,25 @@ export default function App() {
               onPostpone={postponeQuestionnaire}
             />}
             {screen === 'arrange' && <><SectionHeading label="TEN FEELINGS, ONE BOUQUET">Mười bông hoa đã ở đây.</SectionHeading>
-              <p>Kéo hoa để sắp xếp theo ý bạn. Hình minh họa sẽ được hoàn thiện ở bước đồ họa tiếp theo.</p>
+              <p>Kéo hoa hoặc chọn hoa rồi dùng phím mũi tên để sắp xếp.</p>
+              {newFlowers.length > 0 && <div className="unlock-card" role="status">
+                <FlowerIcon flowerId={newFlowers[0]} name={flowerById(newFlowers[0]).vietnameseName}/>
+                <span>{newFlowers.length} mẫu hoa mới đã vào sổ hoa.</span>
+              </div>}
               {displayedV2Flowers[selected] && <div className="selected-flower">
-                <FlowerIcon id={flowerIndex(displayedV2Flowers[selected])} generic name={flowerById(displayedV2Flowers[selected]).vietnameseName}/>
-                <div><small>ĐANG CHỌN</small><h3>{flowerById(displayedV2Flowers[selected]).vietnameseName}</h3><p>{flowerById(displayedV2Flowers[selected]).symbolicTheme}</p></div>
+                <FlowerDetails flower={flowerById(displayedV2Flowers[selected])}/>
               </div>}
               <div className="arrange-pad" aria-label="Di chuyển bông hoa đã chọn">
                 <button onClick={() => nudge(0, -3)} aria-label="Nâng hoa lên">↑</button>
                 <div><button onClick={() => nudge(-3, 0)} aria-label="Dịch hoa sang trái">←</button><span><Icon name="flower"/></span><button onClick={() => nudge(3, 0)} aria-label="Dịch hoa sang phải">→</button></div>
                 <button onClick={() => nudge(0, 3)} aria-label="Hạ hoa xuống">↓</button>
               </div>
-              <button className="text-button" onClick={() => {update({positions: arrangementDefaults.map(position => ({...position}))}); setSelected(0); sound();}}>Sắp xếp lại từ đầu</button>
+              <button className="text-button" onClick={() => {
+                const positions = defaultArrangement(displayedV2Flowers, save.activeBouquet.bouquetKey);
+                update({positions, activeBouquet: {...save.activeBouquet, positions, arrangementVersion: ARRANGEMENT_VERSION}});
+                setSelected(0);
+                sound();
+              }}>Đặt lại bố cục</button>
               <Btn primary className="wide" icon="arrow" onClick={arrangeDone}>{save.hasVase ? 'Bó hoa xong rồi · Nhận thư' : 'Chọn một chiếc bình'}</Btn>
             </>}
             {screen === 'custom' && <><SectionHeading label="MAKE YOURSELF AT HOME">{editTab === 'vase' ? 'Một ngôi nhà cho hoa.' : 'Thêm chút riêng mình.'}</SectionHeading>
@@ -627,6 +643,7 @@ export default function App() {
               </div>
               <Btn primary className="wide" icon="water" onClick={() => {setCare(save.careDate === day ? save.care : [null, null, null]); go('care');}}>Chăm hoa hôm nay</Btn>
               <div className="home-menu">
+                {v2BouquetActive && <Btn icon="flower" onClick={() => {setNewFlowers([]); go('arrange');}}>Sắp xếp lại hoa</Btn>}
                 <Btn icon="brush" onClick={() => {setEditTab('vase'); go('custom');}}>Trang trí góc hoa</Btn>
                 <Btn icon="letter" onClick={() => {setOpened(false); go('letter');}}>Đọc lại lá thư</Btn>
                 <Btn icon="flower" onClick={save.questionnaire.status === 'in_progress' ? continueQuestionnaire : startNewBouquet}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Tạo bó hoa mới'}</Btn>
@@ -637,7 +654,7 @@ export default function App() {
         </div>}
         <div className="game-bottom">
           <span><Icon name="heart" size={12}/> Không có cảm xúc nào là sai.</span>
-          <span>{screen === 'journal' ? `${save.flowerJournal.unlockedFlowerIds.length} / 50 bông hoa đã tìm thấy` : 'Made of pixels & a little tenderness'}</span>
+          <span>{screen === 'journal' ? `${save.flowerJournal.unlockedFlowerIds.length} / ${flowers.length} mẫu hoa đã khám phá` : 'Made of pixels & a little tenderness'}</span>
         </div>
       </main>
       <footer className="page-footer">

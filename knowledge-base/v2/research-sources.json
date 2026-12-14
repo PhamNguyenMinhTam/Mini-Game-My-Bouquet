@@ -1514,5 +1514,258 @@
     "verificationDate": "2026-12-14",
     "lastCheckedDate": "2026-12-14",
     "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B47",
+    "category": "botanical_reference",
+    "title": "Bellis perennis ? English Daisy",
+    "authors": [
+      "Missouri State University"
+    ],
+    "url": "https://ag.missouristate.edu/PBTrewatha/english-daisy.htm",
+    "supportedConcepts": [
+      "Yellow central disk surrounded by narrow rays, usually white."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Nhiều cánh tia hẹp, thường màu trắng, bao quanh đĩa vàng.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B48",
+    "category": "botanical_reference",
+    "title": "Crocus tommasinianus ? early crocus",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/25699/crocus-tommasinianus/details",
+    "supportedConcepts": [
+      "Lilac to purple goblet-like blooms with orange centres; the leaves are linear."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Hoa dạng cốc màu tím nhạt đến tím đỏ, tâm cam và lá dạng dải.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B49",
+    "category": "botanical_reference",
+    "title": "How to grow magnolias",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/magnolia/growing-guide",
+    "supportedConcepts": [
+      "Magnolias include white, cream and pink flowers in star, bowl and goblet forms."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Chi Magnolia có hoa dạng sao, bát hoặc cốc, bao gồm sắc hồng, trắng và kem. Sprite chọn dạng bát.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B50",
+    "category": "botanical_reference",
+    "title": "Lathyrus odoratus 'Memories'",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/178575/lathyrus-odoratus-memories/details",
+    "supportedConcepts": [
+      "The named cultivar is a tendril-climbing annual with mauve-purple flowers."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Hoa kiểu họ Đậu, thân leo có tua cuốn. Giống Memories có sắc tím mauve.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B51",
+    "category": "botanical_reference",
+    "title": "Protea cynaroides ? king protea",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/13930/protea-cynaroides/details",
+    "supportedConcepts": [
+      "Large terminal bowl-shaped flowerheads with pink, red or cream bracts and leathery elliptic leaves."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Cụm đầu lớn dạng bát, có lá bắc đỏ, hồng hoặc kem; lá thân hình bầu dục và dai.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B52",
+    "category": "botanical_reference",
+    "title": "Paeonia ? Herbaceous Types",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/paeonia-herbaceous-types/",
+    "supportedConcepts": [
+      "Named herbaceous peonies include fully double pink forms with broad overlapping petals."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Một số mẫu Paeonia thân thảo có hoa kép hồng nhiều lớp cánh. Sprite minh họa cấp chi.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B53",
+    "category": "botanical_reference",
+    "title": "Hyacinthus orientalis 'Woodstock'",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/115682/hyacinthus-orientalis-woodstock/details",
+    "supportedConcepts": [
+      "The named cultivar bears upright spikes of plum-purple blooms with dark stems."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Woodstock có cụm đứng màu tím mận, thân tím sẫm và lá xanh bóng.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B54",
+    "category": "botanical_reference",
+    "title": "Lathyrus odoratus ? sweet pea",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/25520/lathyrus-odoratus/details",
+    "supportedConcepts": [
+      "Sweet peas have pea-type flowers and a climbing stem with tendrils."
+    ],
+    "application": "Đối chiếu đặc điểm hình thái dùng để vẽ sprite.",
+    "limitations": "Các giá trị màu HEX, kích thước và tỷ lệ do dự án chọn.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Hoa kiểu họ Đậu, thân leo có tua cuốn. Giống Memories có sắc tím mauve.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc văn bản hồ sơ thực vật. Hình ảnh trong hồ sơ chưa được kiểm tra riêng."
+  },
+  {
+    "id": "B55",
+    "category": "botanical_reference",
+    "title": "English lavender",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/91398/lavandula-angustifolia/details",
+    "supportedConcepts": [
+      "Cụm hoa ống nhỏ, mọc dày thành bông tím trên cuống dài không phân nhánh; lá hẹp màu xanh xám."
+    ],
+    "application": "Đối chiếu đặc điểm dùng để vẽ mẫu hoa.",
+    "limitations": "Đặc điểm màu và tỷ lệ trong trò chơi được cách điệu.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Cụm hoa ống nhỏ, mọc dày thành bông tím trên cuống dài không phân nhánh; lá hẹp màu xanh xám.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc mô tả hình thái và màu trong văn bản hồ sơ."
+  },
+  {
+    "id": "B56",
+    "category": "botanical_reference",
+    "title": "Common primrose",
+    "authors": [
+      "Royal Horticultural Society"
+    ],
+    "url": "https://www.rhs.org.uk/plants/13904/primula-vulgaris-subsp-vulgaris-pr-prim/details",
+    "supportedConcepts": [
+      "Hoa vàng nhạt, cuống riêng vươn lên từ hoa thị lá; các dạng hoa anh thảo có miệng hoa xòe rộng."
+    ],
+    "application": "Đối chiếu đặc điểm dùng để vẽ mẫu hoa.",
+    "limitations": "Đặc điểm màu và tỷ lệ trong trò chơi được cách điệu.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Hoa vàng nhạt, cuống riêng vươn lên từ hoa thị lá; các dạng hoa anh thảo có miệng hoa xòe rộng.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc mô tả hình thái và màu trong văn bản hồ sơ."
+  },
+  {
+    "id": "B57",
+    "category": "botanical_reference",
+    "title": "Primrose — Wildflowers of Ireland",
+    "authors": [
+      "Wildflowers of Ireland"
+    ],
+    "url": "https://www.wildflowersofireland.net/plants/primrose/",
+    "supportedConcepts": [
+      "Hoa vàng nhạt với tâm vàng đậm, cuống hoa không lá, lá gốc nhăn."
+    ],
+    "application": "Đối chiếu đặc điểm dùng để vẽ mẫu hoa.",
+    "limitations": "Đặc điểm màu và tỷ lệ trong trò chơi được cách điệu.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Hoa vàng nhạt với tâm vàng đậm, cuống hoa không lá, lá gốc nhăn.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đọc mô tả hình thái và màu trong văn bản hồ sơ."
   }
 ]

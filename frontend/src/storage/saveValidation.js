@@ -2,6 +2,7 @@ import {SAVE_VERSION, createDefaultSave, customizationSizes} from './saveSchema.
 import {arrangementDefaults, flowerIds as resolveFlowerIndexes} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
+import {ARRANGEMENT_VERSION, restoreArrangement} from '../graphics/bouquet/arrangementEngine.js';
 
 const questionIds = questions.map(question => question.id);
 const supportedKnowledgeBaseVersions = new Set([manifest.version, ...(manifest.compatibleVersions ?? [])]);
@@ -88,7 +89,7 @@ function normalizeActiveBouquet(raw) {
       ? raw.letter
       : null;
     if (!letterResult) return empty;
-    const positions = normalizePositions(raw.positions, arrangementDefaults);
+    const positions = restoreArrangement(expectedFlowerIds, raw.bouquetKey, raw.positions);
     return {
       instanceId: typeof raw.instanceId === 'string' ? raw.instanceId : null,
       bouquetId: Number.isSafeInteger(raw.bouquetId) && raw.bouquetId >= 1 ? raw.bouquetId : null,
@@ -96,6 +97,7 @@ function normalizeActiveBouquet(raw) {
       bouquetKey: typeof raw.bouquetKey === 'string' && /^v2-[0-4]{10}$/.test(raw.bouquetKey) ? raw.bouquetKey : null,
       knowledgeBaseVersion: supportedKnowledgeBaseVersions.has(raw.knowledgeBaseVersion) ? raw.knowledgeBaseVersion : null,
       compositionVersion: typeof raw.compositionVersion === 'string' ? raw.compositionVersion : null,
+      arrangementVersion: ARRANGEMENT_VERSION,
       answers: raw.answers.slice(),
       flowerIds: expectedFlowerIds,
       positions,
@@ -143,7 +145,13 @@ function normalizeV3Save(raw, base) {
   if (base.activeBouquet.flowerIds.length) {
     base.flowerJournal.unlockedFlowerIds = [...new Set([...base.flowerJournal.unlockedFlowerIds, ...base.activeBouquet.flowerIds])];
   }
-  base.positions = normalizePositions(raw.positions, arrangementDefaults);
+  if (base.activeBouquet.flowerIds.length) {
+    const {flowerIds, bouquetKey, positions} = base.activeBouquet;
+    base.positions = restoreArrangement(flowerIds, bouquetKey, raw.positions ?? positions);
+    base.activeBouquet.positions = base.positions;
+  } else {
+    base.positions = normalizePositions(raw.positions, arrangementDefaults);
+  }
   base.complete = base.activeBouquet.flowerIds.length === questions.length || base.legacyBouquet.complete;
   base.hasVase = raw.hasVase === true;
   return base;

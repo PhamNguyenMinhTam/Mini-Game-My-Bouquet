@@ -48,7 +48,7 @@ export default function QuestionnaireScreen({
     </div>
     <div className={`flower-reveal ${selectedFlower ? 'revealed' : ''}`} aria-live="polite">
       {selectedFlower
-        ? <><FlowerIcon id={selectedFlower.index} generic name={selectedFlower.vietnameseName}/><div><small>GỢI Ý HOA CHO LỰA CHỌN NÀY</small><strong>{selectedFlower.vietnameseName}</strong><p>Hình minh họa tạm thời · {selectedFlower.symbolicTheme}</p></div></>
+        ? <><FlowerIcon key={selectedFlower.id} flowerId={selectedFlower.id} name={selectedFlower.vietnameseName}/><div><small>GỢI Ý HOA CHO LỰA CHỌN NÀY</small><strong>{selectedFlower.vietnameseName}</strong><p>{selectedFlower.symbolicTheme}</p></div></>
         : <><Icon name="star"/><p>Một bông hoa đang chờ hé nở…</p></>}
     </div>
     {error && <div className="questionnaire-error" role="alert">

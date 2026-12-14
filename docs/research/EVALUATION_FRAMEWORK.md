@@ -24,4 +24,4 @@
 
 ## Kết quả hiện tại
 
-Validator/test/build là kiểm tra cấu trúc và phần mềm, không phải xác nhận khoa học. 48/50 botanical identities đã xác minh ở cấp taxon được ghi; F030 và F033 vẫn pending. Có 30/50 visual specifications đủ chứng cứ hình thái/màu cho sản xuất; 20 mục vẫn cần thêm xác minh. Do đó STEP 04 readiness là **not ready**.
+Validator, test và build kiểm tra cấu trúc dữ liệu và hành vi phần mềm. STEP 03.2 ghi nhận 48/50 danh tính và 30/50 đặc tả hình thái đủ cho sản xuất. STEP 04 bổ sung các nguồn hình thái để dựng sprite. [Đặc tả hiện hành](../ui-ux/FLOWER_VISUAL_SPECIFICATIONS.md)

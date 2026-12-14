@@ -1,11 +1,11 @@
 {
-  "releaseId": "step032-kb-3.2.0",
+  "releaseId": "step04-graphics",
   "datasetVersion": "3.2.0",
   "knowledgeBaseApiVersion": "2.2.0",
   "saveSchemaVersion": 3,
   "compositionVersion": "2.2.0",
   "releasedOn": "2026-12-14",
-  "status": "frozen_with_botanical_evidence_blockers",
+  "status": "step04_graphics_implemented",
   "counts": {
     "questions": 10,
     "responseLevels": 5,
@@ -14,7 +14,7 @@
     "messages": 50,
     "visualSpecifications": 50,
     "supportiveStrategies": 10,
-    "researchSources": 63,
+    "researchSources": 74,
     "dailyCareQuestions": 12
   },
   "stableIdentifiers": {
@@ -71,11 +71,12 @@
   },
   "validation": {
     "knowledgeBase": "passed (9/9)",
-    "frontendTests": "passed (11/11)",
+    "frontendTests": "passed (15/15)",
     "backendTests": "passed (4/4)",
     "productionBuild": "passed",
     "runtimeResearchIsolation": "passed",
-    "gitDiffCheck": "passed"
+    "gitDiffCheck": "passed",
+    "browser": "Gameplay and touch checks completed. The final rerun after the favicon and evidence updates was unavailable."
   },
   "sourceVerification": {
     "verified": [
@@ -146,57 +147,40 @@
       "B42",
       "B43",
       "B45",
-      "B46"
+      "B46",
+      "B47",
+      "B48",
+      "B49",
+      "B50",
+      "B51",
+      "B52",
+      "B53",
+      "B54",
+      "B55",
+      "B56",
+      "B57"
     ],
     "botanicalPending": [
-      "B44",
-      "Paeonia source not yet available"
+      "B44"
     ],
     "networkAccessLimitations": [
       "NC State Extension species/genus profiles and the Iowa State Extension/NYBG symbolism pages were reachable and inspected.",
       "Kew POWO access was unavailable during this pass; its homepage was not treated as species-level evidence.",
-      "PlantZAfrica Protea cynaroides profile returned HTTP 403 (B44); its botanical claims remain pending.",
-      "Some candidate NC State cultivar URLs returned HTTP 404; cultivar-specific claims were retained only where a visited profile explicitly named the cultivar."
+      "Some candidate NC State cultivar URLs returned HTTP 404; cultivar-specific claims were retained only where a visited profile explicitly named the cultivar.",
+      "B44 remains recorded as blocked in STEP 03.2; RHS B51 independently corroborates F030."
     ]
   },
   "botanicalReadiness": {
-    "readyForStep04": false,
-    "identityPendingFlowerIds": [
-      "F030",
-      "F033"
-    ],
-    "visualVerificationPendingFlowerIds": [
-      "F001",
-      "F002",
-      "F005",
-      "F007",
-      "F013",
-      "F015",
-      "F018",
-      "F019",
-      "F022",
-      "F023",
-      "F026",
-      "F027",
-      "F030",
-      "F031",
-      "F033",
-      "F040",
-      "F041",
-      "F045",
-      "F047",
-      "F048"
-    ],
+    "readyForStep04": true,
+    "identityPendingFlowerIds": [],
+    "visualVerificationPendingFlowerIds": [],
     "blockers": [
-      "Only 30/50 visual specifications have sufficient source-supported distinguishing morphology; 20 remain partially verified.",
-      "F030 Protea cynaroides: authoritative species profile returned HTTP 403; identity and morphology remain pending.",
-      "F033 Paeonia: no accessible taxon-specific botanical profile was verified; identity and morphology remain pending.",
       "Vietnamese display names have not been independently checked against an authoritative Vietnamese botanical nomenclature source.",
-      "Embedded profile images are linked as references but were not independently inspected as image artifacts."
+      "Evidence review used profile text and descriptions; source images were not independently inspected as image artifacts."
     ],
-    "identityVerifiedCount": 48,
-    "morphologyVerifiedCount": 30,
-    "graphicsReadyCount": 30,
+    "identityVerifiedCount": 50,
+    "morphologyVerifiedCount": 50,
+    "graphicsReadyCount": 50,
     "vietnameseCommonNameVerification": "not_completed",
     "symbolismCounts": {
       "documentedCulturalSymbolism": 16,
@@ -204,5 +188,13 @@
       "projectInterpretation": 33
     }
   },
-  "scopeStop": "Do not begin STEP 04 graphics; do not deploy, commit, or push."
+  "scopeStop": "STEP 05, deployment, commit and push are outside this release.",
+  "graphics": {
+    "implementedSpriteCount": 50,
+    "spriteGrid": {
+      "width": 36,
+      "height": 36
+    },
+    "arrangementVersion": 1
+  }
 }

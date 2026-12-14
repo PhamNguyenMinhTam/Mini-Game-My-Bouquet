@@ -2,6 +2,7 @@ import {defaults, customizationSizes} from '../config/customization.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
+import {ARRANGEMENT_VERSION} from '../graphics/bouquet/arrangementEngine.js';
 
 export const STORAGE_KEY = 'my-bouquet-excel-v2';
 export const SAVE_VERSION = 3;
@@ -14,6 +15,7 @@ const emptyBouquet = () => ({
   bouquetKey: null,
   knowledgeBaseVersion: null,
   compositionVersion: null,
+  arrangementVersion: ARRANGEMENT_VERSION,
   answers: [],
   flowerIds: [],
   positions: arrangementDefaults.map(position => ({...position})),
