@@ -8,7 +8,7 @@ The V2 API exposes the canonical questions and player-facing flower catalog, the
 - `GET /api/v2/flowers`
 - `POST /api/v2/bouquets/compose`
 
-The compose request must include `knowledgeBaseVersion: "2.0.0"` and exactly one valid answer (`0`–`4`) for each question. On success the response has 10 flower/message records, a numeric and stable string bouquet identity, 5 letter paragraphs, the single opening and closing, plus message/transition trace IDs. Personalized results use `Cache-Control: no-store`; request JSON is limited to 4 KB. See the [API contract](../api/API_CONTRACT.md) for fields and error codes.
+The compose request must include `knowledgeBaseVersion: "2.2.0"` and exactly one valid answer (`0`–`4`) for each question. On success the response has 10 flower/message records, a numeric and stable string bouquet identity, 5 letter paragraphs, the single opening and closing, plus message/transition trace IDs. Personalized results use `Cache-Control: no-store`; request JSON is limited to 4 KB. See the [API contract](../api/API_CONTRACT.md) for fields and error codes. Stored saves and cached letters from `2.0.0` and `2.1.0` remain readable.
 
 The existing `/api/letters/:combination` endpoint and all 3,125 legacy letters remain unchanged for saved legacy bouquets.
 

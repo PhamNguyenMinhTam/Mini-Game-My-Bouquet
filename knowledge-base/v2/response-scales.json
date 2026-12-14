@@ -6,11 +6,41 @@
     "displayInstruction": "Trong 2 tuần gần đây...",
     "scoreInterpretation": "Tần suất tự báo cáo để suy ngẫm cá nhân; không phải điểm số lâm sàng.",
     "levels": [
-      {"value": 0, "responseId": "NEVER", "label": "Không bao giờ"},
-      {"value": 1, "responseId": "RARELY", "label": "Hiếm khi"},
-      {"value": 2, "responseId": "SOMETIMES", "label": "Thỉnh thoảng"},
-      {"value": 3, "responseId": "OFTEN", "label": "Khá thường xuyên"},
-      {"value": 4, "responseId": "VERY_OFTEN", "label": "Rất thường xuyên"}
-    ]
+      {
+        "value": 0,
+        "responseId": "NEVER",
+        "label": "Không bao giờ",
+        "order": 0
+      },
+      {
+        "value": 1,
+        "responseId": "RARELY",
+        "label": "Hiếm khi",
+        "order": 1
+      },
+      {
+        "value": 2,
+        "responseId": "SOMETIMES",
+        "label": "Thỉnh thoảng",
+        "order": 2
+      },
+      {
+        "value": 3,
+        "responseId": "OFTEN",
+        "label": "Khá thường xuyên",
+        "order": 3
+      },
+      {
+        "value": 4,
+        "responseId": "VERY_OFTEN",
+        "label": "Rất thường xuyên",
+        "order": 4
+      }
+    ],
+    "methodologyNote": "Thang thứ bậc năm mức do dự án tự viết, kết hợp khung hồi tưởng 14 ngày tham khảo WHO-5 với nhãn tần suất tham khảo từ nghiên cứu về áp lực. Không sao chép thang chuẩn hóa, không giả định khoảng cách giữa mức bằng nhau và không cộng thành điểm.",
+    "equalIntervalsAssumed": false,
+    "scoreCalculation": false,
+    "clinicallyValidated": false,
+    "skipPolicy": "Không có đáp án mặc định hoặc giá trị cho câu bỏ qua; người chơi có thể tạm dừng, câu trả lời dở dang được giữ riêng và không tạo bó hoa."
   }
 ]

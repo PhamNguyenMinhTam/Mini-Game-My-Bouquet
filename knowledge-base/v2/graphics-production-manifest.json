@@ -1,0 +1,2005 @@
+{
+  "manifestVersion": "1.0.0",
+  "datasetVersion": "3.2.0",
+  "status": "canonical_step04_input_not_final_artwork",
+  "generatedOn": "2026-12-14",
+  "entries": [
+    {
+      "flowerId": "F001",
+      "botanicalIdentity": "Bellis perennis",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f001",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đầu đơn kiểu cúc; nhiều cánh tia trắng tỏa quanh đĩa vàng.",
+        "Cánh tia hẹp, xếp thành vòng quanh tâm đĩa.",
+        "Yellow disc florets form the central portion of the composite head.",
+        "Lá thìa hoặc bầu dục mọc thấp thành cụm"
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#F4C542"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "pink",
+          "red"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B03"
+      ],
+      "visualReferenceSourceIds": [
+        "B03"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Bellis perennis; English Daisy name; photographed white, pink and red forms; perennial/rhizomatous growth."
+      ]
+    },
+    {
+      "flowerId": "F002",
+      "botanicalIdentity": "Lavandula angustifolia",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f002",
+      "structureCategory": "flower_spikes",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa thành bông dài; nhiều hoa nhỏ hình ống mọc dọc cành.",
+        "Hoa nhỏ hai môi, xếp dày trên bông.",
+        "No composite disc; small tubular flowers are arranged along the spike.",
+        "Lá hẹp màu xanh xám mọc dọc thân"
+      ],
+      "palette": {
+        "primary": [
+          "#A78BC1"
+        ],
+        "secondary": [
+          "#91A77B"
+        ],
+        "botanicalColorRange": [
+          "lavender"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B45"
+      ],
+      "visualReferenceSourceIds": [
+        "B45"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "English Lavender; evergreen perennial shrub; linear aromatic leaves; terminal flower spikes."
+      ]
+    },
+    {
+      "flowerId": "F003",
+      "botanicalIdentity": "Matricaria chamomilla",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f003",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đầu nhỏ kiểu cúc; hoa tia trắng quanh đĩa vàng.",
+        "Cánh tia mảnh, tâm đĩa lồi nhẹ.",
+        "Yellow tubular disc florets surround a hollow receptacle.",
+        "Lá xẻ nhỏ, dạng lông chim"
+      ],
+      "palette": {
+        "primary": [
+          "#F4EEDB"
+        ],
+        "secondary": [
+          "#E9B949"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B05"
+      ],
+      "visualReferenceSourceIds": [
+        "B05"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "German chamomile; annual herb; finely divided leaves; white ray florets; yellow hollow disc."
+      ]
+    },
+    {
+      "flowerId": "F004",
+      "botanicalIdentity": "Rhododendron",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f004",
+      "structureCategory": "trumpet_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Nhiều hoa hình phễu tụ thành chùm ở đầu cành.",
+        "Tràng hoa loe, thường chia năm thùy; màu phụ thuộc giống.",
+        "Open throat of each fused funnel-shaped corolla; not a composite disc.",
+        "Lá bầu dục, mép nguyên, mọc trên cành gỗ."
+      ],
+      "palette": {
+        "primary": [
+          "#E58FA7"
+        ],
+        "secondary": [
+          "#355E3B"
+        ],
+        "botanicalColorRange": [
+          "pink; other colors vary"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B06"
+      ],
+      "visualReferenceSourceIds": [
+        "B06"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Azalea funnel-shaped flowers; pink among documented flower colors; woody shrubs; elliptic leaves."
+      ]
+    },
+    {
+      "flowerId": "F005",
+      "botanicalIdentity": "Nelumbo nucifera",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f005",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa lớn đơn độc vươn khỏi mặt nước; nhiều cánh xếp thành bát.",
+        "Cánh rộng, đầu tròn; tâm có đế hạt nổi bật.",
+        "Distinctive flat-topped receptacle with visible seed-bearing pits.",
+        "Lá tròn lớn trên cuống dài"
+      ],
+      "palette": {
+        "primary": [
+          "#E78CAB"
+        ],
+        "secondary": [
+          "#FFFFFF"
+        ],
+        "botanicalColorRange": [
+          "pink"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B01"
+      ],
+      "visualReferenceSourceIds": [
+        "B01"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Nelumbo nucifera; sacred lotus; large fragrant pink flowers; rhizomatous aquatic perennial; flowers held above water; floating or emergent peltate leaves."
+      ]
+    },
+    {
+      "flowerId": "F006",
+      "botanicalIdentity": "Hyacinthoides non-scripta",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f006",
+      "structureCategory": "bell_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Chùm hoa rủ một phía trên thân; mỗi hoa dạng chuông.",
+        "Bao hoa hình chuông với các thùy cong ra ngoài.",
+        "Throat of each bell-shaped flower with its reproductive structures.",
+        "Lá dài hẹp dạng dải mọc từ gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#729BD0"
+        ],
+        "secondary": [
+          "#8063A8"
+        ],
+        "botanicalColorRange": [
+          "violet-blue"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B07"
+      ],
+      "visualReferenceSourceIds": [
+        "B07"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "English bluebell identity; one-sided drooping inflorescence; six bell-shaped tepals; strap-shaped leaves; violet-blue flowers."
+      ]
+    },
+    {
+      "flowerId": "F007",
+      "botanicalIdentity": "Jasminum officinale",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f007",
+      "structureCategory": "trumpet_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa trắng mọc đơn hoặc thành cụm nhỏ.",
+        "Tràng hoa dạng sao với thùy hẹp; ống hoa ngắn.",
+        "Open throat at the center of the star-shaped corolla.",
+        "Lá bầu dục mọc đối, màu xanh đậm."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#6C9A6B"
+        ],
+        "botanicalColorRange": [
+          "pink",
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B08"
+      ],
+      "visualReferenceSourceIds": [
+        "B08"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Common Jasmine; perennial vine; fragrant pink-to-white flowers; climbing growth form."
+      ]
+    },
+    {
+      "flowerId": "F008",
+      "botanicalIdentity": "Cosmos bipinnatus",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f008",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đầu kiểu cúc trên cuống mảnh.",
+        "Cánh tia rộng, quanh tâm đĩa vàng; màu thay đổi theo giống.",
+        "Yellow disc florets at the center of each composite head.",
+        "Lá xẻ rất mảnh, dạng lông chim."
+      ],
+      "palette": {
+        "primary": [
+          "#E78CAB"
+        ],
+        "secondary": [
+          "#D4438E"
+        ],
+        "botanicalColorRange": [
+          "maroon",
+          "pink",
+          "lavender",
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B09"
+      ],
+      "visualReferenceSourceIds": [
+        "B09"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Daisy-like composite heads; ray and disc florets; maroon, pink, lavender and white flowers; bipinnate leaves."
+      ]
+    },
+    {
+      "flowerId": "F009",
+      "botanicalIdentity": "Iris",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f009",
+      "structureCategory": "asymmetrical_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa lớn có cấu trúc ba cánh đài dựng và ba thùy rủ.",
+        "Thùy rủ thường có vân hoặc đốm; hình dáng khác nhau theo loài.",
+        "Three falls with species-dependent markings; iris flower is bilaterally organized.",
+        "Lá dài dạng lưỡi kiếm mọc từ gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#8063A8"
+        ],
+        "secondary": [
+          "#D6A53D"
+        ],
+        "botanicalColorRange": [
+          "varies across Iris species"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B10"
+      ],
+      "visualReferenceSourceIds": [
+        "B10"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Iris genus; six-parted flowers with three standards and three falls; sword-shaped leaves; broad color range."
+      ]
+    },
+    {
+      "flowerId": "F010",
+      "botanicalIdentity": "Papaver",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f010",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn với cánh mỏng quanh cụm nhị và bầu quả ở tâm.",
+        "Cánh dạng giấy, thường bốn cánh ở loài poppy điển hình.",
+        "Central stamens and ovary develop into a seed capsule.",
+        "Lá xẻ thùy, thân có thể mang nụ hoặc quả nang."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#B5C9A2"
+        ],
+        "botanicalColorRange": [
+          "varies across Papaver; white forms documented"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B11"
+      ],
+      "visualReferenceSourceIds": [
+        "B11"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Poppy genus; solitary nodding flowers in multiple colors; basal leaves; many-seeded capsules."
+      ]
+    },
+    {
+      "flowerId": "F011",
+      "botanicalIdentity": "Helianthus annuus",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f011",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đầu lớn trên thân đứng.",
+        "Nhiều hoa tia vàng bao quanh đĩa giữa sẫm màu.",
+        "Dark central disc of tubular florets.",
+        "Lá lớn hình tim hoặc bầu dục, mọc dọc thân."
+      ],
+      "palette": {
+        "primary": [
+          "#E9B949"
+        ],
+        "secondary": [
+          "#835F42"
+        ],
+        "botanicalColorRange": [
+          "yellow-orange rays",
+          "dark disc"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B12"
+      ],
+      "visualReferenceSourceIds": [
+        "B12"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Common Sunflower; large composite head; orangish-yellow ray florets and dark disc; rough upright stem; ovate-to-lanceolate leaves."
+      ]
+    },
+    {
+      "flowerId": "F012",
+      "botanicalIdentity": "Narcissus",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f012",
+      "structureCategory": "trumpet_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn có sáu phiến bao hoa và loa kèn trung tâm.",
+        "Các phiến bao hoa đối xứng, corona hình phễu hoặc kèn.",
+        "Projecting corona at the center of the six-parted perianth.",
+        "Lá dài hẹp mọc từ gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#F4C542"
+        ],
+        "secondary": [
+          "#EF8A3B"
+        ],
+        "botanicalColorRange": [
+          "yellow",
+          "orange",
+          "white examples"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B13"
+      ],
+      "visualReferenceSourceIds": [
+        "B13"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Narcissus genus; six-parted perianth and projecting corona; cultivar groups vary; documented yellow petals with red-orange corona in cultivar Tahiti, and white/yellow or white/orange cultivar examples."
+      ]
+    },
+    {
+      "flowerId": "F013",
+      "botanicalIdentity": "Crocus tommasinianus",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f013",
+      "structureCategory": "cup_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa hình chén nhỏ trên cuống thấp.",
+        "Sáu phiến bao hoa tạo miệng hoa; nhụy có thể phân nhánh màu cam.",
+        "Three-branched orange stigma is a Crocus feature; confirm cultivar-specific color before rendering.",
+        "Lá hẹp như cỏ mọc từ gốc"
+      ],
+      "palette": {
+        "primary": [
+          "#8B68AE"
+        ],
+        "secondary": [
+          "#EF8A3B"
+        ],
+        "botanicalColorRange": [
+          "lavender"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B46"
+      ],
+      "visualReferenceSourceIds": [
+        "B46"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Woodland Crocus; lavender blooms; low-growing cormous plant; early-season flowering."
+      ]
+    },
+    {
+      "flowerId": "F014",
+      "botanicalIdentity": "Erica carnea 'Isabell'",
+      "taxonomicRank": "cultivar",
+      "spriteId": "flower_f014",
+      "structureCategory": "bell_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cành mang nhiều hoa nhỏ dạng bình hoặc chuông.",
+        "Tràng nhỏ hình urn, miệng hẹp.",
+        "Narrow opening at the throat of each urn-shaped corolla.",
+        "Lá nhỏ như kim mọc dọc cành gỗ."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#6C9A6B"
+        ],
+        "botanicalColorRange": [
+          "white (cultivar Isabell)"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B15"
+      ],
+      "visualReferenceSourceIds": [
+        "B15"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Winter heath species; evergreen needle-like leaves in whorls; urn-shaped flowers; cultivar Isabell has white flowers."
+      ]
+    },
+    {
+      "flowerId": "F015",
+      "botanicalIdentity": "Magnolia",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f015",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa lớn dạng bát hoặc cốc ở đầu cành.",
+        "Cánh dày, số lượng thay đổi theo loài và giống; tâm có nhị rõ.",
+        "Central cluster of stamens; structure varies by species.",
+        "Lá lớn hình bầu dục mọc trên cành gỗ."
+      ],
+      "palette": {
+        "primary": [
+          "#F4EEDB"
+        ],
+        "secondary": [
+          "#E78CAB"
+        ],
+        "botanicalColorRange": [
+          "pink",
+          "purple",
+          "white",
+          "yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B16"
+      ],
+      "visualReferenceSourceIds": [
+        "B16"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Magnolia genus; trees or shrubs; fragrant saucer-shaped flowers in pink, purple, white or yellow; species vary."
+      ]
+    },
+    {
+      "flowerId": "F016",
+      "botanicalIdentity": "Helleborus",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f016",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc chùm thưa, thường hướng xuống.",
+        "Đài hoa dày có màu; cánh thật nhỏ hơn hoặc biến đổi.",
+        "Central reproductive structures; form varies among hellebore species.",
+        "Lá chân vịt chia thùy mọc thành cụm."
+      ],
+      "palette": {
+        "primary": [
+          "#C58CA2"
+        ],
+        "secondary": [
+          "#6C9A6B"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "pink",
+          "red",
+          "purple",
+          "yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B17"
+      ],
+      "visualReferenceSourceIds": [
+        "B17"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Hellebore genus; single cup-shaped blooms; white, pink, red, purple and yellow range; evergreen deeply lobed leaves."
+      ]
+    },
+    {
+      "flowerId": "F017",
+      "botanicalIdentity": "Petunia × hybrida",
+      "taxonomicRank": "hybrid",
+      "spriteId": "flower_f017",
+      "structureCategory": "trumpet_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa dạng phễu trên cuống; có thể mọc đơn hoặc thành nhóm.",
+        "Tràng loe năm thùy với họng tương phản.",
+        "Yellow anthers visible in the funnel-shaped throat.",
+        "Lá bầu dục mềm, mọc so le"
+      ],
+      "palette": {
+        "primary": [
+          "#8B68AE"
+        ],
+        "secondary": [
+          "#FFFFFF"
+        ],
+        "botanicalColorRange": [
+          "varies across hybrid cultivars; purple is a project palette selection"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B18"
+      ],
+      "visualReferenceSourceIds": [
+        "B18"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Petunia × hybrida; broad flower-color and cultivar range, including variegated flowers; funnel-shaped corollas; yellow anthers."
+      ]
+    },
+    {
+      "flowerId": "F018",
+      "botanicalIdentity": "Gardenia jasminoides",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f018",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc đôi, cánh dày, thường tỏa hương.",
+        "Nhiều cánh sáp xếp lớp quanh tâm.",
+        "Central cluster of stamens among layered petals.",
+        "Lá xanh bóng, hình bầu dục, mọc đối hoặc vòng."
+      ],
+      "palette": {
+        "primary": [
+          "#F2EBD8"
+        ],
+        "secondary": [
+          "#27523A"
+        ],
+        "botanicalColorRange": [
+          "creamy white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B19"
+      ],
+      "visualReferenceSourceIds": [
+        "B19"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Gardenia species; fragrant creamy-white flowers; glossy dark-green foliage; shrub habit; opposite/whorled leaves."
+      ]
+    },
+    {
+      "flowerId": "F019",
+      "botanicalIdentity": "Camellia japonica",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f019",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc cụm, dạng chén hoặc hoa hồng.",
+        "Cánh xếp lớp; hình thức phụ thuộc giống trồng.",
+        "Central stamens within the cup or layered corolla.",
+        "Lá bóng, mép có răng cưa nhỏ, mọc so le."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#95B68B"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "pink",
+          "red"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B20"
+      ],
+      "visualReferenceSourceIds": [
+        "B20"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Japanese Camellia; white-to-red flower-color range; evergreen shrub/small tree; glossy leathery serrate leaves."
+      ]
+    },
+    {
+      "flowerId": "F020",
+      "botanicalIdentity": "Convallaria majalis",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f020",
+      "structureCategory": "bell_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Chùm hoa cong rủ với nhiều chuông nhỏ.",
+        "Mỗi hoa hình chuông trắng, đầu chia sáu thùy.",
+        "Six-parted bell with reproductive structures inside.",
+        "Hai lá lớn dạng mũi mác mọc từ gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#88A96E"
+        ],
+        "botanicalColorRange": [
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B21"
+      ],
+      "visualReferenceSourceIds": [
+        "B21"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Lily of the Valley; fragrant white bell-shaped flowers; rhizomatous groundcover; broad basal leaves."
+      ]
+    },
+    {
+      "flowerId": "F021",
+      "botanicalIdentity": "Rosa",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f021",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Radially arranged rose flower; form may be single or more petalled in cultivated roses.",
+        "General five-part rose flower structure; exact petal number varies by cultivar and is not specified here.",
+        "Central reproductive structures; not a composite flower head.",
+        "Alternate pinnately compound leaves with serrated leaflets.",
+        "Woody stems with prickles (not true thorns)."
+      ],
+      "palette": {
+        "primary": [
+          "#E78CAB"
+        ],
+        "secondary": [
+          "#355E3B"
+        ],
+        "botanicalColorRange": [
+          "pink",
+          "red",
+          "white; other cultivars vary"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B22"
+      ],
+      "visualReferenceSourceIds": [
+        "B22"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Rose genus; five-part flower structure; prickles; alternate pinnately compound serrate leaves; flower colors include red, pink and white."
+      ]
+    },
+    {
+      "flowerId": "F022",
+      "botanicalIdentity": "Lathyrus odoratus 'Memories'",
+      "taxonomicRank": "cultivar",
+      "spriteId": "flower_f022",
+      "structureCategory": "asymmetrical_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa dạng bướm mọc trên cuống có cánh xoắn.",
+        "Cánh hoa có cờ, cánh bên và phần lườn đặc trưng họ đậu.",
+        "Keel encloses the reproductive structures of the papilionaceous flower.",
+        "Lá kép với tua cuốn ở đầu cuống."
+      ],
+      "palette": {
+        "primary": [
+          "#BA9ACD"
+        ],
+        "secondary": [
+          "#77566F"
+        ],
+        "botanicalColorRange": [
+          "lavender",
+          "white",
+          "plum border (cultivar Memories)"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B23"
+      ],
+      "visualReferenceSourceIds": [
+        "B23"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Lathyrus odoratus; annual bush or climber; winged stems ending in tendrils; paired leaflets; cultivar Memories has lavender-white petals with a plum border."
+      ]
+    },
+    {
+      "flowerId": "F023",
+      "botanicalIdentity": "Dianthus caryophyllus",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f023",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa lớn mọc đơn hoặc thành cụm.",
+        "Nhiều cánh mép tua/khía xếp quanh đài hình ống.",
+        "Central reproductive structures within a fringed flower.",
+        "Lá hẹp, mọc đối, thân đốt rõ."
+      ],
+      "palette": {
+        "primary": [
+          "#E78CAB"
+        ],
+        "secondary": [
+          "#E67A6B"
+        ],
+        "botanicalColorRange": [
+          "pink",
+          "red",
+          "white",
+          "other colors"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B24"
+      ],
+      "visualReferenceSourceIds": [
+        "B24"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Carnation species; perennial; fringed flowers; documented pink, red, white and other flower colors."
+      ]
+    },
+    {
+      "flowerId": "F024",
+      "botanicalIdentity": "Myosotis sylvatica",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f024",
+      "structureCategory": "clustered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa nhỏ màu xanh mọc thành chùm cuộn.",
+        "Mỗi hoa có năm thùy tròn và tâm vàng nhỏ.",
+        "Small yellow or white eye at the center of each flower.",
+        "Lá đơn hình bầu dục hoặc mũi mác."
+      ],
+      "palette": {
+        "primary": [
+          "#86C4E8"
+        ],
+        "secondary": [
+          "#F4C542"
+        ],
+        "botanicalColorRange": [
+          "blue",
+          "yellow or white eye"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B25"
+      ],
+      "visualReferenceSourceIds": [
+        "B25"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Woodland Forget-me-not; small blue flowers with yellow or white eyes; spring bloom; herbaceous growth."
+      ]
+    },
+    {
+      "flowerId": "F025",
+      "botanicalIdentity": "Matthiola incana",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f025",
+      "structureCategory": "flower_spikes",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa dày dạng bông.",
+        "Hoa bốn cánh nhỏ, thường mọc sát nhau dọc trục bông.",
+        "Small flowers are arranged along the dense spike, not in one composite head.",
+        "Lá dài hẹp, màu xanh xám"
+      ],
+      "palette": {
+        "primary": [
+          "#8B68AE"
+        ],
+        "secondary": [
+          "#E78CAB"
+        ],
+        "botanicalColorRange": [
+          "pink",
+          "lavender",
+          "purple",
+          "white",
+          "yellow",
+          "red"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B26"
+      ],
+      "visualReferenceSourceIds": [
+        "B26"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Stock species; upright herbaceous plant; oblong hairy gray-green leaves; dense flower spikes; pink, lavender, purple, white, yellow and red colors."
+      ]
+    },
+    {
+      "flowerId": "F026",
+      "botanicalIdentity": "Tulipa",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f026",
+      "structureCategory": "cup_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hình chén trên thân thẳng.",
+        "Sáu phiến bao hoa xếp thành cốc; màu thay đổi theo giống.",
+        "Central stamens within the cup-shaped perianth.",
+        "Lá bản dài mọc quanh phần gốc thân."
+      ],
+      "palette": {
+        "primary": [
+          "#F4C542"
+        ],
+        "secondary": [
+          "#6C9A6B"
+        ],
+        "botanicalColorRange": [
+          "yellow; genus includes colors except true blue"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B27"
+      ],
+      "visualReferenceSourceIds": [
+        "B27"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Tulip genus; bulbous perennial; flowers in all colors except true blue; varied cultivar and flower forms."
+      ]
+    },
+    {
+      "flowerId": "F027",
+      "botanicalIdentity": "Forsythia",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f027",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa vàng mọc trên cành trơ hoặc ít lá vào đầu mùa.",
+        "Hoa bốn thùy hình ngôi sao.",
+        "Four-lobed corolla with reproductive structures inside.",
+        "Cành gỗ mảnh"
+      ],
+      "palette": {
+        "primary": [
+          "#F5D43D"
+        ],
+        "secondary": [
+          "#835F42"
+        ],
+        "botanicalColorRange": [
+          "yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B28"
+      ],
+      "visualReferenceSourceIds": [
+        "B28"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Forsythia genus; deciduous woody shrubs; early spring flowers on old growth; flowering branches."
+      ]
+    },
+    {
+      "flowerId": "F028",
+      "botanicalIdentity": "Taraxacum officinale",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f028",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Đầu hoa đơn màu vàng trên cuống rỗng.",
+        "Nhiều hoa nhỏ tạo thành một đầu tròn; không mô tả quả phát tán.",
+        "Composite head made of many small florets.",
+        "Lá gốc xẻ thùy sâu, mép có răng."
+      ],
+      "palette": {
+        "primary": [
+          "#F4C542"
+        ],
+        "secondary": [
+          "#6C9A6B"
+        ],
+        "botanicalColorRange": [
+          "yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B29"
+      ],
+      "visualReferenceSourceIds": [
+        "B29"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Dandelion species; yellow composite heads; deeply toothed leaves; taproot; seed head."
+      ]
+    },
+    {
+      "flowerId": "F029",
+      "botanicalIdentity": "Iris",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f029",
+      "structureCategory": "asymmetrical_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa lớn có ba cánh dựng và ba cánh rủ đặc trưng.",
+        "Cánh rủ xanh lam; tâm có vân và dấu màu tùy loài.",
+        "Three falls carry the characteristic markings; bilateral structure is key.",
+        "Lá hình kiếm, mọc thành quạt từ gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#729BD0"
+        ],
+        "secondary": [
+          "#4F5FA8"
+        ],
+        "botanicalColorRange": [
+          "varies across Iris species; blue, indigo and yellow forms"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B10"
+      ],
+      "visualReferenceSourceIds": [
+        "B10"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Iris genus; six-parted flowers with three standards and three falls; sword-shaped leaves; broad color range."
+      ]
+    },
+    {
+      "flowerId": "F030",
+      "botanicalIdentity": "Protea cynaroides",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f030",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm đầu lớn với nhiều hoa nhỏ bao quanh bởi bracts nổi bật.",
+        "Bracts rộng, xếp lớp quanh tâm hoa; hình thái riêng của Protea cynaroides.",
+        "Composite floral center and enclosing bracts; source verification pending.",
+        "Lá dày, bóng, hình bầu dục trên thân gỗ."
+      ],
+      "palette": {
+        "primary": [
+          "#E78CAB"
+        ],
+        "secondary": [
+          "#712744"
+        ],
+        "botanicalColorRange": [],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "pending_verification",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B44"
+      ],
+      "visualReferenceSourceIds": [],
+      "remainingIssues": [
+        "Identity and morphology remain pending: the species-specific source page returned HTTP 403."
+      ],
+      "sourceSupportedClaims": []
+    },
+    {
+      "flowerId": "F031",
+      "botanicalIdentity": "Dianthus caryophyllus",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f031",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc cụm hoa ở đầu cành.",
+        "Cánh răng cưa xếp lớp, nhiều sắc đỏ tùy giống.",
+        "Central reproductive structures among fringed petals.",
+        "Lá hẹp màu xanh xám"
+      ],
+      "palette": {
+        "primary": [
+          "#C84452"
+        ],
+        "secondary": [
+          "#A6253C"
+        ],
+        "botanicalColorRange": [
+          "red",
+          "crimson",
+          "pink",
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B24"
+      ],
+      "visualReferenceSourceIds": [
+        "B24"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Carnation species; perennial; fringed flowers; documented pink, red, white and other flower colors."
+      ]
+    },
+    {
+      "flowerId": "F032",
+      "botanicalIdentity": "Phalaenopsis",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f032",
+      "structureCategory": "orchid_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa dạng chùm cong trên cuống.",
+        "Hoa lan có cánh môi nổi bật và các phiến bao hoa rộng.",
+        "Column and labellum create the distinctive orchid center.",
+        "Lá dày, mọc thành cụm gốc"
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#F4E7A8"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "pale pink",
+          "cream",
+          "yellow",
+          "peach",
+          "purple-red"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B30"
+      ],
+      "visualReferenceSourceIds": [
+        "B30"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Phalaenopsis genus; epiphytic tropical perennial; moth-like bilateral orchid flowers; fleshy basal leaves; white, pale pink, cream, yellow, peach and purple-red flower colors; extensive hybrid diversity."
+      ]
+    },
+    {
+      "flowerId": "F033",
+      "botanicalIdentity": "Paeonia",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f033",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc cụm ở đầu cành.",
+        "Nhiều cánh lớn xếp lớp quanh nhị; dạng hoa thay đổi theo giống.",
+        "Central stamens and carpels; identity and morphology pending.",
+        "Lá kép chia thùy, mọc trên thân bụi."
+      ],
+      "palette": {
+        "primary": [
+          "#E58FA7"
+        ],
+        "secondary": [
+          "#F5EBDD"
+        ],
+        "botanicalColorRange": [],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "pending_verification",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [],
+      "visualReferenceSourceIds": [],
+      "remainingIssues": [
+        "Identity and morphology remain pending: no accessible taxon-specific source was verified."
+      ],
+      "sourceSupportedClaims": []
+    },
+    {
+      "flowerId": "F034",
+      "botanicalIdentity": "Zantedeschia",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f034",
+      "structureCategory": "spadix_spathe_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đứng; mỗi cụm có một mo trắng bao quanh trục hoa.",
+        "Mo cuộn thành phễu, spadix vàng nhạt ở giữa; không gọi mo là cánh hoa.",
+        "Spadix is the central axis of many small flowers, surrounded by a spathe.",
+        "Lá lớn hình mũi tên, mọc từ gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#F4C542"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "green",
+          "yellow",
+          "pink",
+          "red",
+          "purple (cultivars)"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B31"
+      ],
+      "visualReferenceSourceIds": [
+        "B31"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Zantedeschia genus; spadix surrounded by spathe; arrow-shaped leaves; white/green spathes and yellow, pink, red or purple cultivars."
+      ]
+    },
+    {
+      "flowerId": "F035",
+      "botanicalIdentity": "Rosa",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f035",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Radially arranged rose flower; form may be single or more petalled in cultivated roses.",
+        "General five-part rose flower structure; exact petal number varies by cultivar and is not specified here.",
+        "Central reproductive structures; not a composite flower head.",
+        "Alternate pinnately compound leaves with serrated leaflets.",
+        "Woody stems with prickles (not true thorns)."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#F4EEDB"
+        ],
+        "botanicalColorRange": [
+          "white",
+          "ivory",
+          "pink",
+          "red"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B22"
+      ],
+      "visualReferenceSourceIds": [
+        "B22"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Rose genus; five-part flower structure; prickles; alternate pinnately compound serrate leaves; flower colors include red, pink and white."
+      ]
+    },
+    {
+      "flowerId": "F036",
+      "botanicalIdentity": "Hibiscus rosa-sinensis",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f036",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn lớn ở đầu cành.",
+        "Năm cánh rộng quanh cột nhị dài nhô khỏi tâm.",
+        "Prominent staminal column projects beyond the corolla; source photo caption notes red tube in pink form.",
+        "Lá hình bầu dục, mép răng cưa"
+      ],
+      "palette": {
+        "primary": [
+          "#E88879"
+        ],
+        "secondary": [
+          "#C84452"
+        ],
+        "botanicalColorRange": [
+          "pink petals with red staminal column"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B32"
+      ],
+      "visualReferenceSourceIds": [
+        "B32"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Hibiscus rosa-sinensis; woody evergreen shrub; large funnel-shaped flowers; prominent staminal column; profile image caption describes a pink five-petaled flower with red staminal tube."
+      ]
+    },
+    {
+      "flowerId": "F037",
+      "botanicalIdentity": "Viola sororia",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f037",
+      "structureCategory": "asymmetrical_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc cụm nhỏ.",
+        "Năm cánh không đều, cánh thấp có cựa phía sau.",
+        "Central reproductive structures; petals are unequal, with a rear spur.",
+        "Lá hình tim hoặc bầu dục, mọc thành cụm thấp."
+      ],
+      "palette": {
+        "primary": [
+          "#8B68AE"
+        ],
+        "secondary": [
+          "#8063A8"
+        ],
+        "botanicalColorRange": [
+          "purple",
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B33"
+      ],
+      "visualReferenceSourceIds": [
+        "B33"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Common Blue Violet; purple-to-white spring flowers; solitary blooms; basal heart-shaped crenate leaves; petal hairs."
+      ]
+    },
+    {
+      "flowerId": "F038",
+      "botanicalIdentity": "Begonia",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f038",
+      "structureCategory": "asymmetrical_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc cụm tùy giống.",
+        "Cánh không đối xứng; dạng cánh và cụm thay đổi rộng giữa các nhóm.",
+        "Prominent stamens; flower form varies among cultivated types.",
+        "Lá thường lệch gốc, mép có răng hoặc thùy."
+      ],
+      "palette": {
+        "primary": [
+          "#E88879"
+        ],
+        "secondary": [
+          "#6C9A6B"
+        ],
+        "botanicalColorRange": [
+          "pink",
+          "red",
+          "orange",
+          "yellow",
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B34"
+      ],
+      "visualReferenceSourceIds": [
+        "B34"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Begonia genus; single or double flowers; pink, red, orange, yellow and white colors; asymmetrical leaves."
+      ]
+    },
+    {
+      "flowerId": "F039",
+      "botanicalIdentity": "Freesia",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f039",
+      "structureCategory": "trumpet_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa một phía trên cành cong.",
+        "Hoa hình phễu/ống với sáu thùy, màu thay đổi theo giống.",
+        "Central orchid column and labellum.",
+        "Lá dài hẹp dạng kiếm, mọc từ thân củ."
+      ],
+      "palette": {
+        "primary": [
+          "#F0DB91"
+        ],
+        "secondary": [
+          "#EF8A3B"
+        ],
+        "botanicalColorRange": [
+          "yellow-to-brown forms; other colors also occur"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B35"
+      ],
+      "visualReferenceSourceIds": [
+        "B35"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Freesia genus; 5–10 funnel-shaped flowers in one-sided racemes; narrow sword-like leaves; cormous perennial."
+      ]
+    },
+    {
+      "flowerId": "F040",
+      "botanicalIdentity": "Ranunculus asiaticus",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f040",
+      "structureCategory": "layered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hình chén trên cuống.",
+        "Nhiều cánh mỏng xếp lớp quanh tâm, dạng rosette.",
+        "Cluster of central reproductive structures surrounded by numerous petals.",
+        "Lá chia thùy, mọc thành cụm gần gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#EF8A3B"
+        ],
+        "secondary": [
+          "#D6A53D"
+        ],
+        "botanicalColorRange": [
+          "orange",
+          "yellow",
+          "purple"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B36"
+      ],
+      "visualReferenceSourceIds": [
+        "B36"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Persian Buttercup; tuberous-rooted perennial; cup-shaped poppy-like flowers in varied colors."
+      ]
+    },
+    {
+      "flowerId": "F041",
+      "botanicalIdentity": "Primula vulgaris",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f041",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc cụm nhỏ trên thân thấp.",
+        "Năm cánh tròn chia thùy, thường có tâm vàng tương phản.",
+        "Yellow eye at the center of the five-lobed corolla.",
+        "Lá mọc thành hoa thị sát mặt đất."
+      ],
+      "palette": {
+        "primary": [
+          "#F4C542"
+        ],
+        "secondary": [
+          "#F4EEDB"
+        ],
+        "botanicalColorRange": [
+          "bright yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B37"
+      ],
+      "visualReferenceSourceIds": [
+        "B37"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Common Primrose; basal rosette of wrinkled leaves; fragrant bright-yellow blooms; low herbaceous perennial."
+      ]
+    },
+    {
+      "flowerId": "F042",
+      "botanicalIdentity": "Coreopsis grandiflora 'Early Sunrise'",
+      "taxonomicRank": "cultivar",
+      "spriteId": "flower_f042",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đầu dạng cúc trên thân phân nhánh.",
+        "Cánh tia hẹp quanh tâm đĩa; hình dạng và màu thay đổi theo loài.",
+        "Disc florets form the center of the composite head.",
+        "Lá mọc đối, mép nguyên hoặc hơi xẻ."
+      ],
+      "palette": {
+        "primary": [
+          "#F4C542"
+        ],
+        "secondary": [
+          "#EF8A3B"
+        ],
+        "botanicalColorRange": [
+          "yellow rays",
+          "dark yellow disc"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B38"
+      ],
+      "visualReferenceSourceIds": [
+        "B38"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Large-flowered Tickseed; bright-yellow heads; Early Sunrise cultivar has semi-double yellow rays and dark-yellow discs."
+      ]
+    },
+    {
+      "flowerId": "F043",
+      "botanicalIdentity": "Zinnia elegans 'Crystal White'",
+      "taxonomicRank": "cultivar",
+      "spriteId": "flower_f043",
+      "structureCategory": "composite_flower_heads",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đầu lớn trên thân cứng.",
+        "Nhiều hoa tia xếp thành lớp, tâm đĩa rõ.",
+        "Disc florets form the center of the composite head.",
+        "Lá ráp, hình bầu dục hoặc mũi mác, mọc đối."
+      ],
+      "palette": {
+        "primary": [
+          "#FFFFFF"
+        ],
+        "secondary": [
+          "#E9B949"
+        ],
+        "botanicalColorRange": [
+          "white"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B39"
+      ],
+      "visualReferenceSourceIds": [
+        "B39"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Common Zinnia; composite flower heads; variable ray/disc forms; opposite sessile clasping leaves; Crystal White cultivar."
+      ]
+    },
+    {
+      "flowerId": "F044",
+      "botanicalIdentity": "Oncidium",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f044",
+      "structureCategory": "orchid_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa phân nhánh với hoa lan nhỏ.",
+        "Cánh bên và cánh môi nổi bật; hình dạng thay đổi rộng theo giống.",
+        "Column and lip form the distinctive orchid center.",
+        "Thân mang giả hành"
+      ],
+      "palette": {
+        "primary": [
+          "#F5D43D"
+        ],
+        "secondary": [
+          "#712744"
+        ],
+        "botanicalColorRange": [
+          "yellow",
+          "brown"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B40"
+      ],
+      "visualReferenceSourceIds": [
+        "B40"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Dancing Lady Orchid genus; branching flower spikes; small flowers with ruffled labellum; yellow-to-brown forms and other colors; pseudobulbs."
+      ]
+    },
+    {
+      "flowerId": "F045",
+      "botanicalIdentity": "Hyacinthus orientalis 'Woodstock'",
+      "taxonomicRank": "cultivar",
+      "spriteId": "flower_f045",
+      "structureCategory": "flower_spikes",
+      "requiredDistinctiveVisualFeatures": [
+        "Bông hoa dày mọc dựng từ gốc.",
+        "Nhiều hoa hình chuông nhỏ xếp sát quanh trục.",
+        "Small tubular flowers line the spike; each has its own throat.",
+        "Lá dài dạng dải mọc thành cụm gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#713B59"
+        ],
+        "secondary": [
+          "#A55B76"
+        ],
+        "botanicalColorRange": [
+          "maroon/burgundy-purple (cultivar Woodstock)"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B41"
+      ],
+      "visualReferenceSourceIds": [
+        "B41"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Hyacinthus orientalis; dense flower spike; cultivar Blue Jacket has navy flowers and Woodstock has maroon/burgundy-purple flowers."
+      ]
+    },
+    {
+      "flowerId": "F046",
+      "botanicalIdentity": "Viola sororia",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f046",
+      "structureCategory": "asymmetrical_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Hoa đơn hoặc chùm nhỏ.",
+        "Năm cánh xanh tím không đều, cánh thấp thường có vân.",
+        "Central reproductive structures; petals are unequal and marked.",
+        "Lá hình tim hoặc bầu dục mọc thành cụm thấp."
+      ],
+      "palette": {
+        "primary": [
+          "#7254A3"
+        ],
+        "secondary": [
+          "#BBA6D7"
+        ],
+        "botanicalColorRange": [
+          "purple/violet",
+          "white forms"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B33"
+      ],
+      "visualReferenceSourceIds": [
+        "B33"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Common Blue Violet; purple-to-white spring flowers; solitary blooms; basal heart-shaped crenate leaves; petal hairs."
+      ]
+    },
+    {
+      "flowerId": "F047",
+      "botanicalIdentity": "Hydrangea macrophylla",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f047",
+      "structureCategory": "clustered_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa tròn hoặc dẹt gồm nhiều hoa nhỏ.",
+        "Các hoa trang trí ngoài rìa có thể lớn hơn hoa trung tâm; màu thay đổi theo pH ở một số giống.",
+        "Fertile flowers occupy the central cluster; outer decorative flowers may be larger.",
+        "Lá rộng, có răng cưa"
+      ],
+      "palette": {
+        "primary": [
+          "#729BD0"
+        ],
+        "secondary": [
+          "#A78BC1"
+        ],
+        "botanicalColorRange": [
+          "blue",
+          "pink; color affected by soil acidity in some cultivars"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B42"
+      ],
+      "visualReferenceSourceIds": [
+        "B42"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Bigleaf Hydrangea; mophead or lacecap clusters; blue/pink color affected by soil acidity; woody shrub."
+      ]
+    },
+    {
+      "flowerId": "F048",
+      "botanicalIdentity": "Lonicera japonica",
+      "taxonomicRank": "species",
+      "spriteId": "flower_f048",
+      "structureCategory": "trumpet_shaped_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Cụm hoa đôi ở nách lá, hình ống.",
+        "Ống hoa dài, hai môi, thường chuyển màu khi nở.",
+        "Stamens and pistil sit within the long tubular corolla.",
+        "Thân leo hoặc bụi"
+      ],
+      "palette": {
+        "primary": [
+          "#F4EBD5"
+        ],
+        "secondary": [
+          "#F4C542"
+        ],
+        "botanicalColorRange": [
+          "white aging to buff/yellow"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "blocked",
+      "botanicalSourceIds": [
+        "B43"
+      ],
+      "visualReferenceSourceIds": [
+        "B43"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Japanese Honeysuckle; paired fragrant flowers, white aging to buff/yellow; twining woody vine; invasive in North Carolina."
+      ]
+    },
+    {
+      "flowerId": "F049",
+      "botanicalIdentity": "Hyacinthus orientalis 'Blue Jacket'",
+      "taxonomicRank": "cultivar",
+      "spriteId": "flower_f049",
+      "structureCategory": "flower_spikes",
+      "requiredDistinctiveVisualFeatures": [
+        "Bông hoa dày mọc dựng từ gốc.",
+        "Nhiều hoa nhỏ hình chuông xanh lam hoặc tím dọc trục.",
+        "Small tubular flowers line the spike; each has its own throat.",
+        "Lá dài dạng dải mọc thành cụm gốc."
+      ],
+      "palette": {
+        "primary": [
+          "#729BD0"
+        ],
+        "secondary": [
+          "#8B68AE"
+        ],
+        "botanicalColorRange": [
+          "navy blue (cultivar Blue Jacket)"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B41"
+      ],
+      "visualReferenceSourceIds": [
+        "B41"
+      ],
+      "remainingIssues": [],
+      "sourceSupportedClaims": [
+        "Hyacinthus orientalis; dense flower spike; cultivar Blue Jacket has navy flowers and Woodstock has maroon/burgundy-purple flowers."
+      ]
+    },
+    {
+      "flowerId": "F050",
+      "botanicalIdentity": "Rosa",
+      "taxonomicRank": "genus",
+      "spriteId": "flower_f050",
+      "structureCategory": "radial_flowers",
+      "requiredDistinctiveVisualFeatures": [
+        "Radially arranged rose flower; form may be single or more petalled in cultivated roses.",
+        "General five-part rose flower structure; exact petal number varies by cultivar and is not specified here.",
+        "Central reproductive structures; not a composite flower head.",
+        "Alternate pinnately compound leaves with serrated leaflets.",
+        "Woody stems with prickles (not true thorns)."
+      ],
+      "palette": {
+        "primary": [
+          "#C84452"
+        ],
+        "secondary": [
+          "#A6253C"
+        ],
+        "botanicalColorRange": [
+          "red",
+          "pink",
+          "white; cultivated forms vary"
+        ],
+        "paletteStatus": "project_art_direction"
+      },
+      "botanicalVerificationStatus": "verified",
+      "visualSpecificationReadiness": "ready",
+      "botanicalSourceIds": [
+        "B22"
+      ],
+      "visualReferenceSourceIds": [
+        "B22"
+      ],
+      "remainingIssues": [
+        "Morphology is only partially supported by the checked source; required distinguishing traits need additional source verification."
+      ],
+      "sourceSupportedClaims": [
+        "Rose genus; five-part flower structure; prickles; alternate pinnately compound serrate leaves; flower colors include red, pink and white."
+      ]
+    }
+  ],
+  "renderingGroups": [
+    "asymmetrical_flowers",
+    "bell_shaped_flowers",
+    "clustered_flowers",
+    "composite_flower_heads",
+    "cup_shaped_flowers",
+    "flower_spikes",
+    "layered_flowers",
+    "orchid_flowers",
+    "radial_flowers",
+    "spadix_spathe_flowers",
+    "trumpet_shaped_flowers"
+  ],
+  "notes": {
+    "designDecisions": "HEX palettes, relative head size, relative stem height and pixel-art simplification are project-specific decisions, not botanically verified facts.",
+    "visualReferences": "Source profile pages are listed as references; their embedded images were not independently inspected as separate visual artifacts.",
+    "vietnameseNames": "Vietnamese display names have not been independently checked against an authoritative Vietnamese botanical nomenclature source.",
+    "scope": "This manifest does not contain final sprite art and must not be interpreted as STEP 04 implementation."
+  },
+  "readiness": {
+    "graphicsReadyCount": 30,
+    "blockedCount": 20,
+    "blockedFlowerIds": [
+      "F001",
+      "F002",
+      "F005",
+      "F007",
+      "F013",
+      "F015",
+      "F018",
+      "F019",
+      "F022",
+      "F023",
+      "F026",
+      "F027",
+      "F030",
+      "F031",
+      "F033",
+      "F040",
+      "F041",
+      "F045",
+      "F047",
+      "F048"
+    ]
+  }
+}

@@ -3,89 +3,97 @@
     "id": "Q01",
     "order": 1,
     "topic": "perceived_stress",
-    "title": "Áp lực và quá tải",
-    "text": "Mình cảm thấy những trách nhiệm và việc cần làm đang vượt quá sức của mình.",
+    "title": "Áp lực từ trách nhiệm hằng ngày",
+    "text": "Mình cảm thấy những trách nhiệm và việc cần làm vượt quá khả năng hiện có của mình.",
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "ACKNOWLEDGEMENT"
+    "narrativeGroup": "ACKNOWLEDGEMENT",
+    "rationale": "Câu hỏi tự soạn về cảm nhận quá tải trước trách nhiệm hằng ngày; tham khảo khái niệm áp lực cảm nhận nhưng không tái tạo PSS."
   },
   {
     "id": "Q02",
     "order": 2,
     "topic": "mental_detachment",
-    "title": "Suy nghĩ và lo lắng kéo dài",
-    "text": "Ngay cả khi đã có thời gian nghỉ ngơi, tâm trí mình vẫn bận rộn với những điều cần phải lo nghĩ.",
+    "title": "Tạm gác trách nhiệm khi nghỉ ngơi",
+    "text": "Trong lúc nghỉ ngơi, mình khó tạm gác những suy nghĩ về trách nhiệm.",
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "ACKNOWLEDGEMENT"
+    "narrativeGroup": "ACKNOWLEDGEMENT",
+    "rationale": "Câu hỏi tự soạn về khó tách rời tâm trí khỏi trách nhiệm trong thời gian nghỉ; không suy rộng sang chẩn đoán lo âu."
   },
   {
     "id": "Q03",
     "order": 3,
     "topic": "emotional_energy",
-    "title": "Năng lượng tinh thần",
-    "text": "Mình cảm thấy cạn năng lượng, kể cả khi chỉ làm những việc quen thuộc hằng ngày.",
+    "title": "Năng lượng cho sinh hoạt thường ngày",
+    "text": "Mình cảm thấy thiếu năng lượng cho những sinh hoạt thường ngày.",
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "RECOVERY"
+    "narrativeGroup": "RECOVERY",
+    "rationale": "Câu hỏi tự soạn về năng lượng chủ quan trong sinh hoạt thường ngày; không phải thang đo mệt mỏi hoặc chẩn đoán."
   },
   {
     "id": "Q04",
     "order": 4,
     "topic": "sleep_recovery",
-    "title": "Giấc ngủ và phục hồi",
-    "text": "Sau khi ngủ dậy, mình cảm thấy cơ thể và tâm trí đã được nghỉ ngơi.",
+    "title": "Cảm giác được nghỉ ngơi sau khi ngủ",
+    "text": "Mình cảm thấy được nghỉ ngơi sau khi ngủ.",
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "RECOVERY"
+    "narrativeGroup": "RECOVERY",
+    "rationale": "Câu hỏi tự soạn về cảm nhận phục hồi sau ngủ; tham khảo bối cảnh hướng dẫn về giấc ngủ, không đánh giá rối loạn giấc ngủ."
   },
   {
     "id": "Q05",
     "order": 5,
     "topic": "loneliness",
-    "title": "Kết nối và cảm giác cô đơn",
-    "text": "Dù xung quanh có những người khác, đôi lúc mình vẫn cảm thấy thiếu một sự kết nối thật sự.",
+    "title": "Cảm giác kết nối có ý nghĩa",
+    "text": "Mình cảm thấy thiếu một kết nối có ý nghĩa với người khác.",
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "CONNECTION"
+    "narrativeGroup": "CONNECTION",
+    "rationale": "Câu hỏi tự soạn về cảm nhận cô đơn chủ quan, không suy ra số lượng quan hệ hoặc mức độ cô lập xã hội."
   },
   {
     "id": "Q06",
     "order": 6,
     "topic": "perceived_control",
-    "title": "Khả năng định hướng và kiểm soát",
-    "text": "Mình thấy khó xác định bước tiếp theo khi đối diện với những thay đổi hoặc lựa chọn trong cuộc sống.",
+    "title": "Xác định bước tiếp theo",
+    "text": "Mình thấy khó xác định một bước tiếp theo phù hợp khi có những thay đổi hoặc lựa chọn trong cuộc sống.",
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "PERSPECTIVE"
+    "narrativeGroup": "PERSPECTIVE",
+    "rationale": "Câu hỏi tự soạn về cảm nhận định hướng và khả năng xoay xở với lựa chọn; không đo mục đích sống hay năng lực thực tế."
   },
   {
     "id": "Q07",
     "order": 7,
     "topic": "self_compassion",
     "title": "Sự tử tế với bản thân",
-    "text": "Khi mắc lỗi hoặc chưa làm tốt một việc, mình vẫn có thể đối xử với bản thân bằng sự dịu dàng.",
+    "text": "Mình có thể đối xử với bản thân bằng sự dịu dàng khi mọi việc chưa diễn ra như mong muốn.",
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "PERSPECTIVE"
+    "narrativeGroup": "PERSPECTIVE",
+    "rationale": "Câu hỏi tự soạn, chỉ báo tích cực về sự tử tế với bản thân; không phải thang đo self-compassion đã xác nhận."
   },
   {
     "id": "Q08",
     "order": 8,
     "topic": "life_recovery_balance",
-    "title": "Cân bằng giữa trách nhiệm và nghỉ ngơi",
-    "text": "Mình có thể dành một khoảng thời gian cho riêng mình mà không bị cuốn trở lại vào những việc phải làm.",
+    "title": "Thời gian cho hoạt động thư giãn",
+    "text": "Mình có thể dành thời gian cho những hoạt động thư giãn mà mình lựa chọn.",
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "RECOVERY"
+    "narrativeGroup": "RECOVERY",
+    "rationale": "Câu hỏi tự soạn về khả năng dành thời gian cho hoạt động thư giãn do bản thân lựa chọn; phân biệt với Q02 về suy nghĩ còn vướng khi nghỉ."
   },
   {
     "id": "Q09",

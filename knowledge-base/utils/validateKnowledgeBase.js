@@ -1,6 +1,15 @@
 const POLARITIES = new Set(['NEGATIVE', 'POSITIVE']);
 const EVIDENCE_TYPES = new Set(['documented_symbolism', 'botanical_metaphor', 'project_interpretation']);
-const VERIFICATION_STATUSES = new Set(['verified', 'pending_verification', 'not_applicable']);
+const VERIFICATION_STATUSES = new Set(['verified', 'pending_verification', 'unsupported', 'not_applicable']);
+const EVIDENCE_CLASSIFICATIONS = new Set([
+  'validated_instrument',
+  'peer_reviewed_research',
+  'official_health_guidance',
+  'historical_symbolism',
+  'cultural_symbolism',
+  'botanical_reference',
+  'project_design_decision',
+]);
 const SOURCE_CATEGORIES = new Set([
   'psychological_research',
   'official_health_guidance',
@@ -46,6 +55,329 @@ function uniqueBy(items, key, path, errors) {
   return found;
 }
 
+export function validateDailyCare(data, researchSources = []) {
+  const errors = [];
+  if (!data || typeof data !== 'object') return ['dailyCare: cần là một đối tượng dữ liệu.'];
+  if (data.status !== 'planned_not_activated') errors.push('dailyCare.status: cần là planned_not_activated.');
+  if (data.scoreCalculation !== false || data.clinicalInstrument !== false) {
+    errors.push('dailyCare: không được tính điểm hoặc được khai báo là công cụ lâm sàng.');
+  }
+  const scales = records(data.scales, 'dailyCare.scales', errors);
+  const questions = records(data.questions, 'dailyCare.questions', errors);
+  const scaleIds = uniqueBy(scales, 'id', 'dailyCare.scales.id', errors);
+  const questionIds = uniqueBy(questions, 'id', 'dailyCare.questions.id', errors);
+  if (scales.length < 3) errors.push('dailyCare.scales: cần nhiều loại thang đáp ứng.');
+  if (questions.length !== 12) errors.push(`dailyCare.questions: cần đúng 12 câu, hiện có ${questions.length}.`);
+  const sourceIds = new Set(researchSources.map(source => source.id));
+
+  for (const [index, scale] of scales.entries()) {
+    const path = `dailyCare.scales[${index}]`;
+    const levels = records(scale?.levels, `${path}.levels`, errors);
+    if (levels.length < 3) errors.push(`${path}.levels: cần ít nhất ba mức thực chất.`);
+    if (scale?.scoreable !== false || scale?.assumedEqualIntervals !== false) {
+      errors.push(`${path}: thang phải không tính điểm và không giả định khoảng cách bằng nhau.`);
+    }
+    const values = levels.map(level => level?.value);
+    if (new Set(values).size !== values.length ||
+        values.some(value => !Number.isInteger(value) || value < 0)) {
+      errors.push(`${path}.levels: giá trị phải là số nguyên không trùng lặp.`);
+    }
+    for (const [levelIndex, level] of levels.entries()) {
+      text(level?.label, `${path}.levels[${levelIndex}].label`, errors, true);
+    }
+  }
+
+  for (const [index, question] of questions.entries()) {
+    const path = `dailyCare.questions[${index}]`;
+    text(question?.title, `${path}.title`, errors, true);
+    text(question?.question, `${path}.question`, errors, true);
+    if (!scaleIds.has(question?.responseScaleId)) errors.push(`${path}.responseScaleId: không tham chiếu thang hợp lệ.`);
+    const scale = scales.find(item => item.id === question?.responseScaleId);
+    const levels = records(question?.levels, `${path}.levels`, errors);
+    if (scale && levels.length !== scale.levels.length) errors.push(`${path}.levels: không khớp số đáp án của thang.`);
+    if (question?.scoreable !== false) errors.push(`${path}.scoreable: phải là false.`);
+    if (question?.verificationStatus !== 'planned_not_activated') errors.push(`${path}.verificationStatus: phải là planned_not_activated.`);
+    if (!question?.skip || question.skip.allowed !== true || question.skip.value !== null ||
+        question.skip.countsAsResponse !== false || question.skip.affectsReward !== false) {
+      errors.push(`${path}.skip: bỏ qua phải tách biệt, không tính là đáp án và không ảnh hưởng phần thưởng.`);
+    }
+    if (!Array.isArray(question?.researchSourceIds) || question.researchSourceIds.length === 0) {
+      errors.push(`${path}.researchSourceIds: cần ít nhất một nguồn tham khảo.`);
+    } else for (const sourceId of question.researchSourceIds) {
+      if (researchSources.length && !sourceIds.has(sourceId)) errors.push(`${path}.researchSourceIds: không tìm thấy ${sourceId}.`);
+    }
+    for (const [levelIndex, level] of levels.entries()) {
+      const levelPath = `${path}.levels[${levelIndex}]`;
+      text(level?.label, `${levelPath}.label`, errors, true);
+      text(level?.neutralInterpretation, `${levelPath}.neutralInterpretation`, errors, true);
+      text(level?.supportiveResponse, `${levelPath}.supportiveResponse`, errors, true);
+      if (level?.value !== scale?.levels?.[levelIndex]?.value ||
+          level?.label !== scale?.levels?.[levelIndex]?.label) {
+        errors.push(`${levelPath}: không khớp đáp án trong thang.`);
+      }
+      if (hasUnsupportedClaim(level?.supportiveResponse ?? '')) errors.push(`${levelPath}.supportiveResponse: có tuyên bố điều trị/chẩn đoán.`);
+    }
+  }
+  if (questionIds.size !== questions.length) errors.push('dailyCare.questions: ID câu hỏi bị trùng.');
+  return [...new Set(errors)];
+}
+
+function validateSupplementalData(data, sources) {
+  const errors = [];
+  const sourceIds = new Set(sources.map(source => source.id));
+  const questionById = new Map((data.questions ?? []).map(question => [question.id, question]));
+  const flowerById = new Map((data.flowers ?? []).map(flower => [flower.id, flower]));
+  const messageById = new Map((data.messages ?? []).map(message => [message.id, message]));
+  const strategyById = new Map((data.supportiveStrategies ?? []).map(strategy => [strategy.id, strategy]));
+
+  const requiredSources = Array.from({length: 14}, (_, index) => `R${String(index + 1).padStart(2, '0')}`);
+  for (const sourceId of requiredSources) {
+    if (!sourceIds.has(sourceId)) errors.push(`researchSources: thiếu nguồn ${sourceId}.`);
+  }
+
+  const interpretations = records(data.responseInterpretations, 'responseInterpretations', errors);
+  const interpretationIds = uniqueBy(interpretations, 'id', 'responseInterpretations.id', errors);
+  const interpretationPairs = new Set();
+  if (interpretations.length !== 50) errors.push(`responseInterpretations: cần đúng 50 mục, hiện có ${interpretations.length}.`);
+  for (const [index, item] of interpretations.entries()) {
+    const path = `responseInterpretations[${index}]`;
+    const question = questionById.get(item?.questionId);
+    const flower = flowerById.get(item?.flowerId);
+    const message = messageById.get(item?.messageId);
+    text(item?.construct, `${path}.construct`, errors);
+    for (const field of ['reportedExperience', 'neutralInterpretation', 'supportiveGoal', 'interpretationLimitations']) {
+      text(item?.[field], `${path}.${field}`, errors, true);
+    }
+    const pair = `${item?.questionId}:${item?.answerValue}`;
+    if (interpretationPairs.has(pair)) errors.push(`${path}: cặp câu hỏi/đáp án ${pair} bị trùng.`);
+    interpretationPairs.add(pair);
+    if (!question || item?.construct !== question.topic || item?.polarity !== question.polarity) {
+      errors.push(`${path}: construct hoặc polarity không khớp câu hỏi.`);
+    }
+    if (!Number.isInteger(item?.answerValue) || item.answerValue < 0 || item.answerValue > 4) errors.push(`${path}.answerValue: cần là số từ 0 đến 4.`);
+    if (!flower || flower.questionId !== item?.questionId || flower.answerValue !== item?.answerValue) {
+      errors.push(`${path}.flowerId: ánh xạ không khớp câu trả lời.`);
+    }
+    if (!message || message.flowerId !== item?.flowerId || message.id !== flower?.messageId) {
+      errors.push(`${path}.messageId: thông điệp không khớp hoa.`);
+    }
+    if (item?.evidenceClassification !== 'project_design_decision' || item?.verificationStatus !== 'not_applicable') {
+      errors.push(`${path}: diễn giải của dự án phải được phân loại là quyết định thiết kế, không phải kết quả đã kiểm chứng.`);
+    }
+    if (!Array.isArray(item?.supportiveStrategyIds) || item.supportiveStrategyIds.length === 0) {
+      errors.push(`${path}.supportiveStrategyIds: cần ít nhất một chiến lược.`);
+    } else for (const strategyId of item.supportiveStrategyIds) {
+      if (!strategyById.has(strategyId)) errors.push(`${path}.supportiveStrategyIds: không tìm thấy ${strategyId}.`);
+    }
+    if (!Array.isArray(item?.researchSourceIds) || item.researchSourceIds.length === 0) {
+      errors.push(`${path}.researchSourceIds: cần ít nhất một nguồn.`);
+    } else for (const sourceId of item.researchSourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`${path}.researchSourceIds: không tìm thấy ${sourceId}.`);
+    }
+    if (hasUnsupportedClaim(item?.neutralInterpretation ?? '')) errors.push(`${path}.neutralInterpretation: chứa tuyên bố điều trị/chẩn đoán.`);
+  }
+  if (interpretationPairs.size !== 50 || interpretationIds.size !== interpretations.length) {
+    errors.push('responseInterpretations: cần đủ 50 cặp câu hỏi/đáp án và ID duy nhất.');
+  }
+
+  const strategies = records(data.supportiveStrategies, 'supportiveStrategies', errors);
+  const strategyIds = uniqueBy(strategies, 'id', 'supportiveStrategies.id', errors);
+  if (strategies.length !== 10) errors.push(`supportiveStrategies: cần đúng 10 mục, hiện có ${strategies.length}.`);
+  for (const [index, strategy] of strategies.entries()) {
+    const path = `supportiveStrategies[${index}]`;
+    text(strategy?.name, `${path}.name`, errors);
+    for (const field of ['purpose', 'limitations']) text(strategy?.[field], `${path}.${field}`, errors, true);
+    if (strategy?.evidenceStatus !== 'design_hypothesis' ||
+        strategy?.evidenceClassification !== 'project_design_decision') {
+      errors.push(`${path}: chiến lược phải được ghi nhận là giả thuyết thiết kế.`);
+    }
+    if (!['verified', 'pending_verification'].includes(strategy?.sourceVerificationStatus)) {
+      errors.push(`${path}.sourceVerificationStatus: trạng thái không hợp lệ.`);
+    }
+    if (!Array.isArray(strategy?.researchSourceIds) || strategy.researchSourceIds.length === 0) {
+      errors.push(`${path}.researchSourceIds: cần ít nhất một nguồn.`);
+    } else for (const sourceId of strategy.researchSourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`${path}.researchSourceIds: không tìm thấy ${sourceId}.`);
+    }
+  }
+
+  const visualSpecifications = records(data.flowerVisualSpecifications, 'flowerVisualSpecifications', errors);
+  const visualIds = uniqueBy(visualSpecifications, 'id', 'flowerVisualSpecifications.id', errors);
+  const visualFlowerIds = uniqueBy(visualSpecifications, 'flowerId', 'flowerVisualSpecifications.flowerId', errors);
+  if (visualSpecifications.length !== 50) errors.push(`flowerVisualSpecifications: cần đúng 50 mục, hiện có ${visualSpecifications.length}.`);
+  for (const [index, visual] of visualSpecifications.entries()) {
+    const path = `flowerVisualSpecifications[${index}]`;
+    const flower = flowerById.get(visual?.flowerId);
+    for (const field of [
+      'displayName',
+      'englishName',
+      'botanicalName',
+      'growthForm',
+      'flowerHeadShape',
+      'petalStructure',
+      'centerStructure',
+      'leafShape',
+      'stemType',
+      'productionNote',
+    ]) {
+      text(visual?.[field], `${path}.${field}`, errors);
+    }
+    if (!flower || visual?.displayName !== flower.vietnameseName || visual?.botanicalName !== flower.botanicalName) {
+      errors.push(`${path}: danh tính hoa không khớp dữ liệu chuẩn.`);
+    }
+    if (!['species', 'genus', 'hybrid', 'cultivar'].includes(visual?.taxonomicRank)) {
+      errors.push(`${path}.taxonomicRank: cấp phân loại không hợp lệ.`);
+    }
+    if (!['verified', 'pending_verification'].includes(visual?.botanicalIdentityStatus) ||
+        !['verified', 'partially_verified'].includes(visual?.morphologyVerificationStatus) ||
+        !['verified', 'pending_verification'].includes(visual?.verificationStatus) ||
+        typeof visual?.graphicsReady !== 'boolean') {
+      errors.push(`${path}: trạng thái xác minh/sẵn sàng không được phản ánh chính xác.`);
+    }
+    if (!Array.isArray(visual?.primaryColors) || visual.primaryColors.length === 0 ||
+        !Array.isArray(visual?.secondaryColors) ||
+        !Array.isArray(visual?.botanicalColorRange)) {
+      errors.push(`${path}: palette và dải màu thực vật phải là các mảng.`);
+    }
+    if (!Array.isArray(visual?.distinctiveFeatures) || visual.distinctiveFeatures.length < 3) {
+      errors.push(`${path}.distinctiveFeatures: cần ít nhất ba đặc điểm hình thái.`);
+    }
+    if (!Array.isArray(visual?.botanicalSourceIds)) {
+      errors.push(`${path}.botanicalSourceIds: cần là một mảng.`);
+    } else for (const sourceId of visual.botanicalSourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`${path}.botanicalSourceIds: không tìm thấy ${sourceId}.`);
+    }
+    if (!Array.isArray(visual?.visualReferenceSourceIds)) {
+      errors.push(`${path}.visualReferenceSourceIds: cần là một mảng.`);
+    } else for (const sourceId of visual.visualReferenceSourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`${path}.visualReferenceSourceIds: không tìm thấy ${sourceId}.`);
+    }
+    if (visual?.botanicalIdentityStatus === 'verified' &&
+        !(visual.botanicalSourceIds ?? []).some(id => sources.find(source => source.id === id)?.verificationStatus === 'verified')) {
+      errors.push(`${path}: danh tính được xác minh nhưng không có nguồn thực vật đã xác minh.`);
+    }
+    if (visual?.graphicsReady !== (
+      visual?.botanicalIdentityStatus === 'verified' &&
+      visual?.morphologyVerificationStatus === 'verified' &&
+      visual?.botanicalColorRange?.length > 0
+    )) {
+      errors.push(`${path}.graphicsReady: trạng thái không khớp bằng chứng danh tính, hình thái và màu.`);
+    }
+    if (visual?.graphicsReady && visual?.verificationStatus !== 'verified') {
+      errors.push(`${path}.verificationStatus: graphics-ready cần trạng thái verified.`);
+    }
+    if (!visual?.graphicsReady && typeof visual?.readinessBlocker !== 'string') {
+      errors.push(`${path}.readinessBlocker: mục chưa sẵn sàng cần nêu blocker.`);
+    }
+  }
+  if (visualIds.size !== visualSpecifications.length || visualFlowerIds.size !== 50) {
+    errors.push('flowerVisualSpecifications: cần ID và flowerId duy nhất cho đủ 50 hoa.');
+  }
+
+  const graphicsManifest = data.graphicsProductionManifest;
+  const graphicsEntries = records(graphicsManifest?.entries, 'graphicsProductionManifest.entries', errors);
+  const graphicsFlowerIds = uniqueBy(graphicsEntries, 'flowerId', 'graphicsProductionManifest.entries.flowerId', errors);
+  const graphicsSpriteIds = uniqueBy(graphicsEntries, 'spriteId', 'graphicsProductionManifest.entries.spriteId', errors);
+  const renderGroups = new Set([
+    'radial_flowers',
+    'layered_flowers',
+    'composite_flower_heads',
+    'clustered_flowers',
+    'flower_spikes',
+    'bell_shaped_flowers',
+    'cup_shaped_flowers',
+    'trumpet_shaped_flowers',
+    'orchid_flowers',
+    'asymmetrical_flowers',
+    'spadix_spathe_flowers',
+  ]);
+  if (graphicsEntries.length !== 50 || graphicsFlowerIds.size !== 50) {
+    errors.push('graphicsProductionManifest.entries: cần 50 flowerId únicos.');
+  }
+  for (const [index, entry] of graphicsEntries.entries()) {
+    const path = `graphicsProductionManifest.entries[${index}]`;
+    const flower = flowerById.get(entry?.flowerId);
+    const visual = visualSpecifications.find(item => item.flowerId === entry?.flowerId);
+    if (!flower || entry?.botanicalIdentity !== flower.botanicalName || entry?.spriteId !== flower.spriteId) {
+      errors.push(`${path}: danh tính hoặc spriteId không khớp flower record.`);
+    }
+    if (!renderGroups.has(entry?.structureCategory)) errors.push(`${path}.structureCategory: nhóm render không hợp lệ.`);
+    for (const field of ['requiredDistinctiveVisualFeatures', 'botanicalSourceIds', 'visualReferenceSourceIds']) {
+      if (!Array.isArray(entry?.[field])) errors.push(`${path}.${field}: cần là một mảng.`);
+    }
+    for (const sourceId of entry?.botanicalSourceIds ?? []) {
+      if (!sourceIds.has(sourceId)) errors.push(`${path}.botanicalSourceIds: không tìm thấy ${sourceId}.`);
+    }
+    for (const sourceId of entry?.visualReferenceSourceIds ?? []) {
+      if (!sourceIds.has(sourceId)) errors.push(`${path}.visualReferenceSourceIds: không tìm thấy ${sourceId}.`);
+    }
+    if (entry?.visualSpecificationReadiness !== (visual?.graphicsReady ? 'ready' : 'blocked')) {
+      errors.push(`${path}.visualSpecificationReadiness: không khớp với visual specification.`);
+    }
+  }
+  if (graphicsSpriteIds.size !== graphicsEntries.length) {
+    errors.push('graphicsProductionManifest.entries: spriteId bị trùng.');
+  }
+  if (graphicsManifest?.readiness?.graphicsReadyCount !== visualSpecifications.filter(item => item.graphicsReady).length) {
+    errors.push('graphicsProductionManifest.readiness.graphicsReadyCount: không khớp dữ liệu.');
+  }
+
+  const gameEvidence = data.gameDesignEvidence;
+  const businessRules = records(gameEvidence?.businessRules, 'gameDesignEvidence.businessRules', errors);
+  const features = records(gameEvidence?.features, 'gameDesignEvidence.features', errors);
+  const ruleIds = uniqueBy(businessRules, 'id', 'gameDesignEvidence.businessRules.id', errors);
+  if (businessRules.length !== 12 || ruleIds.size !== 12) errors.push('gameDesignEvidence.businessRules: cần đủ 12 quy tắc duy nhất.');
+  if (features.length < 10) errors.push('gameDesignEvidence.features: cần ma trận tính năng có ít nhất 10 mục.');
+  for (const [index, feature] of features.entries()) {
+    const path = `gameDesignEvidence.features[${index}]`;
+    text(feature?.title, `${path}.title`, errors);
+    if (!Array.isArray(feature?.researchSourceIds) || feature.researchSourceIds.length === 0) errors.push(`${path}.researchSourceIds: cần nguồn.`);
+    else for (const sourceId of feature.researchSourceIds) if (!sourceIds.has(sourceId)) errors.push(`${path}.researchSourceIds: không tìm thấy ${sourceId}.`);
+    for (const field of ['businessRuleIds', 'implementationFiles', 'testReferences']) {
+      if (!Array.isArray(feature?.[field]) || feature[field].length === 0) errors.push(`${path}.${field}: cần ít nhất một tham chiếu.`);
+    }
+    if (!['verified', 'pending_verification'].includes(feature?.sourceVerificationStatus)) errors.push(`${path}.sourceVerificationStatus: trạng thái không hợp lệ.`);
+  }
+
+  const traceability = data.researchTraceability;
+  const traceEntries = records(traceability?.entries, 'researchTraceability.entries', errors);
+  const traceIds = uniqueBy(traceEntries, 'traceId', 'researchTraceability.entries.traceId', errors);
+  if (traceEntries.length < 100) errors.push(`researchTraceability.entries: cần ít nhất 100 liên kết, hiện có ${traceEntries.length}.`);
+  for (const [index, entry] of traceEntries.entries()) {
+    const path = `researchTraceability.entries[${index}]`;
+    for (const field of ['implementationFiles', 'testReferences']) {
+      if (!Array.isArray(entry?.[field]) || entry[field].length === 0) errors.push(`${path}.${field}: cần tham chiếu.`);
+    }
+    if (!Array.isArray(entry?.researchSourceIds)) errors.push(`${path}.researchSourceIds: cần là mảng.`);
+    else for (const sourceId of entry.researchSourceIds) if (!sourceIds.has(sourceId)) errors.push(`${path}.researchSourceIds: không tìm thấy ${sourceId}.`);
+    if (!['verified', 'pending_verification'].includes(entry?.sourceVerificationStatus)) errors.push(`${path}.sourceVerificationStatus: trạng thái không hợp lệ.`);
+  }
+  if (traceIds.size !== traceEntries.length) errors.push('researchTraceability.entries: traceId bị trùng.');
+
+  const release = data.releaseManifest;
+  if (!release || release.datasetVersion !== '3.2.0' || release.knowledgeBaseApiVersion !== '2.2.0' ||
+      release.saveSchemaVersion !== 3 || release.status !== 'frozen_with_botanical_evidence_blockers') {
+    errors.push('releaseManifest: thiếu thông tin phiên bản hoặc trạng thái đóng băng.');
+  } else {
+    if (release.counts?.interpretations !== interpretations.length ||
+        release.counts?.flowers !== (data.flowers ?? []).length ||
+        release.counts?.visualSpecifications !== visualSpecifications.length ||
+        release.counts?.researchSources !== sources.length ||
+        release.counts?.dailyCareQuestions !== (data.dailyCare?.questions ?? []).length) {
+      errors.push('releaseManifest.counts: không khớp dữ liệu thực tế.');
+    }
+    const pendingVisualIds = visualSpecifications.filter(item => !item.graphicsReady).map(item => item.flowerId);
+    if (release.botanicalReadiness?.readyForStep04 !== false ||
+        release.botanicalReadiness?.identityVerifiedCount !== 48 ||
+        release.botanicalReadiness?.morphologyVerifiedCount !== visualSpecifications.filter(item => item.morphologyVerificationStatus === 'verified').length ||
+        release.botanicalReadiness?.graphicsReadyCount !== visualSpecifications.filter(item => item.graphicsReady).length ||
+        JSON.stringify(release.botanicalReadiness?.visualVerificationPendingFlowerIds) !== JSON.stringify(pendingVisualIds)) {
+      errors.push('releaseManifest.botanicalReadiness: chưa công khai đầy đủ blocker STEP 04.');
+    }
+  }
+  return [...new Set(errors)];
+}
+
 export function validateKnowledgeBase(data) {
   const errors = [];
   if (!data || typeof data !== 'object') return ['knowledgeBase: cần là một đối tượng dữ liệu.'];
@@ -53,10 +385,16 @@ export function validateKnowledgeBase(data) {
   if (!manifest || typeof manifest !== 'object') {
     errors.push('manifest: bị thiếu hoặc không hợp lệ.');
   } else {
-    if (manifest.version !== '2.0.0') errors.push('manifest.version: phải là "2.0.0".');
+    if (manifest.version !== '2.2.0') errors.push('manifest.version: phải là "2.2.0".');
+    if (manifest.contentVersion !== '3.2.0') errors.push('manifest.contentVersion: phải là "3.2.0".');
+    if (manifest.datasetVersion !== '3.2.0') errors.push('manifest.datasetVersion: phải là "3.2.0".');
+    if (manifest.schemaVersion !== 1) errors.push('manifest.schemaVersion: phải là 1.');
     if (manifest.locale !== 'vi-VN') errors.push('manifest.locale: phải là "vi-VN".');
     if (manifest.referencePeriodDays !== 14) errors.push('manifest.referencePeriodDays: phải là 14.');
     if (manifest.clinicalInstrument !== false) errors.push('manifest.clinicalInstrument: phải là false.');
+    if (!Array.isArray(manifest.compatibleVersions) || !manifest.compatibleVersions.includes('2.0.0')) {
+      errors.push('manifest.compatibleVersions: cần giữ tương thích với phiên bản knowledge base 2.0.0.');
+    }
   }
 
   const scales = records(data.responseScales, 'responseScales', errors);
@@ -66,12 +404,18 @@ export function validateKnowledgeBase(data) {
   const sources = records(data.researchSources, 'researchSources', errors);
   const evidence = records(data.flowerEvidence, 'flowerEvidence', errors);
   const groups = records(data.narrativeGroups, 'narrativeGroups', errors);
+  const interpretations = records(data.responseInterpretations, 'responseInterpretations', errors);
+  const strategies = records(data.supportiveStrategies, 'supportiveStrategies', errors);
+  const visualSpecifications = records(data.flowerVisualSpecifications, 'flowerVisualSpecifications', errors);
 
   if (manifest) {
     for (const [field, items] of [
       ['questionCount', questions],
       ['flowerCount', flowers],
       ['messageCount', messages],
+      ['interpretationCount', interpretations],
+      ['strategyCount', strategies],
+      ['visualSpecificationCount', visualSpecifications],
     ]) {
       if (manifest[field] !== items.length) errors.push(`manifest.${field}: khai báo ${manifest[field]}, dữ liệu có ${items.length}.`);
     }
@@ -98,6 +442,12 @@ export function validateKnowledgeBase(data) {
     if (scale?.id !== 'frequency_5') errors.push(`${path}.id: cần là "frequency_5".`);
     if (scale?.referencePeriodDays !== 14) errors.push(`${path}.referencePeriodDays: cần là 14.`);
     text(scale?.displayInstruction, `${path}.displayInstruction`, errors, true);
+    text(scale?.methodologyNote, `${path}.methodologyNote`, errors, true);
+    text(scale?.skipPolicy, `${path}.skipPolicy`, errors, true);
+    if (scale?.equalIntervalsAssumed !== false || scale?.scoreCalculation !== false ||
+        scale?.clinicallyValidated !== false) {
+      errors.push(`${path}: thang không được xem là điểm số hoặc công cụ đã được xác nhận lâm sàng.`);
+    }
   }
   if (manifest && scales[0]?.levels?.length !== manifest.responseLevelCount) {
     errors.push('manifest.responseLevelCount: không khớp số mức đáp ứng.');
@@ -111,6 +461,22 @@ export function validateKnowledgeBase(data) {
     text(source?.title, `${path}.title`, errors);
     text(source?.application, `${path}.application`, errors, true);
     text(source?.limitations, `${path}.limitations`, errors, true);
+    text(source?.relevantFinding, `${path}.relevantFinding`, errors, true);
+    text(source?.verificationScope, `${path}.verificationScope`, errors, true);
+    if (source?.publicationCategory !== source?.category) errors.push(`${path}.publicationCategory: phải khớp category.`);
+    if (!Array.isArray(source?.evidenceClassification) || source.evidenceClassification.length === 0 ||
+        source.evidenceClassification.some(value => !EVIDENCE_CLASSIFICATIONS.has(value))) {
+      errors.push(`${path}.evidenceClassification: cần các phân loại bằng chứng hợp lệ.`);
+    }
+    if (!VERIFICATION_STATUSES.has(source?.verificationStatus) ||
+        source.verificationStatus === 'not_applicable') errors.push(`${path}.verificationStatus: trạng thái nguồn không hợp lệ.`);
+    if (source?.verificationStatus === 'verified' && !/^\d{4}-\d{2}-\d{2}$/.test(source?.verificationDate ?? '')) {
+      errors.push(`${path}.verificationDate: nguồn đã xác minh cần ngày kiểm tra.`);
+    }
+    if (source?.verificationStatus === 'pending_verification' && source?.verificationDate !== null) {
+      errors.push(`${path}.verificationDate: nguồn đang chờ phải để null.`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(source?.lastCheckedDate ?? '')) errors.push(`${path}.lastCheckedDate: cần ngày kiểm tra nguồn.`);
     if (source?.url) {
       try {
         const url = new URL(source.url);
@@ -191,6 +557,7 @@ export function validateKnowledgeBase(data) {
 
   const messageIds = uniqueBy(messages, 'id', 'messages.id', errors);
   const messagesByFlower = new Map();
+  const interpretationByPair = new Map(interpretations.map(item => [`${item.questionId}:${item.answerValue}`, item]));
   for (const [index, message] of messages.entries()) {
     const path = `messages[${index}]`;
     text(message?.id, `${path}.id`, errors);
@@ -201,6 +568,18 @@ export function validateKnowledgeBase(data) {
     if (!Number.isInteger(message?.answerValue) || message.answerValue < 0 || message.answerValue > 4) errors.push(`${path}.answerValue: giá trị không hợp lệ.`);
     if (message?.language !== 'vi-VN') errors.push(`${path}.language: phải là "vi-VN".`);
     if (message?.contentType !== 'original_supportive_message') errors.push(`${path}.contentType: không đúng loại nội dung.`);
+    if (message?.messageReviewStatus !== 'manually_reviewed') errors.push(`${path}.messageReviewStatus: cần ghi nhận rà soát nội dung thủ công.`);
+    text(message?.editorialAlignment, `${path}.editorialAlignment`, errors, true);
+    if (message?.reviewedPolarity !== questions.find(question => question.id === message?.questionId)?.polarity) {
+      errors.push(`${path}.reviewedPolarity: chưa khớp polarity câu hỏi.`);
+    }
+    const interpretation = interpretationByPair.get(`${message?.questionId}:${message?.answerValue}`);
+    if (!Array.isArray(message?.supportiveStrategyIds) || message.supportiveStrategyIds.length === 0 ||
+        message.supportiveStrategyIds.some(strategyId => !strategies.some(strategy => strategy.id === strategyId))) {
+      errors.push(`${path}.supportiveStrategyIds: cần tham chiếu chiến lược hợp lệ.`);
+    } else if (JSON.stringify(message.supportiveStrategyIds) !== JSON.stringify(interpretation?.supportiveStrategyIds)) {
+      errors.push(`${path}.supportiveStrategyIds: không khớp diễn giải câu/đáp án.`);
+    }
     if (typeof message?.text === 'string') {
       if (!message.text.toLowerCase().includes('bạn')) errors.push(`${path}.text: cần xưng hô với người chơi là "bạn".`);
       if (/^(gửi bạn|chào bạn)[,:]/i.test(message.text.trim())) errors.push(`${path}.text: không được có lời chào riêng.`);
@@ -275,6 +654,8 @@ export function validateKnowledgeBase(data) {
     }
   }
 
+  errors.push(...validateSupplementalData(data, sources));
+  errors.push(...validateDailyCare(data.dailyCare, sources));
   return [...new Set(errors)];
 }
 

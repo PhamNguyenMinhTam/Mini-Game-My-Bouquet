@@ -1,0 +1,208 @@
+{
+  "releaseId": "step032-kb-3.2.0",
+  "datasetVersion": "3.2.0",
+  "knowledgeBaseApiVersion": "2.2.0",
+  "saveSchemaVersion": 3,
+  "compositionVersion": "2.2.0",
+  "releasedOn": "2026-12-14",
+  "status": "frozen_with_botanical_evidence_blockers",
+  "counts": {
+    "questions": 10,
+    "responseLevels": 5,
+    "interpretations": 50,
+    "flowers": 50,
+    "messages": 50,
+    "visualSpecifications": 50,
+    "supportiveStrategies": 10,
+    "researchSources": 63,
+    "dailyCareQuestions": 12
+  },
+  "stableIdentifiers": {
+    "flowerIdsPreserved": true,
+    "questionIdsPreserved": true,
+    "messageIdsPreserved": true,
+    "combinationAlgorithm": "base-5; ten values; 9,765,625 answer combinations",
+    "compatibleKnowledgeBaseVersions": [
+      "2.0.0",
+      "2.1.0"
+    ]
+  },
+  "changes": {
+    "questionIdsUpdated": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08"
+    ],
+    "flowerNamesCorrected": [
+      "F001",
+      "F003",
+      "F013",
+      "F022",
+      "F036",
+      "F045"
+    ],
+    "flowerMappingsReplaced": [],
+    "botanicalIdentityChanges": [
+      "F007: Jasminum sambac / Arabian Jasmine replaced by source-verified Jasminum officinale / Common Jasmine; flower, question, message and answer IDs preserved."
+    ],
+    "migrationImplications": "Save schema remains 3. Stored saves and cached letters from KB 2.0.0 and 2.1.0 remain readable; new compose requests use KB/composition 2.2.0. No flower/question/message ID or answer mapping changed.",
+    "taxonomicRefinements": [
+      "F003 common-name correction to German Chamomile / Cúc Đức",
+      "F014 refined to Erica carnea cultivar Isabell",
+      "F017 refined to Petunia × hybrida",
+      "F024 refined to Myosotis sylvatica",
+      "F028 refined to Taraxacum officinale",
+      "F037 and F046 refined to Viola sororia",
+      "F042 refined to Coreopsis grandiflora cultivar Early Sunrise",
+      "F043 refined to Zinnia elegans cultivar Crystal White",
+      "F048 refined to Lonicera japonica",
+      "F049 refined to Hyacinthus orientalis cultivar Blue Jacket",
+      "F002 refined to Lavandula angustifolia",
+      "F013 refined to Crocus tommasinianus",
+      "F022 refined to Lathyrus odoratus cultivar Memories with source-documented colors",
+      "F036 selected color corrected from unsupported red/orange to source-captioned pink petals with red staminal column",
+      "F045 red color variant corrected to source-documented Hyacinthus orientalis cultivar Woodstock"
+    ]
+  },
+  "validation": {
+    "knowledgeBase": "passed (9/9)",
+    "frontendTests": "passed (11/11)",
+    "backendTests": "passed (4/4)",
+    "productionBuild": "passed",
+    "runtimeResearchIsolation": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "sourceVerification": {
+    "verified": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "F01",
+      "F02",
+      "F03",
+      "B01",
+      "R09",
+      "R14"
+    ],
+    "pending": [
+      "R03",
+      "R06",
+      "R07",
+      "R08",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "B02"
+    ],
+    "unsupported": [],
+    "notes": "Unsupported therapeutic claims were not found in baseline data; unverified source-specific claims are labeled pending and not represented as established.",
+    "botanicalVerified": [
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "B26",
+      "B27",
+      "B28",
+      "B29",
+      "B30",
+      "B31",
+      "B32",
+      "B33",
+      "B34",
+      "B35",
+      "B36",
+      "B37",
+      "B38",
+      "B39",
+      "B40",
+      "B41",
+      "B42",
+      "B43",
+      "B45",
+      "B46"
+    ],
+    "botanicalPending": [
+      "B44",
+      "Paeonia source not yet available"
+    ],
+    "networkAccessLimitations": [
+      "NC State Extension species/genus profiles and the Iowa State Extension/NYBG symbolism pages were reachable and inspected.",
+      "Kew POWO access was unavailable during this pass; its homepage was not treated as species-level evidence.",
+      "PlantZAfrica Protea cynaroides profile returned HTTP 403 (B44); its botanical claims remain pending.",
+      "Some candidate NC State cultivar URLs returned HTTP 404; cultivar-specific claims were retained only where a visited profile explicitly named the cultivar."
+    ]
+  },
+  "botanicalReadiness": {
+    "readyForStep04": false,
+    "identityPendingFlowerIds": [
+      "F030",
+      "F033"
+    ],
+    "visualVerificationPendingFlowerIds": [
+      "F001",
+      "F002",
+      "F005",
+      "F007",
+      "F013",
+      "F015",
+      "F018",
+      "F019",
+      "F022",
+      "F023",
+      "F026",
+      "F027",
+      "F030",
+      "F031",
+      "F033",
+      "F040",
+      "F041",
+      "F045",
+      "F047",
+      "F048"
+    ],
+    "blockers": [
+      "Only 30/50 visual specifications have sufficient source-supported distinguishing morphology; 20 remain partially verified.",
+      "F030 Protea cynaroides: authoritative species profile returned HTTP 403; identity and morphology remain pending.",
+      "F033 Paeonia: no accessible taxon-specific botanical profile was verified; identity and morphology remain pending.",
+      "Vietnamese display names have not been independently checked against an authoritative Vietnamese botanical nomenclature source.",
+      "Embedded profile images are linked as references but were not independently inspected as image artifacts."
+    ],
+    "identityVerifiedCount": 48,
+    "morphologyVerifiedCount": 30,
+    "graphicsReadyCount": 30,
+    "vietnameseCommonNameVerification": "not_completed",
+    "symbolismCounts": {
+      "documentedCulturalSymbolism": 16,
+      "botanicalMetaphor": 1,
+      "projectInterpretation": 33
+    }
+  },
+  "scopeStop": "Do not begin STEP 04 graphics; do not deploy, commit, or push."
+}

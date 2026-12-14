@@ -1,10 +1,23 @@
 {
-  "version": "2.0.0",
+  "version": "2.2.0",
   "questionCount": 10,
   "responseLevelCount": 5,
   "flowerCount": 50,
   "messageCount": 50,
   "locale": "vi-VN",
   "referencePeriodDays": 14,
-  "clinicalInstrument": false
+  "clinicalInstrument": false,
+  "contentVersion": "3.2.0",
+  "datasetVersion": "3.2.0",
+  "schemaVersion": 1,
+  "compatibleVersions": [
+    "2.0.0",
+    "2.1.0"
+  ],
+  "visualSpecificationCount": 50,
+  "interpretationCount": 50,
+  "strategyCount": 10,
+  "dailyCareQuestionCount": 12,
+  "releaseStatus": "frozen_with_botanical_evidence_blockers",
+  "step04Readiness": "not_ready"
 }

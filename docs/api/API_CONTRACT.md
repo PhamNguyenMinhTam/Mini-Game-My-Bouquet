@@ -26,7 +26,7 @@ Compose request:
 
 ```json
 {
-  "knowledgeBaseVersion": "2.0.0",
+  "knowledgeBaseVersion": "2.2.0",
   "answers": [
     {"questionId": "Q01", "value": 0},
     {"questionId": "Q02", "value": 0},
@@ -53,4 +53,4 @@ The composition response includes `bouquetId` (1–9,765,625), a ten-digit base-
 | `413` | `REQUEST_TOO_LARGE` | JSON request exceeds 4 KB |
 | `500` | `INTERNAL_SERVER_ERROR` | Unexpected server error |
 
-The API is stateless: it does not persist answers or player saves. Personalized compose results are not cacheable.
+The API is stateless: it does not persist answers or player saves. Personalized compose results are not cacheable. Stored saves and cached letters from knowledge-base versions `2.0.0` and `2.1.0` remain readable; new compose requests must use `2.2.0`.

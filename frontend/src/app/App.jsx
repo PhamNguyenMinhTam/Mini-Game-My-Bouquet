@@ -4,11 +4,12 @@ import {useGameAudio} from '../audio/useGameAudio.js';
 import {v2Flowers as flowers} from '../features/flowers/flowerCatalog.js';
 import legacyFlowers from '../features/flowers/flowers.json' with {type: 'json'};
 import {flowerIndex, flowerById} from '../features/flowers/flowerCatalog.js';
-import {questions, themes, levels, responseScale, narrativeGroups} from '../features/questionnaire/questionnaireData.js';
+import {questions, levels, responseScale, narrativeGroups} from '../features/questionnaire/questionnaireData.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {resolveFlower} from '../../../knowledge-base/utils/resolveKnowledgeBase.js';
 import {vaseColors, wallColors, shapeNames, decorNames, patternNames, windowNames, itemNames} from '../config/customization.js';
-import {readSave, writeSave, resetSave} from '../storage/gameStorage.js';
+import {readSave, writeSave, deleteSavedData, hasPersistableData} from '../storage/gameStorage.js';
+import {createDefaultSave} from '../storage/saveSchema.js';
 import {composeBouquet, getLegacyLetter} from '../services/letterService.js';
 import {localDay} from '../utils/localDate.js';
 import {PixelTitle, Icon, Room, FlowerIcon} from '../graphics/pixel-art.jsx';
@@ -18,14 +19,6 @@ import Choices from '../features/customization/Choices.jsx';
 import QuestionnaireScreen from '../features/questionnaire/QuestionnaireScreen.jsx';
 import DailyCareScreen from '../features/daily-care/DailyCareScreen.jsx';
 
-if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('new-player') === '1') {
-  if (resetSave()) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('new-player');
-    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }
-}
-
 const questionById = new Map(questions.map(question => [question.id, question]));
 const groupById = new Map(narrativeGroups.map(group => [group.id, group]));
 const legacyFlowerName = index => legacyFlowers[index]?.name ?? 'Hoa phiên bản cũ';
@@ -34,9 +27,9 @@ const legacyFlowersMigrationNotice = 'My Bouquet vừa có thêm những bông h
 export default function App() {
   const [save, setSave] = useState(readSave);
   const [screen, setScreen] = useState(() => {
-    const current = readSave();
-    if (current.questionnaire.status === 'in_progress') return 'reflect';
-    return current.complete ? 'home' : 'intro';
+    if (save.questionnaire.status === 'in_progress') return 'reflect';
+    if (save.activeBouquet.letter && !save.hasVase) return 'arrange';
+    return save.complete ? 'home' : 'intro';
   });
   const [editTab, setEditTab] = useState('vase');
   const [selected, setSelected] = useState(0);
@@ -53,10 +46,7 @@ export default function App() {
   const [bookFilter, setBookFilter] = useState('all');
   const [bookFlower, setBookFlower] = useState(null);
   const [returnScreen, setReturnScreen] = useState('home');
-  const [care, setCare] = useState(() => {
-    const current = readSave();
-    return current.careDate === localDay() ? current.care : [null, null, null];
-  });
+  const [care, setCare] = useState(() => save.careDate === localDay() ? save.care : [null, null, null]);
   const [notice, setNotice] = useState(false);
   const [burst, setBurst] = useState(null);
   const [day, setDay] = useState(localDay);
@@ -72,8 +62,8 @@ export default function App() {
   const update = patch => setSave(current => ({...current, ...patch}));
   const currentQuestion = questions[save.questionnaire.currentQuestionIndex];
   const selectedValue = currentQuestion ? save.questionnaire.answers[currentQuestion.id] : null;
-  const answersComplete = questions.every(question => save.questionnaire.answers[question.id] !== null);
   const answerVector = questions.map(question => save.questionnaire.answers[question.id]);
+  const answersComplete = answerVector.every(value => value !== null);
   const v2BouquetActive = save.activeBouquet.flowerIds.length === questions.length;
   const displayedV2Flowers = v2BouquetActive ? save.activeBouquet.flowerIds : [];
   const displayedLegacyFlowers = displayedV2Flowers.length ? [] : save.legacyBouquet.flowerIds;
@@ -84,6 +74,7 @@ export default function App() {
     ? save.positions
     : save.legacyBouquet.positions;
   const hasBouquet = v2BouquetActive || save.legacyBouquet.complete;
+  const firstBouquetSetup = v2BouquetActive && !save.hasVase;
   const compositionBusy = compositionStatus === 'loading';
   const step = save.questionnaire.currentQuestionIndex;
   const activeStep = screen === 'reflect' ? 0 : screen === 'arrange' ? 1 :
@@ -100,6 +91,10 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
   useEffect(() => {
+    if (!hasPersistableData(save)) {
+      setStorageError(false);
+      return;
+    }
     setStorageError(!writeSave(save));
   }, [save]);
   useEffect(() => {
@@ -158,6 +153,28 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(''), 3200);
   }
 
+  function deletePersonalData() {
+    if (!window.confirm('Xóa câu trả lời, bó hoa, thư và tiến trình My Bouquet đã lưu trên trình duyệt này? Không thể khôi phục sau khi xóa.')) return;
+    if (!deleteSavedData()) {
+      notify('Chưa thể xóa toàn bộ dữ liệu đã lưu. Hãy thử lại hoặc kiểm tra quyền lưu trữ của trình duyệt.');
+      return;
+    }
+    submission.current?.abort();
+    submission.current = null;
+    clearTimeout(letterTimer.current);
+    setSave(createDefaultSave());
+    setCare([null, null, null]);
+    setLetter(null);
+    setLetterError('');
+    setCompositionStatus('idle');
+    setCompositionError('');
+    setOpened(false);
+    setOpening(false);
+    setScreen('intro');
+    setStorageError(false);
+    notify('Dữ liệu My Bouquet đã lưu trên trình duyệt này đã được xóa.');
+  }
+
   function go(next) {
     sound();
     setScreen(next);
@@ -165,10 +182,7 @@ export default function App() {
     setNotice(false);
   }
 
-  function start() {
-    const hasProgress = save.questionnaire.status === 'in_progress' &&
-      questions.some(question => save.questionnaire.answers[question.id] !== null);
-    if (hasProgress && !window.confirm('Bắt đầu lại sẽ xóa phần trả lời chưa hoàn thành. Bạn muốn tiếp tục không?')) return;
+  function initializeQuestionnaire() {
     submission.current?.abort();
     submission.current = null;
     setCompositionStatus('idle');
@@ -185,6 +199,25 @@ export default function App() {
       },
     }));
     setScreen('reflect');
+  }
+
+  function continueQuestionnaire() {
+    setScreen('reflect');
+  }
+
+  function startNewBouquet() {
+    if (hasBouquet && !window.confirm('Bó hoa hiện tại sẽ được giữ nguyên cho tới khi bó mới hoàn tất. Bạn muốn bắt đầu một bộ câu hỏi mới không?')) return;
+    initializeQuestionnaire();
+  }
+
+  function restartQuestionnaire() {
+    const hasProgress = questions.some(question => save.questionnaire.answers[question.id] !== null);
+    if (hasProgress && !window.confirm('Bắt đầu lại sẽ xóa phần trả lời chưa hoàn thành. Bạn muốn tiếp tục không?')) return;
+    initializeQuestionnaire();
+  }
+
+  function postponeQuestionnaire() {
+    setScreen(hasBouquet ? 'home' : 'intro');
   }
 
   function selectAnswer(questionId, value) {
@@ -219,8 +252,8 @@ export default function App() {
     try {
       const result = await composeBouquet(answerVector, controller.signal);
       if (submission.current !== controller) return;
-      if (!Array.isArray(result.flowers) || result.flowers.length !== questions.length ||
-          !result.letter || result.letter.paragraphs.length !== narrativeGroups.length ||
+      if (!Array.isArray(result?.flowers) || result.flowers.length !== questions.length ||
+          !Array.isArray(result.letter?.paragraphs) || result.letter.paragraphs.length !== narrativeGroups.length ||
           typeof result.letter.fullText !== 'string') {
         throw new Error('Lá thư nhận được chưa đầy đủ. Câu trả lời của bạn vẫn được giữ lại.');
       }
@@ -269,7 +302,11 @@ export default function App() {
   function nextQuestion() {
     if (selectedValue === null || selectedValue === undefined || compositionBusy) return;
     if (step === questions.length - 1) {
-      completeQuestionnaire();
+      if (answersComplete) {
+        completeQuestionnaire();
+      } else {
+        changeQuestion(answerVector.indexOf(null));
+      }
       return;
     }
     changeQuestion(step + 1);
@@ -296,7 +333,7 @@ export default function App() {
 
   function finishCustom() {
     update({hasVase: true});
-    if (hasBouquet) {
+    if (!firstBouquetSetup) {
       notify('Góc hoa đã được lưu lại rồi.');
       go('home');
     } else {
@@ -362,7 +399,6 @@ export default function App() {
       return {...flower, index: flowerIndex(flower.id)};
     })();
   const letterText = letter?.letter?.fullText ?? letter?.text ?? '';
-  const displayedLetter = screen === 'letter' && (letter || compositionStatus === 'loading');
 
   return <div className="world" onPointerOver={event => {
     const button = event.target.closest('button:not(:disabled)');
@@ -449,7 +485,6 @@ export default function App() {
           <div className="journal-grid">{bookList.map(flower => {
             const unlocked = save.flowerJournal.unlockedFlowerIds.includes(flower.id);
             const index = flowerIndex(flower.id);
-            const groupTitle = groupById.get(questionById.get(flower.questionId).narrativeGroup).title;
             return <button className={`journal-card ${unlocked ? 'unlocked' : ''}`} key={flower.id} onClick={() => {
               setBookFlower(flower.id);
               sound();
@@ -523,8 +558,8 @@ export default function App() {
               <h2>Một bó hoa<br/>dành riêng cho bạn.</h2>
               <div className="welcome-path"><span><Icon name="heart"/>Lắng nghe</span><i>···</i><span><Icon name="flower"/>Cắm hoa</span><i>···</i><span><Icon name="letter"/>Nhận thư</span></div>
               {save.legacyQuestionnaire.status === 'in_progress' && <p className="migration-notice" role="note">{legacyFlowersMigrationNotice} Phần trả lời cũ vẫn được lưu riêng.</p>}
-              <Btn primary className="wide" onClick={start}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Bắt đầu'}</Btn>
-              <small className="gentle-note">Mười câu hỏi, năm lựa chọn tần suất. Không có đúng hay sai.</small>
+              <Btn primary className="wide" onClick={save.questionnaire.status === 'in_progress' ? continueQuestionnaire : startNewBouquet}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Bắt đầu'}</Btn>
+              <small className="gentle-note">Mười câu hỏi tự suy ngẫm, không có đáp án đúng hay sai. Bạn có thể dừng lại bất cứ lúc nào.</small>
             </div>}
             {screen === 'reflect' && currentQuestion && <QuestionnaireScreen
               step={step}
@@ -532,6 +567,7 @@ export default function App() {
               questionCount={questions.length}
               groupTitle={groupById.get(currentQuestion.narrativeGroup).title}
               selectedValue={selectedValue}
+              answers={answerVector}
               levels={levels}
               referencePeriodLabel={responseScale.displayInstruction}
               selectedFlower={selectedFlower}
@@ -540,7 +576,8 @@ export default function App() {
               onSelect={selectAnswer}
               onNext={nextQuestion}
               onPrevious={() => changeQuestion(step - 1)}
-              onRestart={start}
+              onRestart={restartQuestionnaire}
+              onPostpone={postponeQuestionnaire}
             />}
             {screen === 'arrange' && <><SectionHeading label="TEN FEELINGS, ONE BOUQUET">Mười bông hoa đã ở đây.</SectionHeading>
               <p>Kéo hoa để sắp xếp theo ý bạn. Hình minh họa sẽ được hoàn thiện ở bước đồ họa tiếp theo.</p>
@@ -565,8 +602,8 @@ export default function App() {
                 ? <><Choices save={save} customize={customize} label="Dáng bình" field="shape" items={shapeNames} type="vase"/><Choices save={save} customize={customize} label="Màu bình" field="color" items={vaseColors} type="color"/><Choices save={save} customize={customize} label="Trang trí bình" field="decor" items={decorNames}/></>
                 : <><Choices save={save} customize={customize} label="Họa tiết tường" field="pattern" items={patternNames} type="pattern"/><Choices save={save} customize={customize} label="Màu tường" field="wall" items={wallColors} type="color"/><Choices save={save} customize={customize} label="Khung cửa sổ" field="window" items={windowNames} type="window"/><Choices save={save} customize={customize} label="Một món đồ nhỏ" field="item" items={itemNames} type="item"/></>}
               </div>
-              <Btn primary className="wide" icon={editTab === 'vase' ? 'arrow' : save.complete ? 'heart' : 'letter'} onClick={editTab === 'vase' ? () => {setEditTab('corner'); sound();} : finishCustom}>
-                {editTab === 'vase' ? 'Tiếp theo · Góc đặt hoa' : save.complete ? 'Lưu góc hoa' : 'Góc nhỏ xong rồi · Nhận thư'}
+              <Btn primary className="wide" icon={editTab === 'vase' ? 'arrow' : firstBouquetSetup ? 'letter' : 'heart'} onClick={editTab === 'vase' ? () => {setEditTab('corner'); sound();} : finishCustom}>
+                {editTab === 'vase' ? 'Tiếp theo · Góc đặt hoa' : firstBouquetSetup ? 'Góc nhỏ xong rồi · Nhận thư' : 'Lưu góc hoa'}
               </Btn>
             </>}
             {screen === 'letter' && <><SectionHeading label="A LETTER, JUST FOR YOU">{opened ? 'Gửi bạn, với thật nhiều thương.' : 'Có một lá thư vừa đến.'}</SectionHeading>
@@ -576,7 +613,7 @@ export default function App() {
                   <span className="envelope-paper"/><span className="envelope-body"/><span className="envelope-flap"/><span className="envelope-seal"><Icon name="heart" size={26}/></span><span className="envelope-spark">✦</span>
                 </button>
                 {letterError ? <div role="alert"><p>{letterError}</p><Btn onClick={() => setRetry(value => value + 1)}>Thử lấy thư lại</Btn></div>
-                  : <p className="tap-invitation" aria-live="polite">{letter ? 'CHẠM VÀO PHONG THƯ ĐỂ MỞ' : displayedLetter ? 'Đang mang thư đến…' : 'Lá thư chưa sẵn sàng.'}</p>}
+                  : <p className="tap-invitation" aria-live="polite">{letter ? 'CHẠM VÀO PHONG THƯ ĐỂ MỞ' : 'Đang mang thư đến…'}</p>}
               </div> : <><article className="letter-paper">
                 <div className="letter-corner"><Icon name="flower" size={23}/></div><div className="letter-content">{letterText}</div><div className="letter-signoff"><Icon name="heart" size={14}/> MY BOUQUET</div>
               </article><Btn primary className="wide" icon="home" onClick={() => go('home')}>Cất thư & về góc hoa</Btn></>}
@@ -592,7 +629,7 @@ export default function App() {
               <div className="home-menu">
                 <Btn icon="brush" onClick={() => {setEditTab('vase'); go('custom');}}>Trang trí góc hoa</Btn>
                 <Btn icon="letter" onClick={() => {setOpened(false); go('letter');}}>Đọc lại lá thư</Btn>
-                <Btn icon="flower" onClick={start}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Tạo bó hoa mới'}</Btn>
+                <Btn icon="flower" onClick={save.questionnaire.status === 'in_progress' ? continueQuestionnaire : startNewBouquet}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Tạo bó hoa mới'}</Btn>
               </div>
             </>}
             {screen === 'care' && <DailyCareScreen care={care} careAnswer={careAnswer} go={go}/>}
@@ -603,8 +640,12 @@ export default function App() {
           <span>{screen === 'journal' ? `${save.flowerJournal.unlockedFlowerIds.length} / 50 bông hoa đã tìm thấy` : 'Made of pixels & a little tenderness'}</span>
         </div>
       </main>
-      <footer className="page-footer"><span>MY BOUQUET · một chút dịu dàng, mỗi ngày.</span><span>Chỉ lưu trên trình duyệt của bạn.</span></footer>
-      <p className="quiet-disclaimer">Một trò chơi tự suy ngẫm, không phải bài đánh giá sức khỏe tâm lý.</p>
+      <footer className="page-footer">
+        <span>MY BOUQUET · một chút dịu dàng, mỗi ngày.</span>
+        <span>Câu trả lời được gửi đến máy chủ để ghép hoa và viết thư. Tiến trình được lưu trên trình duyệt này.</span>
+        <button className="privacy-delete" onClick={deletePersonalData}>Xóa dữ liệu đã lưu</button>
+      </footer>
+      {['intro', 'home'].includes(screen) && <p className="quiet-disclaimer">Một trò chơi tự suy ngẫm, không phải bài đánh giá sức khỏe tâm lý.</p>}
     </div>
     {burst && <div className="click-burst" key={burst.id} style={{left: burst.x, top: burst.y}} aria-hidden="true">
       {Array.from({length: 7}, (_, index) => <i key={index} style={{

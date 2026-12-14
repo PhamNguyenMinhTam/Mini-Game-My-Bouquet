@@ -1,0 +1,5588 @@
+{
+  "datasetVersion": "3.2.0",
+  "entries": [
+    {
+      "traceId": "Q-Q01",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q01",
+      "researchSourceIds": [
+        "R01"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q02",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q02",
+      "researchSourceIds": [
+        "R03",
+        "R01"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q03",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q03",
+      "researchSourceIds": [
+        "R02"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q04",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q04",
+      "researchSourceIds": [
+        "R04",
+        "R02"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q05",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q05",
+      "researchSourceIds": [
+        "R05"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q06",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q06",
+      "researchSourceIds": [
+        "R01"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q07",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q07",
+      "researchSourceIds": [
+        "R06"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q08",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q08",
+      "researchSourceIds": [
+        "R03"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q09",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q09",
+      "researchSourceIds": [
+        "R02"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "Q-Q10",
+      "featureId": "QUESTIONNAIRE",
+      "questionId": "Q10",
+      "researchSourceIds": [
+        "R07"
+      ],
+      "evidenceClassification": [
+        "peer_reviewed_research",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/research-metadata.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "SCALE-frequency_5",
+      "featureId": "RESPONSE_SCALE",
+      "researchSourceIds": [
+        "R01",
+        "R02"
+      ],
+      "evidenceClassification": [
+        "validated_instrument",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-scales.json",
+        "frontend/src/features/questionnaire/questionnaireData.js"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "I001",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q01",
+      "answerValue": 0,
+      "flowerId": "F001",
+      "messageId": "M001",
+      "strategyIds": [
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I002",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q01",
+      "answerValue": 1,
+      "flowerId": "F002",
+      "messageId": "M002",
+      "strategyIds": [
+        "S04",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I003",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q01",
+      "answerValue": 2,
+      "flowerId": "F003",
+      "messageId": "M003",
+      "strategyIds": [
+        "S01",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R09",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I004",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q01",
+      "answerValue": 3,
+      "flowerId": "F004",
+      "messageId": "M004",
+      "strategyIds": [
+        "S04",
+        "S05"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R09",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I005",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q01",
+      "answerValue": 4,
+      "flowerId": "F005",
+      "messageId": "M005",
+      "strategyIds": [
+        "S10",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07",
+        "R09",
+        "R14",
+        "B01"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I006",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q02",
+      "answerValue": 0,
+      "flowerId": "F006",
+      "messageId": "M006",
+      "strategyIds": [
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R01",
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I007",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q02",
+      "answerValue": 1,
+      "flowerId": "F007",
+      "messageId": "M007",
+      "strategyIds": [
+        "S03"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R01",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I008",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q02",
+      "answerValue": 2,
+      "flowerId": "F008",
+      "messageId": "M008",
+      "strategyIds": [
+        "S03",
+        "S07"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R01",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I009",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q02",
+      "answerValue": 3,
+      "flowerId": "F009",
+      "messageId": "M009",
+      "strategyIds": [
+        "S03",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R01",
+        "R09",
+        "R02",
+        "R04",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I010",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q02",
+      "answerValue": 4,
+      "flowerId": "F010",
+      "messageId": "M010",
+      "strategyIds": [
+        "S02",
+        "S03"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R01",
+        "R09",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I011",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q03",
+      "answerValue": 0,
+      "flowerId": "F011",
+      "messageId": "M011",
+      "strategyIds": [
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I012",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q03",
+      "answerValue": 1,
+      "flowerId": "F012",
+      "messageId": "M012",
+      "strategyIds": [
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I013",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q03",
+      "answerValue": 2,
+      "flowerId": "F013",
+      "messageId": "M013",
+      "strategyIds": [
+        "S04",
+        "S05"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I014",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q03",
+      "answerValue": 3,
+      "flowerId": "F014",
+      "messageId": "M014",
+      "strategyIds": [
+        "S04",
+        "S07"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R03",
+        "R04",
+        "R09",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I015",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q03",
+      "answerValue": 4,
+      "flowerId": "F015",
+      "messageId": "M015",
+      "strategyIds": [
+        "S10",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R03",
+        "R04",
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I016",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q04",
+      "answerValue": 0,
+      "flowerId": "F016",
+      "messageId": "M016",
+      "strategyIds": [
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R04",
+        "R02",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I017",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q04",
+      "answerValue": 1,
+      "flowerId": "F017",
+      "messageId": "M017",
+      "strategyIds": [
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R04",
+        "R02",
+        "R03"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I018",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q04",
+      "answerValue": 2,
+      "flowerId": "F018",
+      "messageId": "M018",
+      "strategyIds": [
+        "S04",
+        "S02"
+      ],
+      "researchSourceIds": [
+        "R04",
+        "R02",
+        "R09",
+        "R03"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I019",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q04",
+      "answerValue": 3,
+      "flowerId": "F019",
+      "messageId": "M019",
+      "strategyIds": [
+        "S04",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R04",
+        "R02",
+        "R03",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I020",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q04",
+      "answerValue": 4,
+      "flowerId": "F020",
+      "messageId": "M020",
+      "strategyIds": [
+        "S10",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R04",
+        "R02",
+        "R03",
+        "R07",
+        "R09",
+        "R14",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I021",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q05",
+      "answerValue": 0,
+      "flowerId": "F021",
+      "messageId": "M021",
+      "strategyIds": [
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R05",
+        "R02",
+        "R04",
+        "R07",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I022",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q05",
+      "answerValue": 1,
+      "flowerId": "F022",
+      "messageId": "M022",
+      "strategyIds": [
+        "S01",
+        "S06"
+      ],
+      "researchSourceIds": [
+        "R05",
+        "R09",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I023",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q05",
+      "answerValue": 2,
+      "flowerId": "F023",
+      "messageId": "M023",
+      "strategyIds": [
+        "S06"
+      ],
+      "researchSourceIds": [
+        "R05",
+        "R07",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I024",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q05",
+      "answerValue": 3,
+      "flowerId": "F024",
+      "messageId": "M024",
+      "strategyIds": [
+        "S06",
+        "S07"
+      ],
+      "researchSourceIds": [
+        "R05",
+        "R07",
+        "R09",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I025",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q05",
+      "answerValue": 4,
+      "flowerId": "F025",
+      "messageId": "M025",
+      "strategyIds": [
+        "S10",
+        "S06"
+      ],
+      "researchSourceIds": [
+        "R05",
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I026",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q06",
+      "answerValue": 0,
+      "flowerId": "F026",
+      "messageId": "M026",
+      "strategyIds": [
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I027",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q06",
+      "answerValue": 1,
+      "flowerId": "F027",
+      "messageId": "M027",
+      "strategyIds": [
+        "S01",
+        "S07"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R09",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I028",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q06",
+      "answerValue": 2,
+      "flowerId": "F028",
+      "messageId": "M028",
+      "strategyIds": [
+        "S07"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I029",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q06",
+      "answerValue": 3,
+      "flowerId": "F029",
+      "messageId": "M029",
+      "strategyIds": [
+        "S07",
+        "S02"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R09",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I030",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q06",
+      "answerValue": 4,
+      "flowerId": "F030",
+      "messageId": "M030",
+      "strategyIds": [
+        "S06",
+        "S10"
+      ],
+      "researchSourceIds": [
+        "R01",
+        "R05",
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I031",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q07",
+      "answerValue": 0,
+      "flowerId": "F031",
+      "messageId": "M031",
+      "strategyIds": [
+        "S05"
+      ],
+      "researchSourceIds": [
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I032",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q07",
+      "answerValue": 1,
+      "flowerId": "F032",
+      "messageId": "M032",
+      "strategyIds": [
+        "S05",
+        "S01"
+      ],
+      "researchSourceIds": [
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I033",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q07",
+      "answerValue": 2,
+      "flowerId": "F033",
+      "messageId": "M033",
+      "strategyIds": [
+        "S05"
+      ],
+      "researchSourceIds": [
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I034",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q07",
+      "answerValue": 3,
+      "flowerId": "F034",
+      "messageId": "M034",
+      "strategyIds": [
+        "S05",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R06",
+        "R09",
+        "R02",
+        "R04",
+        "R07",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I035",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q07",
+      "answerValue": 4,
+      "flowerId": "F035",
+      "messageId": "M035",
+      "strategyIds": [
+        "S05",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R06",
+        "R09",
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I036",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q08",
+      "answerValue": 0,
+      "flowerId": "F036",
+      "messageId": "M036",
+      "strategyIds": [
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R02",
+        "R04"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I037",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q08",
+      "answerValue": 1,
+      "flowerId": "F037",
+      "messageId": "M037",
+      "strategyIds": [
+        "S04",
+        "S07"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R02",
+        "R04",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I038",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q08",
+      "answerValue": 2,
+      "flowerId": "F038",
+      "messageId": "M038",
+      "strategyIds": [
+        "S07",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R02",
+        "R04",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I039",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q08",
+      "answerValue": 3,
+      "flowerId": "F039",
+      "messageId": "M039",
+      "strategyIds": [
+        "S04",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I040",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q08",
+      "answerValue": 4,
+      "flowerId": "F040",
+      "messageId": "M040",
+      "strategyIds": [
+        "S09",
+        "S04"
+      ],
+      "researchSourceIds": [
+        "R03",
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I041",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q09",
+      "answerValue": 0,
+      "flowerId": "F041",
+      "messageId": "M041",
+      "strategyIds": [
+        "S01",
+        "S10"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R09",
+        "R07",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I042",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q09",
+      "answerValue": 1,
+      "flowerId": "F042",
+      "messageId": "M042",
+      "strategyIds": [
+        "S08"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I043",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q09",
+      "answerValue": 2,
+      "flowerId": "F043",
+      "messageId": "M043",
+      "strategyIds": [
+        "S08",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I044",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q09",
+      "answerValue": 3,
+      "flowerId": "F044",
+      "messageId": "M044",
+      "strategyIds": [
+        "S08",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I045",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q09",
+      "answerValue": 4,
+      "flowerId": "F045",
+      "messageId": "M045",
+      "strategyIds": [
+        "S09",
+        "S08"
+      ],
+      "researchSourceIds": [
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I046",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q10",
+      "answerValue": 0,
+      "flowerId": "F046",
+      "messageId": "M046",
+      "strategyIds": [
+        "S10"
+      ],
+      "researchSourceIds": [
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_interpretation",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I047",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q10",
+      "answerValue": 1,
+      "flowerId": "F047",
+      "messageId": "M047",
+      "strategyIds": [
+        "S06",
+        "S10"
+      ],
+      "researchSourceIds": [
+        "R07",
+        "R05",
+        "R09",
+        "R14",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I048",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q10",
+      "answerValue": 2,
+      "flowerId": "F048",
+      "messageId": "M048",
+      "strategyIds": [
+        "S06"
+      ],
+      "researchSourceIds": [
+        "R07",
+        "R05",
+        "F02"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I049",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q10",
+      "answerValue": 3,
+      "flowerId": "F049",
+      "messageId": "M049",
+      "strategyIds": [
+        "S06",
+        "S09"
+      ],
+      "researchSourceIds": [
+        "R07",
+        "R05",
+        "R02",
+        "R04",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "I050",
+      "featureId": "RESPONSE_INTERPRETATION",
+      "questionId": "Q10",
+      "answerValue": 4,
+      "flowerId": "F050",
+      "messageId": "M050",
+      "strategyIds": [
+        "S09",
+        "S06"
+      ],
+      "researchSourceIds": [
+        "R07",
+        "R05",
+        "R02",
+        "R04",
+        "F01"
+      ],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S01",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S02",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S03",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R03",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S04",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S05",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S06",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R05",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S07",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R09"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S08",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R02"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S09",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R02",
+        "R04",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "S10",
+      "featureId": "SUPPORTIVE_STRATEGIES",
+      "researchSourceIds": [
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/supportive-strategies.json",
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/messages.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "VS001",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F001",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS002",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F002",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS003",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F003",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS004",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F004",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS005",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F005",
+      "researchSourceIds": [
+        "B01"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS006",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F006",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS007",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F007",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS008",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F008",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS009",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F009",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS010",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F010",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS011",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F011",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS012",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F012",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS013",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F013",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS014",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F014",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS015",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F015",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS016",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F016",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS017",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F017",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS018",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F018",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS019",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F019",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS020",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F020",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS021",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F021",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS022",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F022",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS023",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F023",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS024",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F024",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS025",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F025",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS026",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F026",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS027",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F027",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS028",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F028",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS029",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F029",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS030",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F030",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS031",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F031",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS032",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F032",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS033",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F033",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS034",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F034",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS035",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F035",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS036",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F036",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS037",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F037",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS038",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F038",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS039",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F039",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS040",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F040",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS041",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F041",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS042",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F042",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS043",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F043",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS044",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F044",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS045",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F045",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS046",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F046",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "project_interpretation",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS047",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F047",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS048",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F048",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS049",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F049",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "VS050",
+      "featureId": "FLOWER_VISUAL_SPECIFICATION",
+      "flowerId": "F050",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "historical_symbolism",
+        "botanical_reference"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/flowers.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D01",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R02"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D02",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R04",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D03",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D04",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R05",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D05",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R04"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D06",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R02",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D07",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R09"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D08",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R09",
+        "R10"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D09",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R14"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D10",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R14"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D11",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R14"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "D12",
+      "featureId": "DAILY_CARE_PLANNED",
+      "researchSourceIds": [
+        "R07",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "official_health_guidance",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-QUESTIONNAIRE",
+      "featureId": "QUESTIONNAIRE",
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/response-scales.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx",
+        "frontend/src/app/App.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-INTERPRETATION",
+      "featureId": "INTERPRETATION",
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-FLOWER_MAPPING",
+      "featureId": "FLOWER_MAPPING",
+      "researchSourceIds": [
+        "F01",
+        "F02",
+        "F03",
+        "B01",
+        "B02"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-evidence.json",
+        "knowledge-base/v2/flower-visual-specifications.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-SUPPORTIVE_MESSAGES",
+      "featureId": "SUPPORTIVE_MESSAGES",
+      "researchSourceIds": [
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/messages.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "backend/src/services/letters/letterComposer.js"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-LETTER_COMPOSITION",
+      "featureId": "LETTER_COMPOSITION",
+      "researchSourceIds": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "evidenceClassification": [
+        "design_hypothesis"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "backend/src/services/letters/letterComposer.js"
+      ],
+      "testReferences": [
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-CUSTOMIZATION",
+      "featureId": "CUSTOMIZATION",
+      "researchSourceIds": [
+        "R10",
+        "R11"
+      ],
+      "evidenceClassification": [
+        "design_hypothesis"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR07",
+        "BR09"
+      ],
+      "implementationFiles": [
+        "frontend/src/features/bouquet",
+        "frontend/src/features/customization"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-FLOWER_JOURNAL",
+      "featureId": "FLOWER_JOURNAL",
+      "researchSourceIds": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "evidenceClassification": [
+        "design_hypothesis"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR09"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "frontend/src/storage/saveValidation.js"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-DAILY_CARE",
+      "featureId": "DAILY_CARE",
+      "researchSourceIds": [
+        "R04",
+        "R09",
+        "R13",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "design_hypothesis"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json",
+        "frontend/src/features/daily-care/dailyCareData.js",
+        "frontend/src/features/daily-care/DailyCareScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-VOLUNTARY_PARTICIPATION",
+      "featureId": "VOLUNTARY_PARTICIPATION",
+      "researchSourceIds": [
+        "R10",
+        "R11"
+      ],
+      "evidenceClassification": [
+        "design_hypothesis"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-PRIVACY",
+      "featureId": "PRIVACY",
+      "researchSourceIds": [
+        "R13"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR07",
+        "BR08",
+        "BR11"
+      ],
+      "implementationFiles": [
+        "frontend/src/storage/gameStorage.js",
+        "frontend/src/storage/saveValidation.js",
+        "frontend/src/app/App.jsx",
+        "backend/src/services/letters/letterComposer.js"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-NON_CLINICAL_FRAMING",
+      "featureId": "NON_CLINICAL_FRAMING",
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R09",
+        "R14"
+      ],
+      "evidenceClassification": [
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "docs/research/LIMITATIONS.md"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ]
+    },
+    {
+      "traceId": "FEATURE-REWARD_RULES",
+      "featureId": "REWARD_RULES",
+      "researchSourceIds": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "evidenceClassification": [
+        "design_hypothesis"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR04",
+        "BR05",
+        "BR06"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "frontend/src/features/daily-care/DailyCareScreen.jsx"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js",
+        "backend/tests/v2.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F001",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F001",
+      "researchSourceIds": [
+        "B03"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F002",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F002",
+      "researchSourceIds": [
+        "B45"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F003",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F003",
+      "researchSourceIds": [
+        "B05"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F004",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F004",
+      "researchSourceIds": [
+        "B06"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F005",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F005",
+      "researchSourceIds": [
+        "B01"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F006",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F006",
+      "researchSourceIds": [
+        "B07"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F007",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F007",
+      "researchSourceIds": [
+        "B08"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F008",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F008",
+      "researchSourceIds": [
+        "B09"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F009",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F009",
+      "researchSourceIds": [
+        "B10"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F010",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F010",
+      "researchSourceIds": [
+        "B11"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F011",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F011",
+      "researchSourceIds": [
+        "B12"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F012",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F012",
+      "researchSourceIds": [
+        "B13"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F013",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F013",
+      "researchSourceIds": [
+        "B46"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F014",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F014",
+      "researchSourceIds": [
+        "B15"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F015",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F015",
+      "researchSourceIds": [
+        "B16"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F016",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F016",
+      "researchSourceIds": [
+        "B17"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F017",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F017",
+      "researchSourceIds": [
+        "B18"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F018",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F018",
+      "researchSourceIds": [
+        "B19"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F019",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F019",
+      "researchSourceIds": [
+        "B20"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F020",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F020",
+      "researchSourceIds": [
+        "B21"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F021",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F021",
+      "researchSourceIds": [
+        "B22"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F022",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F022",
+      "researchSourceIds": [
+        "B23"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F023",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F023",
+      "researchSourceIds": [
+        "B24"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F024",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F024",
+      "researchSourceIds": [
+        "B25"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F025",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F025",
+      "researchSourceIds": [
+        "B26"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F026",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F026",
+      "researchSourceIds": [
+        "B27"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F027",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F027",
+      "researchSourceIds": [
+        "B28"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F028",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F028",
+      "researchSourceIds": [
+        "B29"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F029",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F029",
+      "researchSourceIds": [
+        "B10"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F030",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F030",
+      "researchSourceIds": [
+        "B44"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F031",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F031",
+      "researchSourceIds": [
+        "B24"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F032",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F032",
+      "researchSourceIds": [
+        "B30"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F033",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F033",
+      "researchSourceIds": [],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "pending_verification",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F034",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F034",
+      "researchSourceIds": [
+        "B31"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F035",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F035",
+      "researchSourceIds": [
+        "B22"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F036",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F036",
+      "researchSourceIds": [
+        "B32"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F037",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F037",
+      "researchSourceIds": [
+        "B33"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F038",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F038",
+      "researchSourceIds": [
+        "B34"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F039",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F039",
+      "researchSourceIds": [
+        "B35"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F040",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F040",
+      "researchSourceIds": [
+        "B36"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F041",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F041",
+      "researchSourceIds": [
+        "B37"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F042",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F042",
+      "researchSourceIds": [
+        "B38"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F043",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F043",
+      "researchSourceIds": [
+        "B39"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F044",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F044",
+      "researchSourceIds": [
+        "B40"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F045",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F045",
+      "researchSourceIds": [
+        "B41"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F046",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F046",
+      "researchSourceIds": [
+        "B33"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F047",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F047",
+      "researchSourceIds": [
+        "B42"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F048",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F048",
+      "researchSourceIds": [
+        "B43"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F049",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F049",
+      "researchSourceIds": [
+        "B41"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    },
+    {
+      "traceId": "BOTANICAL-F050",
+      "featureId": "BOTANICAL_GRAPHICS",
+      "flowerId": "F050",
+      "researchSourceIds": [
+        "B22"
+      ],
+      "evidenceClassification": [
+        "botanical_reference",
+        "project_design_decision"
+      ],
+      "sourceVerificationStatus": "verified",
+      "businessRuleIds": [
+        "BR06"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-visual-specifications.json",
+        "knowledge-base/v2/graphics-production-manifest.json",
+        "knowledge-base/v2/research-sources.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js"
+      ]
+    }
+  ]
+}

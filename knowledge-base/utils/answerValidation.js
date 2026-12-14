@@ -52,7 +52,7 @@ export function validateAnswerVector(answers) {
   if (!Array.isArray(answers) || answers.length !== questions.length) {
     throw new AnswerValidationError('INCOMPLETE_ANSWERS', 'Bạn cần trả lời đủ 10 câu hỏi.');
   }
-  return answers.map(validateAnswerValue);
+  return Array.from(answers, validateAnswerValue);
 }
 
 export function normalizeAnswers(records, knowledgeBaseVersion = manifest.version) {

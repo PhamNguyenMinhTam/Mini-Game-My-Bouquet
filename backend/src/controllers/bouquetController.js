@@ -28,10 +28,11 @@ export function getV2Flowers(req, res) {
 }
 
 export function postComposeBouquet(req, res) {
+  res.set('Cache-Control', 'no-store');
   try {
     const answers = validateCompositionRequest(req.body);
     const result = composeLetter(answers, {knowledgeBaseVersion: req.body.knowledgeBaseVersion});
-    res.set('Cache-Control', 'no-store').status(200).json(result);
+    res.status(200).json(result);
   } catch (error) {
     if (error?.code) {
       const status = error.code === 'UNSUPPORTED_KNOWLEDGE_BASE_VERSION' ? 409 : 400;

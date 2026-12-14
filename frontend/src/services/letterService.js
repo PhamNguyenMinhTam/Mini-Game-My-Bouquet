@@ -6,13 +6,19 @@ const apiBase = () => (import.meta.env?.VITE_API_URL || '').replace(/\/$/, '');
 
 async function requestJson(path, options = {}) {
   const response = await fetch(`${apiBase()}${path}`, options);
-  const payload = await response.json();
+  const payload = await response.json().catch(error => {
+    if (!(error instanceof SyntaxError)) throw error;
+    return null;
+  });
   if (!response.ok) {
     const message = payload?.error?.message ?? 'Máy chủ chưa thể hoàn thành yêu cầu. Bạn thử lại nhé.';
     const error = new Error(message);
     error.code = payload?.error?.code ?? 'REQUEST_FAILED';
     error.status = response.status;
     throw error;
+  }
+  if (payload === null) {
+    throw new Error('Máy chủ trả về dữ liệu chưa hợp lệ. Bạn thử lại nhé.');
   }
   return payload;
 }

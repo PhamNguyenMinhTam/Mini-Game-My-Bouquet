@@ -1,0 +1,131 @@
+[
+  {
+    "id": "S01",
+    "name": "ACKNOWLEDGEMENT",
+    "purpose": "Ghi nhận trải nghiệm tự báo cáo mà không phán xét hoặc gắn nhãn.",
+    "researchSourceIds": [
+      "R09"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Không diễn giải câu trả lời thành mức độ bệnh lý; nguyên tắc cụ thể từ hướng dẫn cần tiếp tục đối chiếu."
+  },
+  {
+    "id": "S02",
+    "name": "GROUNDING",
+    "purpose": "Gợi ý chú ý đến môi trường hoặc cảm giác đang hiện diện khi người chơi muốn thử.",
+    "researchSourceIds": [
+      "R09"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Chỉ là lời gợi ý tự nguyện, không phải bài tập điều trị đã được kiểm định trong trò chơi."
+  },
+  {
+    "id": "S03",
+    "name": "MENTAL_DETACHMENT",
+    "purpose": "Khuyến khích tạm rời suy nghĩ về trách nhiệm trong lúc nghỉ.",
+    "researchSourceIds": [
+      "R03",
+      "R09"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Không yêu cầu người chơi ngăn chặn suy nghĩ; thích hợp tùy hoàn cảnh cá nhân."
+  },
+  {
+    "id": "S04",
+    "name": "REST",
+    "purpose": "Tôn trọng nhu cầu nghỉ và nhịp phục hồi do người chơi lựa chọn.",
+    "researchSourceIds": [
+      "R02",
+      "R03",
+      "R04"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Không đưa khuyến nghị y khoa hoặc kết luận về rối loạn giấc ngủ."
+  },
+  {
+    "id": "S05",
+    "name": "SELF_KINDNESS",
+    "purpose": "Khuyến khích ngôn ngữ tự đối thoại dịu dàng và giảm tự phán xét.",
+    "researchSourceIds": [
+      "R06",
+      "R09"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Câu hỏi và lời nhắn không phải thang đo lòng trắc ẩn với bản thân."
+  },
+  {
+    "id": "S06",
+    "name": "CONNECTION",
+    "purpose": "Gợi ý kết nối an toàn, có ý nghĩa và tôn trọng ranh giới của người chơi.",
+    "researchSourceIds": [
+      "R05",
+      "R07"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Không đồng nhất cô đơn với cô lập khách quan; không giả định mọi quan hệ đều an toàn."
+  },
+  {
+    "id": "S07",
+    "name": "VALUES_BASED_ACTION",
+    "purpose": "Gợi ý một bước nhỏ mà người chơi tự chọn, phù hợp điều họ thấy quan trọng.",
+    "researchSourceIds": [
+      "R09"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Không quy định mục tiêu sống hoặc ép người chơi hành động."
+  },
+  {
+    "id": "S08",
+    "name": "POSITIVE_EXPERIENCE",
+    "purpose": "Ghi nhận niềm vui thường nhật khi người chơi tự báo cáo có trải nghiệm đó.",
+    "researchSourceIds": [
+      "R02"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "verified",
+    "limitations": "Không yêu cầu phải vui hoặc xem niềm vui là đáp án đúng."
+  },
+  {
+    "id": "S09",
+    "name": "MAINTAIN_POSITIVE_RESOURCE",
+    "purpose": "Nhận diện và gìn giữ nguồn lực, thói quen hoặc kết nối mà người chơi tự thấy hữu ích.",
+    "researchSourceIds": [
+      "R02",
+      "R04",
+      "R07"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Nguồn lực là chủ quan, có thể thay đổi theo ngày và không đại diện cho sức khỏe tổng thể."
+  },
+  {
+    "id": "S10",
+    "name": "SEEK_SUPPORT",
+    "purpose": "Nhắc đến hỗ trợ phù hợp khi khó khăn kéo dài hoặc cản trở sinh hoạt.",
+    "researchSourceIds": [
+      "R07",
+      "R09",
+      "R14"
+    ],
+    "evidenceClassification": "project_design_decision",
+    "evidenceStatus": "design_hypothesis",
+    "sourceVerificationStatus": "pending_verification",
+    "limitations": "Không thay thế đánh giá chuyên môn; người chơi tự quyết định có tìm hỗ trợ hay không."
+  }
+]

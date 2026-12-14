@@ -1,0 +1,803 @@
+{
+  "datasetVersion": "1.0.0",
+  "status": "planned_not_activated",
+  "scoreCalculation": false,
+  "clinicalInstrument": false,
+  "scales": [
+    {
+      "id": "frequency_5",
+      "type": "ordinal_self_reflection",
+      "scoreable": false,
+      "assumedEqualIntervals": false,
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không bao giờ"
+        },
+        {
+          "value": 1,
+          "label": "Hiếm khi"
+        },
+        {
+          "value": 2,
+          "label": "Thỉnh thoảng"
+        },
+        {
+          "value": 3,
+          "label": "Khá thường xuyên"
+        },
+        {
+          "value": 4,
+          "label": "Rất thường xuyên"
+        }
+      ]
+    },
+    {
+      "id": "ease_5",
+      "type": "ordinal_self_reflection",
+      "scoreable": false,
+      "assumedEqualIntervals": false,
+      "levels": [
+        {
+          "value": 0,
+          "label": "Rất khó"
+        },
+        {
+          "value": 1,
+          "label": "Khó"
+        },
+        {
+          "value": 2,
+          "label": "Ở mức vừa"
+        },
+        {
+          "value": 3,
+          "label": "Khá dễ"
+        },
+        {
+          "value": 4,
+          "label": "Rất dễ"
+        }
+      ]
+    },
+    {
+      "id": "intensity_5",
+      "type": "ordinal_self_reflection",
+      "scoreable": false,
+      "assumedEqualIntervals": false,
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không có"
+        },
+        {
+          "value": 1,
+          "label": "Rất nhẹ"
+        },
+        {
+          "value": 2,
+          "label": "Nhẹ"
+        },
+        {
+          "value": 3,
+          "label": "Vừa"
+        },
+        {
+          "value": 4,
+          "label": "Rõ rệt"
+        }
+      ]
+    },
+    {
+      "id": "support_5",
+      "type": "ordinal_self_reflection",
+      "scoreable": false,
+      "assumedEqualIntervals": false,
+      "levels": [
+        {
+          "value": 0,
+          "label": "Chưa có"
+        },
+        {
+          "value": 1,
+          "label": "Khó tìm"
+        },
+        {
+          "value": 2,
+          "label": "Có thể tìm"
+        },
+        {
+          "value": 3,
+          "label": "Khá sẵn có"
+        },
+        {
+          "value": 4,
+          "label": "Rất sẵn có"
+        }
+      ]
+    },
+    {
+      "id": "action_3",
+      "type": "behavioral_self_reflection",
+      "scoreable": false,
+      "assumedEqualIntervals": false,
+      "levels": [
+        {
+          "value": 0,
+          "label": "Chưa"
+        },
+        {
+          "value": 1,
+          "label": "Một phần"
+        },
+        {
+          "value": 2,
+          "label": "Có"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "D01",
+      "domain": "positive_emotion",
+      "title": "Khoảnh khắc dễ chịu",
+      "question": "Hôm nay mình có nhận ra một khoảnh khắc dễ chịu nào không?",
+      "scale": "frequency_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R02"
+      ],
+      "action": "Bạn có thể để khoảnh khắc ấy ở lại trong ký ức, nếu muốn.",
+      "responseScaleId": "frequency_5",
+      "researchSourceIds": [
+        "R02"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không bao giờ",
+          "neutralInterpretation": "Bạn chọn “Không bao giờ” cho trải nghiệm “Khoảnh khắc dễ chịu” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể để khoảnh khắc ấy ở lại trong ký ức, nếu muốn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Hiếm khi",
+          "neutralInterpretation": "Bạn chọn “Hiếm khi” cho trải nghiệm “Khoảnh khắc dễ chịu” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể để khoảnh khắc ấy ở lại trong ký ức, nếu muốn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Thỉnh thoảng",
+          "neutralInterpretation": "Bạn chọn “Thỉnh thoảng” cho trải nghiệm “Khoảnh khắc dễ chịu” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể để khoảnh khắc ấy ở lại trong ký ức, nếu muốn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Khá thường xuyên” cho trải nghiệm “Khoảnh khắc dễ chịu” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể để khoảnh khắc ấy ở lại trong ký ức, nếu muốn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Rất thường xuyên” cho trải nghiệm “Khoảnh khắc dễ chịu” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể để khoảnh khắc ấy ở lại trong ký ức, nếu muốn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "domain": "rest_opportunity",
+      "title": "Khoảng nghỉ",
+      "question": "Hôm nay mình có cơ hội nghỉ theo nhịp phù hợp với bản thân không?",
+      "scale": "ease_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R04",
+        "R14"
+      ],
+      "action": "Nếu phù hợp, bạn có thể dành cho mình một khoảng dừng ngắn.",
+      "responseScaleId": "ease_5",
+      "researchSourceIds": [
+        "R04",
+        "R14"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Rất khó",
+          "neutralInterpretation": "Bạn chọn “Rất khó” cho trải nghiệm “Khoảng nghỉ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể dành cho mình một khoảng dừng ngắn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Khó",
+          "neutralInterpretation": "Bạn chọn “Khó” cho trải nghiệm “Khoảng nghỉ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể dành cho mình một khoảng dừng ngắn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Ở mức vừa",
+          "neutralInterpretation": "Bạn chọn “Ở mức vừa” cho trải nghiệm “Khoảng nghỉ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể dành cho mình một khoảng dừng ngắn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá dễ",
+          "neutralInterpretation": "Bạn chọn “Khá dễ” cho trải nghiệm “Khoảng nghỉ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể dành cho mình một khoảng dừng ngắn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất dễ",
+          "neutralInterpretation": "Bạn chọn “Rất dễ” cho trải nghiệm “Khoảng nghỉ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể dành cho mình một khoảng dừng ngắn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "domain": "self_kindness",
+      "title": "Cách nói với bản thân",
+      "question": "Hôm nay mình có thể nói với bản thân bằng sự dịu dàng không?",
+      "scale": "frequency_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R06",
+        "R09"
+      ],
+      "action": "Bạn có thể thử một câu nói tử tế mà mình muốn nghe.",
+      "responseScaleId": "frequency_5",
+      "researchSourceIds": [
+        "R06",
+        "R09"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không bao giờ",
+          "neutralInterpretation": "Bạn chọn “Không bao giờ” cho trải nghiệm “Cách nói với bản thân” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể thử một câu nói tử tế mà mình muốn nghe. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Hiếm khi",
+          "neutralInterpretation": "Bạn chọn “Hiếm khi” cho trải nghiệm “Cách nói với bản thân” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể thử một câu nói tử tế mà mình muốn nghe. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Thỉnh thoảng",
+          "neutralInterpretation": "Bạn chọn “Thỉnh thoảng” cho trải nghiệm “Cách nói với bản thân” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể thử một câu nói tử tế mà mình muốn nghe. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Khá thường xuyên” cho trải nghiệm “Cách nói với bản thân” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể thử một câu nói tử tế mà mình muốn nghe. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Rất thường xuyên” cho trải nghiệm “Cách nói với bản thân” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể thử một câu nói tử tế mà mình muốn nghe. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "domain": "meaningful_connection",
+      "title": "Kết nối có ý nghĩa",
+      "question": "Hôm nay mình có cảm nhận một kết nối khiến mình thấy được tôn trọng không?",
+      "scale": "frequency_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R05",
+        "R07"
+      ],
+      "action": "Bạn có thể lựa chọn liên hệ một người khiến mình thấy an toàn.",
+      "responseScaleId": "frequency_5",
+      "researchSourceIds": [
+        "R05",
+        "R07"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không bao giờ",
+          "neutralInterpretation": "Bạn chọn “Không bao giờ” cho trải nghiệm “Kết nối có ý nghĩa” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể lựa chọn liên hệ một người khiến mình thấy an toàn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Hiếm khi",
+          "neutralInterpretation": "Bạn chọn “Hiếm khi” cho trải nghiệm “Kết nối có ý nghĩa” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể lựa chọn liên hệ một người khiến mình thấy an toàn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Thỉnh thoảng",
+          "neutralInterpretation": "Bạn chọn “Thỉnh thoảng” cho trải nghiệm “Kết nối có ý nghĩa” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể lựa chọn liên hệ một người khiến mình thấy an toàn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Khá thường xuyên” cho trải nghiệm “Kết nối có ý nghĩa” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể lựa chọn liên hệ một người khiến mình thấy an toàn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Rất thường xuyên” cho trải nghiệm “Kết nối có ý nghĩa” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể lựa chọn liên hệ một người khiến mình thấy an toàn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "domain": "sleep_restoration",
+      "title": "Nghỉ ngơi sau khi ngủ",
+      "question": "Sau giấc ngủ gần nhất, mình cảm thấy được nghỉ ngơi ở mức nào?",
+      "scale": "intensity_5",
+      "period": "Giấc ngủ gần nhất",
+      "sources": [
+        "R04"
+      ],
+      "action": "Bạn có thể quan sát điều gì giúp mình nghỉ ngơi dễ chịu hơn.",
+      "responseScaleId": "intensity_5",
+      "researchSourceIds": [
+        "R04"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không có",
+          "neutralInterpretation": "Bạn chọn “Không có” cho trải nghiệm “Nghỉ ngơi sau khi ngủ” trong khung giấc ngủ gần nhất. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể quan sát điều gì giúp mình nghỉ ngơi dễ chịu hơn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Rất nhẹ",
+          "neutralInterpretation": "Bạn chọn “Rất nhẹ” cho trải nghiệm “Nghỉ ngơi sau khi ngủ” trong khung giấc ngủ gần nhất. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể quan sát điều gì giúp mình nghỉ ngơi dễ chịu hơn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Nhẹ",
+          "neutralInterpretation": "Bạn chọn “Nhẹ” cho trải nghiệm “Nghỉ ngơi sau khi ngủ” trong khung giấc ngủ gần nhất. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể quan sát điều gì giúp mình nghỉ ngơi dễ chịu hơn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Vừa",
+          "neutralInterpretation": "Bạn chọn “Vừa” cho trải nghiệm “Nghỉ ngơi sau khi ngủ” trong khung giấc ngủ gần nhất. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể quan sát điều gì giúp mình nghỉ ngơi dễ chịu hơn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rõ rệt",
+          "neutralInterpretation": "Bạn chọn “Rõ rệt” cho trải nghiệm “Nghỉ ngơi sau khi ngủ” trong khung giấc ngủ gần nhất. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể quan sát điều gì giúp mình nghỉ ngơi dễ chịu hơn. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "domain": "everyday_energy",
+      "title": "Năng lượng hôm nay",
+      "question": "Năng lượng của mình cho sinh hoạt hôm nay ở mức nào?",
+      "scale": "intensity_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R02",
+        "R14"
+      ],
+      "action": "Bạn có thể điều chỉnh nhịp hoạt động theo sức lực hiện có.",
+      "responseScaleId": "intensity_5",
+      "researchSourceIds": [
+        "R02",
+        "R14"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không có",
+          "neutralInterpretation": "Bạn chọn “Không có” cho trải nghiệm “Năng lượng hôm nay” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể điều chỉnh nhịp hoạt động theo sức lực hiện có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Rất nhẹ",
+          "neutralInterpretation": "Bạn chọn “Rất nhẹ” cho trải nghiệm “Năng lượng hôm nay” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể điều chỉnh nhịp hoạt động theo sức lực hiện có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Nhẹ",
+          "neutralInterpretation": "Bạn chọn “Nhẹ” cho trải nghiệm “Năng lượng hôm nay” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể điều chỉnh nhịp hoạt động theo sức lực hiện có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Vừa",
+          "neutralInterpretation": "Bạn chọn “Vừa” cho trải nghiệm “Năng lượng hôm nay” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể điều chỉnh nhịp hoạt động theo sức lực hiện có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rõ rệt",
+          "neutralInterpretation": "Bạn chọn “Rõ rệt” cho trải nghiệm “Năng lượng hôm nay” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể điều chỉnh nhịp hoạt động theo sức lực hiện có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "domain": "present_moment",
+      "title": "Quay về hiện tại",
+      "question": "Hôm nay mình có thể dừng lại để chú ý đến điều đang hiện diện quanh mình không?",
+      "scale": "frequency_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R09"
+      ],
+      "action": "Nếu muốn, hãy để ý một âm thanh, màu sắc hoặc cảm giác ở gần mình.",
+      "responseScaleId": "frequency_5",
+      "researchSourceIds": [
+        "R09"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Không bao giờ",
+          "neutralInterpretation": "Bạn chọn “Không bao giờ” cho trải nghiệm “Quay về hiện tại” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu muốn, hãy để ý một âm thanh, màu sắc hoặc cảm giác ở gần mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Hiếm khi",
+          "neutralInterpretation": "Bạn chọn “Hiếm khi” cho trải nghiệm “Quay về hiện tại” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu muốn, hãy để ý một âm thanh, màu sắc hoặc cảm giác ở gần mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Thỉnh thoảng",
+          "neutralInterpretation": "Bạn chọn “Thỉnh thoảng” cho trải nghiệm “Quay về hiện tại” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu muốn, hãy để ý một âm thanh, màu sắc hoặc cảm giác ở gần mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Khá thường xuyên” cho trải nghiệm “Quay về hiện tại” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu muốn, hãy để ý một âm thanh, màu sắc hoặc cảm giác ở gần mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất thường xuyên",
+          "neutralInterpretation": "Bạn chọn “Rất thường xuyên” cho trải nghiệm “Quay về hiện tại” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu muốn, hãy để ý một âm thanh, màu sắc hoặc cảm giác ở gần mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "domain": "personally_meaningful_activity",
+      "title": "Hoạt động mình chọn",
+      "question": "Hôm nay mình có dành chút thời gian cho một hoạt động do mình lựa chọn không?",
+      "scale": "action_3",
+      "period": "Hôm nay",
+      "sources": [
+        "R09",
+        "R10"
+      ],
+      "action": "Bạn có thể chọn một hoạt động nhỏ phù hợp với điều quan trọng với mình.",
+      "responseScaleId": "action_3",
+      "researchSourceIds": [
+        "R09",
+        "R10"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Chưa",
+          "neutralInterpretation": "Bạn chọn “Chưa” cho trải nghiệm “Hoạt động mình chọn” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn một hoạt động nhỏ phù hợp với điều quan trọng với mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Một phần",
+          "neutralInterpretation": "Bạn chọn “Một phần” cho trải nghiệm “Hoạt động mình chọn” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn một hoạt động nhỏ phù hợp với điều quan trọng với mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Có",
+          "neutralInterpretation": "Bạn chọn “Có” cho trải nghiệm “Hoạt động mình chọn” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn một hoạt động nhỏ phù hợp với điều quan trọng với mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "domain": "body_needs_hydration",
+      "title": "Nhu cầu cơ thể",
+      "question": "Hôm nay mình có thể lắng nghe nhu cầu cơ thể như uống nước hoặc nghỉ ngơi không?",
+      "scale": "action_3",
+      "period": "Hôm nay",
+      "sources": [
+        "R14"
+      ],
+      "action": "Bạn có thể chọn chăm sóc một nhu cầu cơ thể phù hợp với hoàn cảnh của mình.",
+      "responseScaleId": "action_3",
+      "researchSourceIds": [
+        "R14"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Chưa",
+          "neutralInterpretation": "Bạn chọn “Chưa” cho trải nghiệm “Nhu cầu cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn chăm sóc một nhu cầu cơ thể phù hợp với hoàn cảnh của mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Một phần",
+          "neutralInterpretation": "Bạn chọn “Một phần” cho trải nghiệm “Nhu cầu cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn chăm sóc một nhu cầu cơ thể phù hợp với hoàn cảnh của mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Có",
+          "neutralInterpretation": "Bạn chọn “Có” cho trải nghiệm “Nhu cầu cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn chăm sóc một nhu cầu cơ thể phù hợp với hoàn cảnh của mình. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "domain": "body_needs_nourishment",
+      "title": "Ăn uống và chăm sóc cơ thể",
+      "question": "Hôm nay mình có thể để ý đến nhu cầu ăn uống của cơ thể mà không tự phán xét không?",
+      "scale": "ease_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R14"
+      ],
+      "action": "Nếu phù hợp, bạn có thể chọn điều chỉnh nhỏ theo điều kiện sẵn có.",
+      "responseScaleId": "ease_5",
+      "researchSourceIds": [
+        "R14"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Rất khó",
+          "neutralInterpretation": "Bạn chọn “Rất khó” cho trải nghiệm “Ăn uống và chăm sóc cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể chọn điều chỉnh nhỏ theo điều kiện sẵn có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Khó",
+          "neutralInterpretation": "Bạn chọn “Khó” cho trải nghiệm “Ăn uống và chăm sóc cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể chọn điều chỉnh nhỏ theo điều kiện sẵn có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Ở mức vừa",
+          "neutralInterpretation": "Bạn chọn “Ở mức vừa” cho trải nghiệm “Ăn uống và chăm sóc cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể chọn điều chỉnh nhỏ theo điều kiện sẵn có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá dễ",
+          "neutralInterpretation": "Bạn chọn “Khá dễ” cho trải nghiệm “Ăn uống và chăm sóc cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể chọn điều chỉnh nhỏ theo điều kiện sẵn có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất dễ",
+          "neutralInterpretation": "Bạn chọn “Rất dễ” cho trải nghiệm “Ăn uống và chăm sóc cơ thể” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Nếu phù hợp, bạn có thể chọn điều chỉnh nhỏ theo điều kiện sẵn có. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "domain": "chosen_movement",
+      "title": "Vận động phù hợp",
+      "question": "Hôm nay mình có cơ hội vận động theo cách phù hợp với cơ thể và hoàn cảnh không?",
+      "scale": "action_3",
+      "period": "Hôm nay",
+      "sources": [
+        "R14"
+      ],
+      "action": "Bạn có thể chọn nghỉ, vận động nhẹ hoặc không thực hiện gì thêm; cả ba đều được.",
+      "responseScaleId": "action_3",
+      "researchSourceIds": [
+        "R14"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Chưa",
+          "neutralInterpretation": "Bạn chọn “Chưa” cho trải nghiệm “Vận động phù hợp” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn nghỉ, vận động nhẹ hoặc không thực hiện gì thêm; cả ba đều được. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Một phần",
+          "neutralInterpretation": "Bạn chọn “Một phần” cho trải nghiệm “Vận động phù hợp” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn nghỉ, vận động nhẹ hoặc không thực hiện gì thêm; cả ba đều được. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Có",
+          "neutralInterpretation": "Bạn chọn “Có” cho trải nghiệm “Vận động phù hợp” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể chọn nghỉ, vận động nhẹ hoặc không thực hiện gì thêm; cả ba đều được. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "domain": "support_availability",
+      "title": "Khả năng tìm hỗ trợ",
+      "question": "Nếu cần, hôm nay mình có biết một người hoặc dịch vụ phù hợp để tìm đến không?",
+      "scale": "support_5",
+      "period": "Hôm nay",
+      "sources": [
+        "R07",
+        "R14"
+      ],
+      "action": "Bạn có thể cân nhắc một lựa chọn hỗ trợ an toàn, không cần quyết định ngay.",
+      "responseScaleId": "support_5",
+      "researchSourceIds": [
+        "R07",
+        "R14"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "verificationStatus": "planned_not_activated",
+      "scoreable": false,
+      "skip": {
+        "allowed": true,
+        "value": null,
+        "countsAsResponse": false,
+        "affectsReward": false
+      },
+      "levels": [
+        {
+          "value": 0,
+          "label": "Chưa có",
+          "neutralInterpretation": "Bạn chọn “Chưa có” cho trải nghiệm “Khả năng tìm hỗ trợ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể cân nhắc một lựa chọn hỗ trợ an toàn, không cần quyết định ngay. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 1,
+          "label": "Khó tìm",
+          "neutralInterpretation": "Bạn chọn “Khó tìm” cho trải nghiệm “Khả năng tìm hỗ trợ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể cân nhắc một lựa chọn hỗ trợ an toàn, không cần quyết định ngay. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 2,
+          "label": "Có thể tìm",
+          "neutralInterpretation": "Bạn chọn “Có thể tìm” cho trải nghiệm “Khả năng tìm hỗ trợ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể cân nhắc một lựa chọn hỗ trợ an toàn, không cần quyết định ngay. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 3,
+          "label": "Khá sẵn có",
+          "neutralInterpretation": "Bạn chọn “Khá sẵn có” cho trải nghiệm “Khả năng tìm hỗ trợ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể cân nhắc một lựa chọn hỗ trợ an toàn, không cần quyết định ngay. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        },
+        {
+          "value": 4,
+          "label": "Rất sẵn có",
+          "neutralInterpretation": "Bạn chọn “Rất sẵn có” cho trải nghiệm “Khả năng tìm hỗ trợ” trong khung hôm nay. Câu trả lời này chỉ ghi nhận tự cảm nhận hôm nay.",
+          "supportiveResponse": "Cảm ơn bạn đã dành chút thời gian để lắng nghe mình. Bạn có thể cân nhắc một lựa chọn hỗ trợ an toàn, không cần quyết định ngay. Bạn có thể bỏ qua hoặc dừng bất cứ lúc nào; lựa chọn này không ảnh hưởng đến hoa hay phần thưởng."
+        }
+      ]
+    }
+  ],
+  "limitations": "Đây là bộ câu hỏi dự kiến cho STEP 05, chưa được nối vào giao diện hoặc sử dụng để điều khiển tiến trình, điểm, phần thưởng hay hoa. Nguồn EMA và hướng dẫn phổ thông chỉ là nền tảng thiết kế sơ bộ; chưa phải giao thức nghiên cứu hoặc tư vấn y khoa."
+}

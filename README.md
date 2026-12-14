@@ -83,13 +83,13 @@ Backend không sử dụng database và không lưu tiến trình người chơi
 
 ## Knowledge base V2
 
-`knowledge-base/v2/` là nguồn chuẩn cho 10 câu hỏi tự suy ngẫm, thang trả lời năm mức, 50 ánh xạ hoa và 50 thông điệp. Nội dung không phải công cụ lâm sàng; không tính điểm, chẩn đoán hoặc phân loại người chơi. Tệp runtime chỉ chứa dữ liệu cần cho gameplay; `research-metadata.json`, nguồn nghiên cứu và bằng chứng hoa được ghép vào bộ dữ liệu nghiên cứu đầy đủ khi kiểm định. Xem [phương pháp](docs/research/RESEARCH_METHODOLOGY.md), [căn cứ câu hỏi](docs/research/QUESTIONNAIRE_EVIDENCE.md), [ánh xạ hoa](docs/research/FLOWER_MAPPING_EVIDENCE.md) và [giới hạn](docs/research/LIMITATIONS.md).
+`knowledge-base/v2/` là nguồn chuẩn cho 10 câu hỏi tự suy ngẫm, thang trả lời năm mức, 50 ánh xạ hoa và 50 thông điệp. Nội dung không phải công cụ lâm sàng; không tính điểm, chẩn đoán hoặc phân loại người chơi. Tệp runtime chỉ chứa dữ liệu cần cho gameplay; `research-metadata.json`, nguồn nghiên cứu và bằng chứng hoa được ghép vào bộ dữ liệu nghiên cứu đầy đủ khi kiểm định. Xem [khung nghiên cứu](docs/research/RESEARCH_FRAMEWORK.md), [căn cứ câu hỏi](docs/research/QUESTIONNAIRE_EVIDENCE.md), [ánh xạ hoa](docs/research/FLOWER_MAPPING_EVIDENCE.md) và [giới hạn](docs/research/LIMITATIONS.md).
 
 Xem thêm [thiết kế thuật toán STEP 03](docs/step03/IMPLEMENTATION.md), [API và migration](docs/step03/API_AND_STORAGE.md), [benchmark](docs/step03/BENCHMARK.md) và [báo cáo kiểm thử](docs/testing/REGRESSION_TEST_REPORT.md).
 
 ## Deploy và nộp HW4
 
-Xem [hướng dẫn deploy từng bước](docs/DEPLOYMENT.md). HW4 yêu cầu API Hello World dùng Node.js + Express được deploy trên Render; frontend Vercel là bước riêng để đưa game lên online.
+HW4 yêu cầu triển khai API Hello World dùng Node.js và Express trên Render. Tạo dịch vụ từ `render.yaml`, sau đó kiểm tra `/api/health` và `/api/hello` trên URL public của backend. Khi triển khai frontend lên Vercel, đặt `VITE_API_URL` thành URL backend và thêm origin frontend vào `FRONTEND_ORIGINS` trên Render.
 
 Khi đưa lên GitHub, dùng **nội dung bên trong `Game - My Bouquet`** làm gốc repository: phải thấy ngay `backend/`, `frontend/` và `render.yaml`.
 
@@ -97,14 +97,16 @@ Build frontend yêu cầu `VITE_API_URL` là URL gốc backend, ví dụ `https:
 
 ## Chạy trên máy
 
-Yêu cầu Node.js 22 trở lên.
+Yêu cầu Node.js 22 trở lên. Chạy backend và frontend ở hai terminal riêng, cùng bắt đầu từ thư mục gốc repository.
 
 ```bash
 cd backend
 npm ci
 npm start
+```
 
-cd ../frontend
+```bash
+cd frontend
 npm ci
 npm run dev
 ```

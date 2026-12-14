@@ -16,23 +16,48 @@ import {
   validateAnswerMap,
   validateAnswer,
   validateKnowledgeBase,
+  validateDailyCare,
 } from '../index.js';
 import {runtimeKnowledgeBase} from '../runtime.js';
 
-test('Version 2 contains the complete and internally valid research dataset', () => {
+test('Version 2.2 contains the complete and internally valid research dataset', () => {
   assert.deepEqual(validateKnowledgeBase(knowledgeBase), []);
+  assert.equal(knowledgeBase.manifest.version, '2.2.0');
+  assert.equal(knowledgeBase.manifest.contentVersion, '3.2.0');
   assert.equal(knowledgeBase.manifest.questionCount, 10);
   assert.equal(knowledgeBase.manifest.flowerCount, 50);
   assert.equal(knowledgeBase.manifest.messageCount, 50);
+  assert.equal(knowledgeBase.responseInterpretations.length, 50);
+  assert.equal(knowledgeBase.supportiveStrategies.length, 10);
+  assert.equal(knowledgeBase.flowerVisualSpecifications.length, 50);
+  assert.equal(knowledgeBase.graphicsProductionManifest.entries.length, 50);
+  assert.equal(knowledgeBase.flowerVisualSpecifications.filter(item => item.graphicsReady).length, 30);
+  assert.equal(knowledgeBase.flowerEvidence.filter(item => item.type === 'documented_symbolism').length, 16);
+  assert.equal(knowledgeBase.flowerEvidence.filter(item => item.type === 'botanical_metaphor').length, 1);
+  assert.equal(knowledgeBase.flowerEvidence.filter(item => item.type === 'project_interpretation').length, 33);
   assert.equal(knowledgeBase.flowerEvidence.length, 50);
   assert.equal(knowledgeBase.narrativeGroups.length, 5);
   assert.equal(new Set(knowledgeBase.messages.map(message => message.text)).size, 50);
+  assert.equal(new Set(knowledgeBase.responseInterpretations.map(item => item.neutralInterpretation)).size, 50);
+  assert.ok(knowledgeBase.messages.every(message =>
+    message.messageReviewStatus === 'manually_reviewed' && message.supportiveStrategyIds.length > 0));
+  assert.deepEqual(
+    Array.from({length: 14}, (_, index) => `R${String(index + 1).padStart(2, '0')}`)
+      .filter(id => !knowledgeBase.researchSources.some(source => source.id === id)),
+    [],
+  );
+  assert.ok(knowledgeBase.researchSources.some(source => source.verificationStatus === 'pending_verification'));
+  assert.equal(knowledgeBase.releaseManifest.botanicalReadiness.readyForStep04, false);
+  assert.equal(knowledgeBase.releaseManifest.botanicalReadiness.visualVerificationPendingFlowerIds.length, 20);
   const honeysuckleEvidence = knowledgeBase.flowerEvidence.find(item => item.flowerId === 'F048');
   assert.equal(honeysuckleEvidence.sourceId, 'F02');
   assert.equal(honeysuckleEvidence.supportedConcept, 'Fidelity');
   const lotusEvidence = knowledgeBase.flowerEvidence.find(item => item.flowerId === 'F005');
   assert.equal(lotusEvidence.type, 'botanical_metaphor');
   assert.equal(lotusEvidence.sourceId, 'B01');
+  assert.equal(knowledgeBase.flowers.find(item => item.id === 'F001').vietnameseName, 'Cúc Bellis trắng');
+  assert.equal(knowledgeBase.flowers.find(item => item.id === 'F013').botanicalName, 'Crocus tommasinianus');
+  assert.equal(knowledgeBase.flowers.find(item => item.id === 'F045').botanicalName, "Hyacinthus orientalis 'Woodstock'");
 });
 
 test('Runtime data omits research-only source references and rationales', () => {
@@ -42,8 +67,40 @@ test('Runtime data omits research-only source references and rationales', () => 
   assert.equal('evidenceIds' in runtimeKnowledgeBase.flowers[0], false);
   assert.equal('contentType' in runtimeKnowledgeBase.messages[0], false);
   assert.equal('purpose' in runtimeKnowledgeBase.narrativeGroups[0], false);
+  assert.equal('responseInterpretations' in runtimeKnowledgeBase, false);
+  assert.equal('researchSources' in runtimeKnowledgeBase, false);
+  assert.equal('flowerVisualSpecifications' in runtimeKnowledgeBase, false);
+  assert.equal('graphicsProductionManifest' in runtimeKnowledgeBase, false);
   assert.equal('researchSourceIds' in knowledgeBase.questions[0], true);
   assert.equal('mappingRationale' in knowledgeBase.flowers[0], true);
+});
+
+test('Question wording and interpretation preserve frequency and polarity distinctions', () => {
+  const frequencyQualifiers = /\b(?:đôi lúc|đôi khi|thỉnh thoảng|thường xuyên)\b/i;
+  assert.ok(knowledgeBase.questions.every(question => !frequencyQualifiers.test(question.text)));
+  assert.match(knowledgeBase.questions.find(question => question.id === 'Q05').text, /kết nối có ý nghĩa/);
+  assert.match(knowledgeBase.questions.find(question => question.id === 'Q07').text, /mọi việc chưa diễn ra như mong muốn/);
+  assert.match(knowledgeBase.questions.find(question => question.id === 'Q08').text, /hoạt động thư giãn mà mình lựa chọn/);
+
+  const difficultReport = knowledgeBase.responseInterpretations.find(item => item.questionId === 'Q01' && item.answerValue === 4);
+  const lowPositiveExperience = knowledgeBase.responseInterpretations.find(item => item.questionId === 'Q09' && item.answerValue === 0);
+  assert.equal(difficultReport.polarity, 'NEGATIVE');
+  assert.match(difficultReport.interpretationLimitations, /không xác định nguyên nhân/);
+  assert.equal(lowPositiveExperience.polarity, 'POSITIVE');
+  assert.match(lowPositiveExperience.interpretationLimitations, /không chứng minh có rối loạn/);
+  assert.ok(knowledgeBase.responseInterpretations.every(item =>
+    item.supportiveStrategyIds.length > 0 && !('score' in item)));
+});
+
+test('Planned daily care is independently valid, skippable, and not part of runtime', () => {
+  assert.deepEqual(validateDailyCare(knowledgeBase.dailyCare, knowledgeBase.researchSources), []);
+  assert.equal(knowledgeBase.dailyCare.questions.length, 12);
+  assert.equal(new Set(knowledgeBase.dailyCare.questions.map(item => item.responseScaleId)).size, 5);
+  assert.ok(knowledgeBase.dailyCare.questions.every(item =>
+    item.skip.allowed && item.skip.value === null && item.levels.every(level => level.supportiveResponse)));
+  assert.equal('dailyCare' in runtimeKnowledgeBase, false);
+  assert.equal(knowledgeBase.gameDesignEvidence.businessRules.length, 12);
+  assert.ok(knowledgeBase.researchTraceability.entries.length >= 100);
 });
 
 test('Every question and response level has one matching flower and message', () => {
@@ -64,6 +121,7 @@ test('Every question and response level has one matching flower and message', ()
 });
 
 test('Bouquet resolution preserves question order and rejects incomplete or invalid answers', () => {
+  assert.throws(() => encodeBouquetId(Array(10)), {code: 'INVALID_ANSWER_VALUE'});
   const answers = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4];
   assert.deepEqual(
     resolveBouquet(answers).map(flower => flower.id),
@@ -104,7 +162,7 @@ test('Base-five identities cover the full range and preserve leading zeros', () 
     numericId: 1,
     combinationKey: '0000000000',
     bouquetKey: 'v2-0000000000',
-    knowledgeBaseVersion: '2.0.0',
+    knowledgeBaseVersion: '2.2.0',
   });
   assert.throws(() => decodeBouquetId(0), RangeError);
   assert.throws(() => decodeBouquetId(9765626), RangeError);

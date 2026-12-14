@@ -7,6 +7,14 @@ import narrativeGroups from './v2/narrative-groups.json' with {type: 'json'};
 import researchMetadata from './v2/research-metadata.json' with {type: 'json'};
 import researchSources from './v2/research-sources.json' with {type: 'json'};
 import flowerEvidence from './v2/flower-evidence.json' with {type: 'json'};
+import responseInterpretations from './v2/response-interpretations.json' with {type: 'json'};
+import supportiveStrategies from './v2/supportive-strategies.json' with {type: 'json'};
+import flowerVisualSpecifications from './v2/flower-visual-specifications.json' with {type: 'json'};
+import graphicsProductionManifest from './v2/graphics-production-manifest.json' with {type: 'json'};
+import dailyCare from './v2/daily-care.json' with {type: 'json'};
+import gameDesignEvidence from './v2/game-design-evidence.json' with {type: 'json'};
+import researchTraceability from './v2/research-traceability.json' with {type: 'json'};
+import releaseManifest from './v2/release-manifest.json' with {type: 'json'};
 
 const enrich = (records, collection) => records.map(record => ({
   ...record,
@@ -32,6 +40,14 @@ export const knowledgeBase = deepFreeze({
   narrativeGroups: researchedNarrativeGroups,
   researchSources,
   flowerEvidence,
+  responseInterpretations,
+  supportiveStrategies,
+  flowerVisualSpecifications,
+  graphicsProductionManifest,
+  dailyCare,
+  gameDesignEvidence,
+  researchTraceability,
+  releaseManifest,
 });
 
 export {
@@ -42,9 +58,21 @@ export {
   researchedMessages as messages,
   researchSources,
   flowerEvidence,
+  responseInterpretations,
+  supportiveStrategies,
+  flowerVisualSpecifications,
+  graphicsProductionManifest,
+  dailyCare,
+  gameDesignEvidence,
+  researchTraceability,
+  releaseManifest,
   researchedNarrativeGroups as narrativeGroups,
 };
-export {validateKnowledgeBase, assertValidKnowledgeBase} from './utils/validateKnowledgeBase.js';
+export {
+  validateKnowledgeBase,
+  assertValidKnowledgeBase,
+  validateDailyCare,
+} from './utils/validateKnowledgeBase.js';
 export {
   getQuestionById,
   getFlowerById,

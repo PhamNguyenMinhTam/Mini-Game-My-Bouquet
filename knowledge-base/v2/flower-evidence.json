@@ -6,7 +6,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự giản dị và những ngày nhẹ nhàng",
     "mappingRationale": "Chủ đề “Sự giản dị và những ngày nhẹ nhàng” là liên tưởng sáng tác của My Bouquet cho Q01 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E002",
@@ -15,7 +17,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Một khoảng lặng",
     "mappingRationale": "Chủ đề “Một khoảng lặng” là liên tưởng sáng tác của My Bouquet cho Q01 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E003",
@@ -24,7 +28,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Được nghỉ ngơi",
     "mappingRationale": "Chủ đề “Được nghỉ ngơi” là liên tưởng sáng tác của My Bouquet cho Q01 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E004",
@@ -33,7 +39,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Take care of yourself for me",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Pink Azalea là \"Take care of yourself for me\". Chủ đề \"Chăm sóc chính mình\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E005",
@@ -42,7 +50,9 @@
     "type": "botanical_metaphor",
     "supportedConcept": "Thân rễ bám trong bùn và hoa vươn trên mặt nước",
     "mappingRationale": "B01 mô tả sen là cây thủy sinh nước nông, thân rễ trong bùn và hoa vươn trên mặt nước; dự án dùng đặc điểm này làm ẩn dụ, không phải tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "botanical_reference",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E006",
@@ -51,7 +61,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự tĩnh lặng",
     "mappingRationale": "Chủ đề “Sự tĩnh lặng” là liên tưởng sáng tác của My Bouquet cho Q02 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E007",
@@ -60,7 +72,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự thư thái",
     "mappingRationale": "Chủ đề “Sự thư thái” là liên tưởng sáng tác của My Bouquet cho Q02 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E008",
@@ -69,7 +83,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Tìm lại sự cân bằng",
     "mappingRationale": "Chủ đề “Tìm lại sự cân bằng” là liên tưởng sáng tác của My Bouquet cho Q02 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E009",
@@ -78,7 +94,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Friendship; faith; hope",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Purple Iris là \"Friendship; faith; hope\". Chủ đề \"Hy vọng và niềm tin\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E010",
@@ -87,7 +105,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Consolation",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của White Poppy là \"Consolation\". Chủ đề \"Sự an ủi\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E011",
@@ -96,7 +116,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Ánh sáng và sức sống",
     "mappingRationale": "Chủ đề “Ánh sáng và sức sống” là liên tưởng sáng tác của My Bouquet cho Q03 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E012",
@@ -105,7 +127,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Một khởi đầu tươi mới",
     "mappingRationale": "Chủ đề “Một khởi đầu tươi mới” là liên tưởng sáng tác của My Bouquet cho Q03 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E013",
@@ -114,7 +138,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Niềm vui nhỏ và sức sống",
     "mappingRationale": "Chủ đề “Niềm vui nhỏ và sức sống” là liên tưởng sáng tác của My Bouquet cho Q03 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E014",
@@ -123,7 +149,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Protection; wishes will come true",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của White Heather là \"Protection; wishes will come true\". Chủ đề \"Sự che chở\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E015",
@@ -132,7 +160,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Phẩm giá và sự trân trọng",
     "mappingRationale": "Chủ đề “Phẩm giá và sự trân trọng” là liên tưởng sáng tác của My Bouquet cho Q03 ở mức trả lời 4; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E016",
@@ -141,7 +171,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Một khoảng nghỉ được chờ đợi",
     "mappingRationale": "Chủ đề “Một khoảng nghỉ được chờ đợi” là liên tưởng sáng tác của My Bouquet cho Q04 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E017",
@@ -150,7 +182,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Cảm giác dễ chịu",
     "mappingRationale": "Chủ đề “Cảm giác dễ chịu” là liên tưởng sáng tác của My Bouquet cho Q04 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E018",
@@ -159,7 +193,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự dịu dàng",
     "mappingRationale": "Chủ đề “Sự dịu dàng” là liên tưởng sáng tác của My Bouquet cho Q04 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E019",
@@ -168,7 +204,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Trân trọng sự bình yên",
     "mappingRationale": "Chủ đề “Trân trọng sự bình yên” là liên tưởng sáng tác của My Bouquet cho Q04 ở mức trả lời 3; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E020",
@@ -177,7 +215,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Return to happiness",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Lily of the Valley là \"Return to happiness\". Chủ đề \"Niềm vui trở lại\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E021",
@@ -186,7 +226,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Perfect happiness; please believe me",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Pink Rose là \"Perfect happiness; please believe me\". Chủ đề \"Hạnh phúc trong kết nối\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E022",
@@ -195,7 +237,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Trân trọng những khoảnh khắc bên nhau",
     "mappingRationale": "Chủ đề “Trân trọng những khoảnh khắc bên nhau” là liên tưởng sáng tác của My Bouquet cho Q05 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E023",
@@ -204,7 +248,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "I'll never forget you",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Pink Carnation là \"I'll never forget you\". Chủ đề \"Được nhớ đến và quan tâm\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E024",
@@ -213,7 +259,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "True love; memories",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Forget-me-not là \"True love; memories\". Chủ đề \"Sự ghi nhớ và gắn bó\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E025",
@@ -222,7 +270,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Những sợi dây tình cảm",
     "mappingRationale": "Chủ đề “Những sợi dây tình cảm” là liên tưởng sáng tác của My Bouquet cho Q05 ở mức trả lời 4; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E026",
@@ -231,7 +281,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự lạc quan",
     "mappingRationale": "Chủ đề “Sự lạc quan” là liên tưởng sáng tác của My Bouquet cho Q06 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E027",
@@ -240,7 +292,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Anticipation",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Forsythia là \"Anticipation\". Chủ đề \"Chờ đón những điều mới\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E028",
@@ -249,7 +303,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Khả năng thích nghi",
     "mappingRationale": "Chủ đề “Khả năng thích nghi” là liên tưởng sáng tác của My Bouquet cho Q06 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E029",
@@ -258,7 +314,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Friendship; faith; hope",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Blue Iris là \"Friendship; faith; hope\". Chủ đề \"Niềm tin trong sự không chắc chắn\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E030",
@@ -267,7 +325,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Thay đổi và sức sống",
     "mappingRationale": "Chủ đề “Thay đổi và sức sống” là liên tưởng sáng tác của My Bouquet cho Q06 ở mức trả lời 4; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E031",
@@ -276,7 +336,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự trân trọng",
     "mappingRationale": "Chủ đề “Sự trân trọng” là liên tưởng sáng tác của My Bouquet cho Q07 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E032",
@@ -285,7 +347,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Vẻ đẹp và sự đáng quý",
     "mappingRationale": "Chủ đề “Vẻ đẹp và sự đáng quý” là liên tưởng sáng tác của My Bouquet cho Q07 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E033",
@@ -294,7 +358,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Nuôi dưỡng một cuộc sống dịu dàng",
     "mappingRationale": "Chủ đề “Nuôi dưỡng một cuộc sống dịu dàng” là liên tưởng sáng tác của My Bouquet cho Q07 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E034",
@@ -303,7 +369,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Beauty",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của White Calla Lily là \"Beauty\". Chủ đề \"Vẻ đẹp của sự chấp nhận\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E035",
@@ -312,7 +380,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự trân trọng bản thân",
     "mappingRationale": "Chủ đề “Sự trân trọng bản thân” là liên tưởng sáng tác của My Bouquet cho Q07 ở mức trả lời 4; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E036",
@@ -321,7 +391,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Trân trọng thời gian dành cho mình",
     "mappingRationale": "Chủ đề “Trân trọng thời gian dành cho mình” là liên tưởng sáng tác của My Bouquet cho Q08 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E037",
@@ -330,7 +402,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Những điều nhỏ bé",
     "mappingRationale": "Chủ đề “Những điều nhỏ bé” là liên tưởng sáng tác của My Bouquet cho Q08 ở mức trả lời 1; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E038",
@@ -339,7 +413,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Quan sát và điều chỉnh nhịp sống",
     "mappingRationale": "Chủ đề “Quan sát và điều chỉnh nhịp sống” là liên tưởng sáng tác của My Bouquet cho Q08 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E039",
@@ -348,7 +424,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Những khoảng thời gian được tự do",
     "mappingRationale": "Chủ đề “Những khoảng thời gian được tự do” là liên tưởng sáng tác của My Bouquet cho Q08 ở mức trả lời 3; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E040",
@@ -357,7 +435,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Một cuộc sống phong phú",
     "mappingRationale": "Chủ đề “Một cuộc sống phong phú” là liên tưởng sáng tác của My Bouquet cho Q08 ở mức trả lời 4; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E041",
@@ -366,7 +446,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Một niềm vui đang được chờ đợi",
     "mappingRationale": "Chủ đề “Một niềm vui đang được chờ đợi” là liên tưởng sáng tác của My Bouquet cho Q09 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E042",
@@ -375,7 +457,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Always cheerful",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Coreopsis là \"Always cheerful\". Chủ đề \"Một tia sáng nhỏ\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E043",
@@ -384,7 +468,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Những điều tốt đẹp giản dị",
     "mappingRationale": "Chủ đề “Những điều tốt đẹp giản dị” là liên tưởng sáng tác của My Bouquet cho Q09 ở mức trả lời 2; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E044",
@@ -393,7 +479,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự sinh động",
     "mappingRationale": "Chủ đề “Sự sinh động” là liên tưởng sáng tác của My Bouquet cho Q09 ở mức trả lời 3; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E045",
@@ -402,7 +490,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Niềm vui và sự vui tươi",
     "mappingRationale": "Chủ đề “Niềm vui và sự vui tươi” là liên tưởng sáng tác của My Bouquet cho Q09 ở mức trả lời 4; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E046",
@@ -411,7 +501,9 @@
     "type": "project_interpretation",
     "supportedConcept": "Sự hiện diện và đồng hành",
     "mappingRationale": "Chủ đề “Sự hiện diện và đồng hành” là liên tưởng sáng tác của My Bouquet cho Q10 ở mức trả lời 0; không được trình bày như ý nghĩa phổ quát hay tác động tâm lý của loài hoa.",
-    "verificationStatus": "not_applicable"
+    "verificationStatus": "not_applicable",
+    "evidenceClassification": "project_interpretation",
+    "verificationDate": null
   },
   {
     "id": "E047",
@@ -420,7 +512,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Thank you for understanding",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Blue Hydrangea là \"Thank you for understanding\". Chủ đề \"Sự thấu hiểu\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E048",
@@ -429,7 +523,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Fidelity",
     "mappingRationale": "Nguồn F02 liệt kê liên hệ biểu tượng của Honeysuckle là \"Fidelity\". Chủ đề \"Nuôi dưỡng kết nối\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E049",
@@ -438,7 +534,9 @@
     "type": "documented_symbolism",
     "supportedConcept": "Constancy",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Blue Hyacinth là \"Constancy\". Chủ đề \"Sự bền vững trong kết nối\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   },
   {
     "id": "E050",
@@ -447,6 +545,8 @@
     "type": "documented_symbolism",
     "supportedConcept": "Love; I love you",
     "mappingRationale": "Nguồn F01 liệt kê liên hệ biểu tượng của Red Rose là \"Love; I love you\". Chủ đề \"Tình yêu và sự quan tâm\" là cách vận dụng biên tập của dự án, không phải bằng chứng về tác động tâm lý.",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "evidenceClassification": "historical_symbolism",
+    "verificationDate": "2026-12-14"
   }
 ]

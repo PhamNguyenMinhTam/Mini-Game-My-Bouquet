@@ -46,7 +46,7 @@ test('V2 API serves player-facing data and composes validated personalized resul
   try {
     const questionsResponse = await fetch(`${base}/api/v2/questions`);
     const questionsPayload = await questionsResponse.json();
-    assert.equal(questionsPayload.knowledgeBaseVersion, '2.0.0');
+    assert.equal(questionsPayload.knowledgeBaseVersion, '2.2.0');
     assert.equal(questionsPayload.questions.length, 10);
     assert.equal(questionsPayload.responseScale.levels.length, 5);
     assert.equal('researchSourceIds' in questionsPayload.questions[0], false);
@@ -63,7 +63,7 @@ test('V2 API serves player-facing data and composes validated personalized resul
     const response = await fetch(`${base}/api/v2/bouquets/compose`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', Origin: 'https://bouquet.example'},
-      body: JSON.stringify({knowledgeBaseVersion: '2.0.0', answers}),
+      body: JSON.stringify({knowledgeBaseVersion: '2.2.0', answers}),
     });
     const result = await response.json();
     assert.equal(response.status, 200);
@@ -85,7 +85,7 @@ test('V2 API serves player-facing data and composes validated personalized resul
     const missingAnswer = await fetch(`${base}/api/v2/bouquets/compose`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({knowledgeBaseVersion: '2.0.0', answers: answers.slice(1)}),
+      body: JSON.stringify({knowledgeBaseVersion: '2.2.0', answers: answers.slice(1)}),
     });
     assert.equal(missingAnswer.status, 400);
 
@@ -99,7 +99,7 @@ test('V2 API serves player-facing data and composes validated personalized resul
     const oversized = await fetch(`${base}/api/v2/bouquets/compose`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({knowledgeBaseVersion: '2.0.0', answers, extra: 'x'.repeat(5000)}),
+      body: JSON.stringify({knowledgeBaseVersion: '2.2.0', answers, extra: 'x'.repeat(5000)}),
     });
     assert.equal(oversized.status, 413);
     assert.equal((await oversized.json()).error.code, 'REQUEST_TOO_LARGE');

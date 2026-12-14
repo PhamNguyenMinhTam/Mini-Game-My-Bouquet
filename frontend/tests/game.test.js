@@ -16,7 +16,8 @@ import {
   localDay,
 } from '../src/game-data.js';
 import {sprites} from '../src/graphics/sprites/flowerSprites.js';
-import {readSave, writeSave} from '../src/storage/gameStorage.js';
+import {readSave, writeSave, deleteSavedData, hasPersistableData} from '../src/storage/gameStorage.js';
+import {createDefaultSave, STORAGE_KEY} from '../src/storage/saveSchema.js';
 
 test('Knowledge Base V2 drives ten questionnaire questions and fifty unique flowers', () => {
   assert.equal(questions.length, 10);
@@ -118,7 +119,52 @@ test('V3 saves validate answer-zero, completed results, and stable flower identi
   assert.equal(normalized.questionnaire.currentQuestionIndex, 9);
   assert.deepEqual(normalized.flowerJournal.unlockedFlowerIds, ['F001', 'F006']);
   assert.deepEqual(normalized.flowerJournal.legacyUnlockedIds, [1, 24]);
+  assert.equal(normalizeSave({...createDefaultSave(), knowledgeBaseVersion: '2.2.0'}).knowledgeBaseVersion, '2.2.0');
   assert.equal(normalizeSave({version: 4}).version, 3);
+});
+
+test('Existing 2.0.0 bouquets and cached letters remain readable after content versioning', () => {
+  const answers = Array(10).fill(0);
+  const cachedLetter = {
+    bouquetId: 1,
+    combinationKey: '0000000000',
+    knowledgeBaseVersion: '2.0.0',
+    compositionVersion: '2.0.0',
+    letter: {paragraphs: Array(5).fill('Nội dung thư cũ.'), fullText: 'Thư cũ.'},
+  };
+  const migrated = normalizeSave({
+    version: 3,
+    knowledgeBaseVersion: '2.0.0',
+    activeBouquet: {
+      bouquetId: 1,
+      combinationKey: '0000000000',
+      bouquetKey: 'v2-0000000000',
+      knowledgeBaseVersion: '2.0.0',
+      compositionVersion: '2.0.0',
+      answers,
+      flowerIds: flowerIds(answers).map(index => v2Flowers[index].id),
+      letter: cachedLetter,
+    },
+  });
+  assert.equal(migrated.activeBouquet.knowledgeBaseVersion, '2.0.0');
+  assert.equal(migrated.activeBouquet.letter.compositionVersion, '2.0.0');
+  assert.equal(migrated.activeBouquet.letter.letter.fullText, 'Thư cũ.');
+});
+
+test('An empty questionnaire resumes, and a damaged answer does not hide valid answers', () => {
+  const save = createDefaultSave();
+  save.questionnaire.status = 'in_progress';
+  assert.equal(normalizeSave(save).questionnaire.status, 'in_progress');
+
+  save.questionnaire.status = 'completed';
+  save.questionnaire.answers.Q01 = 0;
+  save.questionnaire.answers.Q02 = 'invalid';
+  save.questionnaire.answers.Q03 = 2;
+  const restored = normalizeSave(save).questionnaire;
+  assert.equal(restored.status, 'in_progress');
+  assert.equal(restored.answers.Q01, 0);
+  assert.equal(restored.answers.Q02, null);
+  assert.equal(restored.answers.Q03, 2);
 });
 
 test('Daily-care dates use the local calendar', () => {
@@ -132,17 +178,36 @@ test('Deployment-local legacy flower data remains byte-identical', () => {
 });
 
 test('Storage retains corrupted data, safely normalizes, and reports write failures', () => {
-  const entries = new Map([['my-bouquet-excel-v2', '{malformed']]);
+  const entries = new Map([[STORAGE_KEY, '{malformed']]);
   const storage = {
     getItem: key => entries.get(key) ?? null,
     setItem: (key, value) => entries.set(key, value),
     removeItem: key => entries.delete(key),
   };
   assert.equal(readSave(storage).version, 3);
-  assert.equal(entries.get('my-bouquet-excel-v2'), '{malformed');
+  assert.equal(entries.get(STORAGE_KEY), '{malformed');
   const save = normalizeSave({version: 2, answers: [0, 1, 2], sound: false});
   assert.equal(writeSave(save, storage), true);
-  assert.equal(JSON.parse(entries.get('my-bouquet-excel-v2')).legacyQuestionnaire.status, 'in_progress');
+  assert.equal(JSON.parse(entries.get(STORAGE_KEY)).legacyQuestionnaire.status, 'in_progress');
   const failedStorage = {getItem: () => null, setItem: () => {throw new Error('quota');}};
   assert.equal(writeSave(save, failedStorage), false);
+});
+
+test('Default state is not persisted and deletion removes saved answers and legacy backup only', () => {
+  const empty = createDefaultSave();
+  assert.equal(hasPersistableData(empty), false);
+  assert.equal(hasPersistableData({...empty, questionnaire: {...empty.questionnaire, status: 'in_progress'}}), true);
+  assert.equal(hasPersistableData({...empty, sound: false}), true);
+
+  const entries = new Map([
+    [STORAGE_KEY, '{"answers":"private"}'],
+    [`${STORAGE_KEY}-before-reset`, '{"answers":"backup"}'],
+    ['unrelated-app-data', 'keep'],
+  ]);
+  const storage = {
+    removeItem: key => entries.delete(key),
+  };
+  assert.equal(deleteSavedData(storage), true);
+  assert.deepEqual([...entries], [['unrelated-app-data', 'keep']]);
+  assert.equal(deleteSavedData({removeItem: () => {throw new Error('blocked');}}), false);
 });

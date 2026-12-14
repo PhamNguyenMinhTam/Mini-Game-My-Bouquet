@@ -1,5 +1,7 @@
-import {STORAGE_KEY} from './saveSchema.js';
+import {STORAGE_KEY, createDefaultSave} from './saveSchema.js';
 import {normalizeSave} from './saveValidation.js';
+
+const LEGACY_BACKUP_KEY = `${STORAGE_KEY}-before-reset`;
 
 export function readSave(storage) {
   try {
@@ -18,14 +20,36 @@ export function writeSave(save, storage) {
   }
 }
 
-export function resetSave(storage) {
+export function deleteSavedData(storage) {
+  let target;
   try {
-    const target = storage ?? globalThis.localStorage;
-    const previous = target.getItem(STORAGE_KEY);
-    if (previous) target.setItem(`${STORAGE_KEY}-before-reset`, previous);
-    target.removeItem(STORAGE_KEY);
-    return true;
+    target = storage ?? globalThis.localStorage;
   } catch {
     return false;
   }
+  let succeeded = true;
+  for (const key of [STORAGE_KEY, LEGACY_BACKUP_KEY]) {
+    try {
+      target.removeItem(key);
+    } catch {
+      succeeded = false;
+    }
+  }
+  return succeeded;
+}
+
+export function hasPersistableData(save) {
+  if (!save) return false;
+  const defaults = createDefaultSave();
+  return save.questionnaire.status !== 'not_started' ||
+    save.activeBouquet.flowerIds.length > 0 ||
+    save.legacyBouquet.complete ||
+    save.legacyQuestionnaire.status !== 'not_started' ||
+    save.flowerJournal.unlockedFlowerIds.length > 0 ||
+    save.flowerJournal.legacyUnlockedIds.length > 0 ||
+    save.hasVase ||
+    save.complete ||
+    Boolean(save.careDate) ||
+    !save.sound ||
+    JSON.stringify(save.custom) !== JSON.stringify(defaults.custom);
 }

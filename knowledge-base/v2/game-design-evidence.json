@@ -1,0 +1,375 @@
+{
+  "businessRules": [
+    {
+      "id": "BR01",
+      "rule": "Câu trả lời chỉ mô tả trải nghiệm riêng, không tạo điểm sức khỏe tổng hợp."
+    },
+    {
+      "id": "BR02",
+      "rule": "Khó khăn cảm xúc không mở khóa phần thưởng có giá trị khách quan cao hơn."
+    },
+    {
+      "id": "BR03",
+      "rule": "Trải nghiệm tích cực không phải đáp án đúng."
+    },
+    {
+      "id": "BR04",
+      "rule": "Hoa không héo vì người chơi báo cáo khó khăn."
+    },
+    {
+      "id": "BR05",
+      "rule": "Bỏ lỡ chăm sóc không làm mất bó hoa."
+    },
+    {
+      "id": "BR06",
+      "rule": "Không gây áp lực duy trì chuỗi chăm sóc."
+    },
+    {
+      "id": "BR07",
+      "rule": "Bảng hỏi là tự nguyện."
+    },
+    {
+      "id": "BR08",
+      "rule": "Người chơi có thể rời hoặc hoãn suy ngẫm."
+    },
+    {
+      "id": "BR09",
+      "rule": "Tùy chỉnh không phụ thuộc việc báo cáo khó khăn cảm xúc."
+    },
+    {
+      "id": "BR10",
+      "rule": "Không hiển thị điểm sức khỏe tâm lý lâm sàng."
+    },
+    {
+      "id": "BR11",
+      "rule": "Nêu rõ mục đích phi lâm sàng."
+    },
+    {
+      "id": "BR12",
+      "rule": "Phân biệt phát hiện nghiên cứu với giả thuyết thiết kế."
+    }
+  ],
+  "features": [
+    {
+      "featureId": "QUESTIONNAIRE",
+      "title": "Questionnaire wording and response participation",
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "businessRuleIds": [
+        "BR01",
+        "BR03",
+        "BR07",
+        "BR08",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/questions.json",
+        "knowledge-base/v2/response-scales.json",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx",
+        "frontend/src/app/App.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "INTERPRETATION",
+      "title": "Non-clinical answer interpretation and support strategies",
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07",
+        "R09",
+        "R14"
+      ],
+      "businessRuleIds": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/response-interpretations.json",
+        "knowledge-base/v2/supportive-strategies.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "FLOWER_MAPPING",
+      "title": "Flower mapping and evidence labeling",
+      "researchSourceIds": [
+        "F01",
+        "F02",
+        "F03",
+        "B01",
+        "B02"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/flowers.json",
+        "knowledge-base/v2/flower-evidence.json",
+        "knowledge-base/v2/flower-visual-specifications.json"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "SUPPORTIVE_MESSAGES",
+      "title": "Message tone and strategy mapping",
+      "researchSourceIds": [
+        "R09",
+        "R14"
+      ],
+      "businessRuleIds": [
+        "BR03",
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/messages.json",
+        "knowledge-base/v2/supportive-strategies.json",
+        "backend/src/services/letters/letterComposer.js"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "backend/tests/v2.test.js"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "sourceVerificationStatus": "verified",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "LETTER_COMPOSITION",
+      "title": "Deterministic five-part letter and ten selected contributions",
+      "researchSourceIds": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR10",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "backend/src/services/letters/letterComposer.js"
+      ],
+      "testReferences": [
+        "backend/tests/v2.test.js"
+      ],
+      "evidenceClassification": "design_hypothesis",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "CUSTOMIZATION",
+      "title": "Player-controlled arrangement and customization",
+      "researchSourceIds": [
+        "R10",
+        "R11"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR07",
+        "BR09"
+      ],
+      "implementationFiles": [
+        "frontend/src/features/bouquet",
+        "frontend/src/features/customization"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "design_hypothesis",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "FLOWER_JOURNAL",
+      "title": "Collection and progress without emotional valuation",
+      "researchSourceIds": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR09"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "frontend/src/storage/saveValidation.js"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "design_hypothesis",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "DAILY_CARE",
+      "title": "Optional daily reflection dataset for later study",
+      "researchSourceIds": [
+        "R04",
+        "R09",
+        "R13",
+        "R14"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR04",
+        "BR05",
+        "BR06",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "knowledge-base/v2/daily-care.json",
+        "frontend/src/features/daily-care/dailyCareData.js",
+        "frontend/src/features/daily-care/DailyCareScreen.jsx"
+      ],
+      "testReferences": [
+        "knowledge-base/tests/knowledgeBase.test.js",
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "design_hypothesis",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "VOLUNTARY_PARTICIPATION",
+      "title": "Continue, restart, postpone and new-bouquet confirmation",
+      "researchSourceIds": [
+        "R10",
+        "R11"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR07",
+        "BR08"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "frontend/src/features/questionnaire/QuestionnaireScreen.jsx"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "design_hypothesis",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "PRIVACY",
+      "title": "Local-only save, deletion and no answer logging",
+      "researchSourceIds": [
+        "R13"
+      ],
+      "businessRuleIds": [
+        "BR07",
+        "BR08",
+        "BR11"
+      ],
+      "implementationFiles": [
+        "frontend/src/storage/gameStorage.js",
+        "frontend/src/storage/saveValidation.js",
+        "frontend/src/app/App.jsx",
+        "backend/src/services/letters/letterComposer.js"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js",
+        "backend/tests/v2.test.js"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "NON_CLINICAL_FRAMING",
+      "title": "Clear non-clinical purpose and limitations",
+      "researchSourceIds": [
+        "R01",
+        "R02",
+        "R09",
+        "R14"
+      ],
+      "businessRuleIds": [
+        "BR10",
+        "BR11",
+        "BR12"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "docs/research/LIMITATIONS.md"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js"
+      ],
+      "evidenceClassification": "project_design_decision",
+      "sourceVerificationStatus": "verified",
+      "designStatus": "implemented_or_planned_as_noted"
+    },
+    {
+      "featureId": "REWARD_RULES",
+      "title": "Flower reward independent of answer valence",
+      "researchSourceIds": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "businessRuleIds": [
+        "BR02",
+        "BR03",
+        "BR04",
+        "BR05",
+        "BR06"
+      ],
+      "implementationFiles": [
+        "frontend/src/app/App.jsx",
+        "frontend/src/features/daily-care/DailyCareScreen.jsx"
+      ],
+      "testReferences": [
+        "frontend/tests/game.test.js",
+        "backend/tests/v2.test.js"
+      ],
+      "evidenceClassification": "design_hypothesis",
+      "sourceVerificationStatus": "pending_verification",
+      "designStatus": "implemented_or_planned_as_noted"
+    }
+  ]
+}

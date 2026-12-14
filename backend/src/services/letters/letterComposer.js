@@ -2,7 +2,7 @@ import {runtimeKnowledgeBase as knowledgeBase} from '../../../../knowledge-base/
 import {createBouquetIdentity} from '../../../../knowledge-base/utils/combinationEngine.js';
 import {resolveBouquet, resolveMessage} from '../../../../knowledge-base/utils/resolveKnowledgeBase.js';
 
-export const COMPOSITION_VERSION = '2.0.0';
+export const COMPOSITION_VERSION = '2.2.0';
 export const LETTER_OPENING = 'Gửi bạn,';
 export const LETTER_CLOSING = 'Gửi đến bạn một cái ôm nhé, vì mình yêu bạn rất nhiều.';
 

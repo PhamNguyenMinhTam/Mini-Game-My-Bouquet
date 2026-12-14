@@ -8,6 +8,7 @@ export default function QuestionnaireScreen({
   questionCount,
   groupTitle,
   selectedValue,
+  answers,
   levels,
   referencePeriodLabel,
   selectedFlower,
@@ -17,15 +18,16 @@ export default function QuestionnaireScreen({
   onNext,
   onPrevious,
   onRestart,
+  onPostpone,
 }) {
   return <>
     <div className="question-heading">
       <span className="tiny-label">{groupTitle}</span>
       <span className="question-count">Câu hỏi {step + 1}/{questionCount}</span>
     </div>
-    <div className="heart-progress" aria-label={`Đã trả lời ${step + (selectedValue !== null ? 1 : 0)} trên ${questionCount} câu`}>
-      {Array.from({length: questionCount}, (_, index) =>
-        <Icon key={index} name="heart" size={14} className={index < step || (index === step && selectedValue !== null) ? 'lit' : ''}/>)}
+    <div className="heart-progress" role="img" aria-label={`Đã trả lời ${answers.filter(value => value !== null).length} trên ${questionCount} câu`}>
+      {answers.map((value, index) =>
+        <Icon key={index} name="heart" size={14} className={value !== null ? 'lit' : ''}/>)}
     </div>
     <p className="reference-period">{referencePeriodLabel}</p>
     <h2 className="reflection-question" key={question.id}>{question.text}</h2>
@@ -61,5 +63,6 @@ export default function QuestionnaireScreen({
       </Btn>
     </div>
     <button className="text-button" onClick={onRestart} disabled={busy}>Bắt đầu lại bộ câu hỏi</button>
+    <button className="text-button" onClick={onPostpone} disabled={busy}>Để câu hỏi lại sau</button>
   </>;
 }

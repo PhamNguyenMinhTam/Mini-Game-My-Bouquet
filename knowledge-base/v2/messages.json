@@ -245,7 +245,7 @@
     "questionId": "Q07",
     "answerValue": 0,
     "narrativeGroup": "PERSPECTIVE",
-    "text": "Mình mong bạn thử nói với bản thân bằng giọng điệu mà bạn sẽ dùng để an ủi một người mình yêu quý. Những sai sót không làm bạn mất đi quyền được đối xử bằng sự dịu dàng."
+    "text": "Khi mọi việc chưa như mong muốn, bạn có thể thử nói với mình bằng giọng điệu bạn sẽ dùng để an ủi một người quý mến. Bạn vẫn xứng đáng được đối xử dịu dàng."
   },
   {
     "id": "M032",
@@ -285,7 +285,7 @@
     "questionId": "Q08",
     "answerValue": 0,
     "narrativeGroup": "RECOVERY",
-    "text": "Nếu những trách nhiệm đang chiếm gần hết thời gian của bạn, hãy thử giữ lại một khoảng nhỏ chỉ dành cho mình. Khoảng thời gian ấy không cần mang lại thành tích hay kết quả nào cả."
+    "text": "Nếu thời gian dành cho hoạt động thư giãn khó tìm, bạn có thể bắt đầu từ một khoảng nhỏ chỉ dành cho mình. Khoảng ấy không cần mang lại thành tích hay kết quả nào."
   },
   {
     "id": "M037",
@@ -293,7 +293,7 @@
     "questionId": "Q08",
     "answerValue": 1,
     "narrativeGroup": "RECOVERY",
-    "text": "Bạn có thể bắt đầu chăm sóc sự cân bằng của mình bằng những khoảng nghỉ thật ngắn. Một vài phút không phải suy nghĩ về công việc cũng là thời gian đáng được gìn giữ."
+    "text": "Bạn có thể chọn một hoạt động thật ngắn để thư giãn. Vài phút dành cho điều mình thích cũng là thời gian đáng được gìn giữ."
   },
   {
     "id": "M038",

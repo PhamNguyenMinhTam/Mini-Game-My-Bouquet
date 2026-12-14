@@ -1,9 +1,10 @@
 import {SAVE_VERSION, createDefaultSave, customizationSizes} from './saveSchema.js';
 import {arrangementDefaults, flowerIds as resolveFlowerIndexes} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
-import {questions} from '../../../knowledge-base/runtime.js';
+import {manifest, questions} from '../../../knowledge-base/runtime.js';
 
 const questionIds = questions.map(question => question.id);
+const supportedKnowledgeBaseVersions = new Set([manifest.version, ...(manifest.compatibleVersions ?? [])]);
 const isRecord = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const validAnswers = values => Array.isArray(values) && values.length === questions.length &&
   values.every(value => Number.isInteger(value) && value >= 0 && value <= 4);
@@ -57,7 +58,7 @@ function normalizeQuestionnaire(raw) {
   for (const questionId of questionIds) {
     const value = raw.answers[questionId];
     if (value === null || value === undefined) continue;
-    if (!Number.isInteger(value) || value < 0 || value > 4) return base;
+    if (!Number.isInteger(value) || value < 0 || value > 4) continue;
     base.answers[questionId] = value;
   }
   base.currentQuestionIndex = Number.isInteger(raw.currentQuestionIndex)
@@ -66,7 +67,7 @@ function normalizeQuestionnaire(raw) {
   const answeredCount = questionIds.filter(questionId => base.answers[questionId] !== null).length;
   base.status = raw.status === 'completed' && answeredCount === questionIds.length
     ? 'completed'
-    : raw.status === 'in_progress' && answeredCount > 0
+    : raw.status === 'in_progress' || (raw.status === 'completed' && answeredCount > 0)
       ? 'in_progress'
       : 'not_started';
   return base;
@@ -93,7 +94,7 @@ function normalizeActiveBouquet(raw) {
       bouquetId: Number.isSafeInteger(raw.bouquetId) && raw.bouquetId >= 1 ? raw.bouquetId : null,
       combinationKey: typeof raw.combinationKey === 'string' && /^[0-4]{10}$/.test(raw.combinationKey) ? raw.combinationKey : null,
       bouquetKey: typeof raw.bouquetKey === 'string' && /^v2-[0-4]{10}$/.test(raw.bouquetKey) ? raw.bouquetKey : null,
-      knowledgeBaseVersion: raw.knowledgeBaseVersion === '2.0.0' ? raw.knowledgeBaseVersion : null,
+      knowledgeBaseVersion: supportedKnowledgeBaseVersions.has(raw.knowledgeBaseVersion) ? raw.knowledgeBaseVersion : null,
       compositionVersion: typeof raw.compositionVersion === 'string' ? raw.compositionVersion : null,
       answers: raw.answers.slice(),
       flowerIds: expectedFlowerIds,
@@ -165,7 +166,7 @@ export function normalizeSave(raw) {
     }
     return migrated;
   }
-  if (raw.version !== SAVE_VERSION || raw.knowledgeBaseVersion !== '2.0.0') return base;
+  if (raw.version !== SAVE_VERSION || !supportedKnowledgeBaseVersions.has(raw.knowledgeBaseVersion)) return base;
 
   const migrated = normalizeV3Save(raw, base);
   for (const [field, size] of Object.entries(customizationSizes)) {

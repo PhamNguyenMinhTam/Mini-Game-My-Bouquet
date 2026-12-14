@@ -3,134 +3,1516 @@
     "id": "R01",
     "category": "psychological_research",
     "title": "A Global Measure of Perceived Stress",
-    "authors": ["Sheldon Cohen", "Tom Kamarck", "Robin Mermelstein"],
+    "authors": [
+      "Sheldon Cohen",
+      "Tom Kamarck",
+      "Robin Mermelstein"
+    ],
     "year": 1983,
     "doi": "10.2307/2136404",
     "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/html/pss.html",
-    "supportedConcepts": ["cảm nhận về áp lực", "khả năng kiểm soát chủ quan"],
+    "supportedConcepts": [
+      "cảm nhận về áp lực",
+      "khả năng kiểm soát chủ quan"
+    ],
     "application": "Tham khảo khái niệm áp lực cảm nhận, tần suất tự báo cáo và cách diễn đạt về yêu cầu cuộc sống.",
-    "limitations": "PSS gốc hỏi về tháng vừa qua; My Bouquet dùng câu chữ tự soạn và khung hai tuần. Không sao chép câu hỏi bị giới hạn, không tính điểm PSS và không tuyên bố thang đo này đã được xác nhận."
+    "limitations": "PSS gốc hỏi về tháng vừa qua; My Bouquet dùng câu chữ tự soạn và khung hai tuần. Không sao chép câu hỏi bị giới hạn, không tính điểm PSS và không tuyên bố thang đo này đã được xác nhận.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "validated_instrument"
+    ],
+    "relevantFinding": "PSS-10 có khung hồi tưởng một tháng và năm mức đáp ứng; chỉ tham khảo khái niệm cảm nhận áp lực, không dùng nguyên thang.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "R02",
     "category": "psychological_research",
     "title": "The World Health Organization-Five Well-Being Index (WHO-5)",
-    "authors": ["World Health Organization"],
+    "authors": [
+      "World Health Organization"
+    ],
     "year": 2024,
     "url": "https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
-    "supportedConcepts": ["trải nghiệm cảm xúc tích cực", "năng lượng chủ quan", "sự thư giãn", "niềm vui hằng ngày"],
+    "supportedConcepts": [
+      "trải nghiệm cảm xúc tích cực",
+      "năng lượng chủ quan",
+      "sự thư giãn",
+      "niềm vui hằng ngày"
+    ],
     "application": "Tham khảo các khía cạnh hạnh phúc chủ quan và khung hồi tưởng hai tuần.",
-    "limitations": "WHO-5 gốc có sáu mức đáp ứng và cách tính điểm riêng. My Bouquet dùng năm mức vì thiết kế trò chơi, không tái tạo WHO-5 hoặc điểm số của chỉ số này."
+    "limitations": "WHO-5 gốc có sáu mức đáp ứng và cách tính điểm riêng. My Bouquet dùng năm mức vì thiết kế trò chơi, không tái tạo WHO-5 hoặc điểm số của chỉ số này.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "validated_instrument"
+    ],
+    "relevantFinding": "WHO-5 gồm năm mục, khung hai tuần và sáu mức đáp ứng; My Bouquet không tái tạo chỉ số hay cách tính điểm này.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "R03",
     "category": "psychological_research",
     "title": "The Recovery Experience Questionnaire: Development and Validation of a Measure for Assessing Recuperation and Unwinding from Work",
-    "authors": ["Sabine Sonnentag", "Charlotte Fritz"],
+    "authors": [
+      "Sabine Sonnentag",
+      "Charlotte Fritz"
+    ],
     "year": 2007,
     "doi": "10.1037/1076-8998.12.3.204",
     "url": "https://pubmed.ncbi.nlm.nih.gov/17638488/",
-    "supportedConcepts": ["tách rời tâm lý khỏi công việc", "thư giãn", "thời gian cá nhân", "phục hồi"],
+    "supportedConcepts": [
+      "tách rời tâm lý khỏi công việc",
+      "thư giãn",
+      "thời gian cá nhân",
+      "phục hồi"
+    ],
     "application": "Tham khảo khái niệm tạm rời trách nhiệm và dành thời gian phục hồi.",
-    "limitations": "Bài báo nghiên cứu phục hồi liên quan đến công việc; các câu hỏi của My Bouquet được viết mới, không phải bản dịch hay thang đo đã xác nhận. Trang PubMed không truy cập được trong lần kiểm tra; thông tin thư mục được đối chiếu qua Crossref."
+    "limitations": "Bài báo nghiên cứu phục hồi liên quan đến công việc; các câu hỏi của My Bouquet được viết mới, không phải bản dịch hay thang đo đã xác nhận. Trang PubMed không truy cập được trong lần kiểm tra; thông tin thư mục được đối chiếu qua Crossref.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
   },
   {
     "id": "R04",
     "category": "official_health_guidance",
     "title": "About Sleep",
-    "authors": ["Centers for Disease Control and Prevention"],
+    "authors": [
+      "Centers for Disease Control and Prevention"
+    ],
     "year": 2024,
     "url": "https://www.cdc.gov/sleep/about/",
-    "supportedConcepts": ["chất lượng giấc ngủ chủ quan", "cảm giác được nghỉ ngơi", "mối liên hệ giữa giấc ngủ và sức khỏe cảm xúc"],
+    "supportedConcepts": [
+      "chất lượng giấc ngủ chủ quan",
+      "cảm giác được nghỉ ngơi",
+      "mối liên hệ giữa giấc ngủ và sức khỏe cảm xúc"
+    ],
     "application": "Cung cấp bối cảnh sức khỏe chính thức cho câu hỏi tự cảm nhận sự hồi phục sau khi ngủ.",
-    "limitations": "Thông tin hướng dẫn không biến câu hỏi tự suy ngẫm thành công cụ sàng lọc rối loạn giấc ngủ; ứng dụng không đưa khuyến nghị điều trị."
+    "limitations": "Thông tin hướng dẫn không biến câu hỏi tự suy ngẫm thành công cụ sàng lọc rối loạn giấc ngủ; ứng dụng không đưa khuyến nghị điều trị.",
+    "publicationCategory": "official_health_guidance",
+    "evidenceClassification": [
+      "official_health_guidance"
+    ],
+    "relevantFinding": "Trang CDC cung cấp hướng dẫn phổ thông về giấc ngủ; không phải thang đo phục hồi chủ quan.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "R05",
     "category": "psychological_research",
     "title": "A Short Scale for Measuring Loneliness in Large Surveys: Results From Two Population-Based Studies",
-    "authors": ["Mary Elizabeth Hughes", "Linda J. Waite", "Louise C. Hawkley", "John T. Cacioppo"],
+    "authors": [
+      "Mary Elizabeth Hughes",
+      "Linda J. Waite",
+      "Louise C. Hawkley",
+      "John T. Cacioppo"
+    ],
     "year": 2004,
     "doi": "10.1177/0164027504268574",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2394670/",
-    "supportedConcepts": ["cô đơn chủ quan", "thiếu đồng hành có ý nghĩa", "kết nối cảm xúc"],
+    "supportedConcepts": [
+      "cô đơn chủ quan",
+      "thiếu đồng hành có ý nghĩa",
+      "kết nối cảm xúc"
+    ],
     "application": "Giúp phân biệt cảm nhận cô đơn với số lượng tiếp xúc hoặc cô lập xã hội khách quan.",
-    "limitations": "Bài báo bàn về đo lường trong khảo sát dân số, tập trung vào người lớn tuổi; câu hỏi My Bouquet là nội dung tự soạn và không phải thang đo UCLA."
+    "limitations": "Bài báo bàn về đo lường trong khảo sát dân số, tập trung vào người lớn tuổi; câu hỏi My Bouquet là nội dung tự soạn và không phải thang đo UCLA.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Bài báo mô tả thang cô đơn ba mục và phân biệt cảm nhận cô đơn với cô lập xã hội khách quan.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "R06",
     "category": "psychological_research",
     "title": "The Development and Validation of a Scale to Measure Self-Compassion",
-    "authors": ["Kristin D. Neff"],
+    "authors": [
+      "Kristin D. Neff"
+    ],
     "year": 2003,
     "doi": "10.1080/15298860309027",
     "url": "https://doi.org/10.1080/15298860309027",
-    "supportedConcepts": ["lòng tử tế với bản thân", "tự phán xét", "chấp nhận sự không hoàn hảo"],
+    "supportedConcepts": [
+      "lòng tử tế với bản thân",
+      "tự phán xét",
+      "chấp nhận sự không hoàn hảo"
+    ],
     "application": "Tham khảo khái niệm đối xử với bản thân bằng sự cảm thông khi gặp khó khăn.",
-    "limitations": "Bài báo phát triển một thang đo riêng. Câu hỏi My Bouquet được viết mới, không sao chép mục hỏi và không tính điểm self-compassion."
+    "limitations": "Bài báo phát triển một thang đo riêng. Câu hỏi My Bouquet được viết mới, không sao chép mục hỏi và không tính điểm self-compassion.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
   },
   {
     "id": "R07",
     "category": "psychological_research",
     "title": "The Multidimensional Scale of Perceived Social Support",
-    "authors": ["Gregory D. Zimet", "Nancy W. Dahlem", "Sara G. Zimet", "Gordon K. Farley"],
+    "authors": [
+      "Gregory D. Zimet",
+      "Nancy W. Dahlem",
+      "Sara G. Zimet",
+      "Gordon K. Farley"
+    ],
     "year": 1988,
     "doi": "10.1207/s15327752jpa5201_2",
     "url": "https://doi.org/10.1207/s15327752jpa5201_2",
-    "supportedConcepts": ["cảm nhận có sẵn hỗ trợ tinh thần", "hỗ trợ từ các mối quan hệ có ý nghĩa"],
+    "supportedConcepts": [
+      "cảm nhận có sẵn hỗ trợ tinh thần",
+      "hỗ trợ từ các mối quan hệ có ý nghĩa"
+    ],
     "application": "Tham khảo cảm nhận chủ quan rằng có thể tìm một người để chia sẻ khi gặp khó khăn.",
-    "limitations": "My Bouquet không đo kích thước, chất lượng hoặc nguồn hỗ trợ của mạng lưới xã hội và không tái tạo thang MSPSS."
+    "limitations": "My Bouquet không đo kích thước, chất lượng hoặc nguồn hỗ trợ của mạng lưới xã hội và không tái tạo thang MSPSS.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
   },
   {
     "id": "R08",
     "category": "psychological_research",
     "title": "An Environmental Approach to Positive Emotion: Flowers",
-    "authors": ["Jeannette Haviland-Jones", "Holly Hale Rosario", "Patricia Wilson", "Terry R. McGuire"],
+    "authors": [
+      "Jeannette Haviland-Jones",
+      "Holly Hale Rosario",
+      "Patricia Wilson",
+      "Terry R. McGuire"
+    ],
     "year": 2005,
     "doi": "10.1177/147470490500300109",
     "url": "https://doi.org/10.1177/147470490500300109",
-    "supportedConcepts": ["hoa như một phương tiện gợi cảm xúc tích cực"],
+    "supportedConcepts": [
+      "hoa như một phương tiện gợi cảm xúc tích cực"
+    ],
     "application": "Cung cấp bối cảnh nghiên cứu về phản ứng cảm xúc trước hoa nói chung.",
-    "limitations": "Không chứng minh từng loài hoa tương ứng với một mức cảm xúc cụ thể và không xác nhận hiệu quả của hoa pixel ảo."
+    "limitations": "Không chứng minh từng loài hoa tương ứng với một mức cảm xúc cụ thể và không xác nhận hiệu quả của hoa pixel ảo.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
   },
   {
     "id": "F01",
     "category": "flower_symbolism_reference",
     "title": "Flowers and Their Meanings: The Language of Flowers",
-    "authors": ["Iowa State University Extension and Outreach"],
+    "authors": [
+      "Iowa State University Extension and Outreach"
+    ],
     "url": "https://yardandgarden.extension.iastate.edu/how-to/flowers-and-their-meanings-language-flowers",
-    "supportedConcepts": ["một số ý nghĩa văn hóa được ghi nhận cho từng tên hoa"],
+    "supportedConcepts": [
+      "một số ý nghĩa văn hóa được ghi nhận cho từng tên hoa"
+    ],
     "application": "Đối chiếu những liên hệ biểu tượng cụ thể như đỗ quyên, hoa poppy trắng, iris, cẩm chướng, hồng, linh lan và coreopsis.",
-    "limitations": "Nguồn nêu rõ ý nghĩa thay đổi theo nguồn và có thể có nhiều cách hiểu; không xem biểu tượng văn hóa là tác động tâm lý hoặc ý nghĩa phổ quát."
+    "limitations": "Nguồn nêu rõ ý nghĩa thay đổi theo nguồn và có thể có nhiều cách hiểu; không xem biểu tượng văn hóa là tác động tâm lý hoặc ý nghĩa phổ quát.",
+    "publicationCategory": "flower_symbolism_reference",
+    "evidenceClassification": [
+      "historical_symbolism"
+    ],
+    "relevantFinding": "Trang Iowa State liệt kê một số liên hệ biểu tượng cho tên hoa cụ thể và lưu ý ý nghĩa có thể thay đổi theo nguồn.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "F02",
     "category": "flower_symbolism_reference",
     "title": "The Language of Flowers: An Index of Flowers and Their Meanings",
-    "authors": ["LuEsther T. Mertz Library, New York Botanical Garden"],
+    "authors": [
+      "LuEsther T. Mertz Library, New York Botanical Garden"
+    ],
     "url": "https://libguides.nybg.org/c.php?g=655076&p=4597819",
-    "supportedConcepts": ["lịch sử floriography thế kỷ 19", "tính đa dạng của biểu tượng hoa", "honeysuckle gắn với fidelity trong một danh sách biểu tượng lịch sử"],
+    "supportedConcepts": [
+      "lịch sử floriography thế kỷ 19",
+      "tính đa dạng của biểu tượng hoa",
+      "honeysuckle gắn với fidelity trong một danh sách biểu tượng lịch sử"
+    ],
     "application": "Bối cảnh lịch sử và đối chiếu một số nghĩa trong danh sách hoa, trong đó có honeysuckle/fidelity, để phân biệt biểu tượng văn hóa với diễn giải riêng của dự án.",
-    "limitations": "Trang nói đây là một mẫu từ điển lịch sử, không phải quy chuẩn thống nhất cho mọi thời đại hoặc nền văn hóa."
+    "limitations": "Trang nói đây là một mẫu từ điển lịch sử, không phải quy chuẩn thống nhất cho mọi thời đại hoặc nền văn hóa.",
+    "publicationCategory": "flower_symbolism_reference",
+    "evidenceClassification": [
+      "historical_symbolism"
+    ],
+    "relevantFinding": "Chỉ mục lịch sử của NYBG có mục Honeysuckle—Fidelity; đây là tư liệu floriography lịch sử, không phải ý nghĩa phổ quát.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "F03",
     "category": "flower_symbolism_reference",
     "title": "The Language of Flowers – a Lover’s Code",
-    "authors": ["Royal Horticultural Society Libraries Team"],
+    "authors": [
+      "Royal Horticultural Society Libraries Team"
+    ],
     "url": "https://www.rhs.org.uk/education-learning/libraries-at-rhs/articles/the-language-of-flowers",
-    "supportedConcepts": ["lịch sử floriography", "ý nghĩa hoa biến đổi theo tác giả và thời kỳ"],
+    "supportedConcepts": [
+      "lịch sử floriography",
+      "ý nghĩa hoa biến đổi theo tác giả và thời kỳ"
+    ],
     "application": "Dùng để nhấn mạnh tính lịch sử, thay đổi và không phổ quát của ngôn ngữ hoa.",
-    "limitations": "Tư liệu lịch sử về biểu tượng không phải bằng chứng khoa học về ảnh hưởng tâm lý."
+    "limitations": "Tư liệu lịch sử về biểu tượng không phải bằng chứng khoa học về ảnh hưởng tâm lý.",
+    "publicationCategory": "flower_symbolism_reference",
+    "evidenceClassification": [
+      "historical_symbolism"
+    ],
+    "relevantFinding": "Tổng quan RHS mô tả lịch sử floriography và tính biến đổi của ngôn ngữ hoa.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
   },
   {
     "id": "B01",
     "category": "botanical_reference",
     "title": "Nelumbo nucifera",
-    "authors": ["North Carolina State University Extension"],
+    "authors": [
+      "North Carolina State University Extension"
+    ],
     "url": "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/",
-    "supportedConcepts": ["sen là cây thủy sinh mọc ở vùng nước nông", "thân rễ bám trong bùn", "hoa vươn khỏi mặt nước"],
+    "supportedConcepts": [
+      "Nelumbo nucifera; sacred lotus; large fragrant pink flowers; rhizomatous aquatic perennial; flowers held above water; floating or emergent peltate leaves."
+    ],
     "application": "Xác minh đặc điểm sinh trưởng thực vật dùng làm ẩn dụ riêng cho F005.",
-    "limitations": "Đặc điểm thực vật chỉ gợi một ẩn dụ thiết kế, không chứng minh hoa sen có tác động trị liệu hoặc quan hệ với mức căng thẳng."
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Nelumbo nucifera; sacred lotus; large fragrant pink flowers; rhizomatous aquatic perennial; flowers held above water; floating or emergent peltate leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "R09",
+    "category": "official_health_guidance",
+    "title": "Doing What Matters in Times of Stress: An Illustrated Guide",
+    "authors": [
+      "World Health Organization"
+    ],
+    "year": 2020,
+    "url": "https://www.who.int/publications/i/item/9789240003927",
+    "supportedConcepts": [
+      "hướng dẫn tự trợ giúp ứng phó căng thẳng"
+    ],
+    "application": "Tham khảo nguyên tắc hỗ trợ dịu dàng trong thông điệp; không xem nội dung thư là can thiệp trị liệu.",
+    "limitations": "Nguồn hướng dẫn không chứng minh hiệu quả của My Bouquet; chỉ các nguyên tắc được xác nhận từ phần tài liệu truy cập được mới được áp dụng.",
+    "publicationCategory": "official_health_guidance",
+    "evidenceClassification": [
+      "official_health_guidance"
+    ],
+    "relevantFinding": "Trang WHO giới thiệu hướng dẫn tự trợ giúp có minh họa về ứng phó căng thẳng; đã xác minh mô tả ấn phẩm, chưa đối chiếu trực tiếp kỹ thuật trong toàn bộ hướng dẫn.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã xác minh trang mô tả ấn phẩm và mục tiêu tổng quát; nội dung từng kỹ thuật trong toàn bộ hướng dẫn chưa được đối chiếu trực tiếp."
+  },
+  {
+    "id": "R10",
+    "category": "psychological_research",
+    "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+    "authors": [
+      "Richard M. Ryan",
+      "C. Scott Rigby",
+      "Andrew Przybylski"
+    ],
+    "year": 2006,
+    "doi": "10.1007/s11031-006-9051-8",
+    "url": "https://doi.org/10.1007/s11031-006-9051-8",
+    "supportedConcepts": [
+      "autonomy",
+      "competence",
+      "relatedness"
+    ],
+    "application": "Khung lý thuyết để xem xét quyền lựa chọn, năng lực cảm nhận và kết nối trong thiết kế trò chơi.",
+    "limitations": "Không chứng minh mọi yếu tố trò chơi tạo ra lợi ích sức khỏe; thư tự động không thay thế quan hệ giữa người với người.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
+  },
+  {
+    "id": "R11",
+    "category": "psychological_research",
+    "title": "Gamification for Health and Wellbeing: A Systematic Review of the Literature",
+    "authors": [
+      "Daniel Johnson et al."
+    ],
+    "year": 2016,
+    "doi": "10.1016/j.invent.2016.10.002",
+    "url": "https://doi.org/10.1016/j.invent.2016.10.002",
+    "supportedConcepts": [
+      "phản hồi",
+      "tiến trình",
+      "phần thưởng",
+      "mức độ tham gia"
+    ],
+    "application": "Bối cảnh tổng quan về cơ chế trò chơi hóa trong sức khỏe và hạnh phúc.",
+    "limitations": "Các nghiên cứu và kết quả không đồng nhất; không suy rộng rằng mọi cơ chế đều cải thiện sức khỏe.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
+  },
+  {
+    "id": "R12",
+    "category": "psychological_research",
+    "title": "Gamification in Apps and Technologies for Improving Mental Health and Well-Being: Systematic Review",
+    "authors": [
+      "Cheng et al."
+    ],
+    "year": 2019,
+    "doi": "10.2196/13717",
+    "url": "https://mental.jmir.org/2019/6/e13717/",
+    "supportedConcepts": [
+      "thiết kế ứng dụng sức khỏe tinh thần",
+      "cơ chế trò chơi hóa",
+      "mức độ tham gia"
+    ],
+    "application": "Bối cảnh tổng quan để cân nhắc cơ chế trò chơi trong ứng dụng hướng đến hạnh phúc.",
+    "limitations": "Không khẳng định mọi cơ chế trò chơi hóa cải thiện sức khỏe; tổng quan không xác nhận hiệu quả của My Bouquet.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
+  },
+  {
+    "id": "R13",
+    "category": "psychological_research",
+    "title": "Ecological Momentary Assessment",
+    "authors": [
+      "Saul Shiffman",
+      "Arthur A. Stone",
+      "Michael R. Hufford"
+    ],
+    "year": 2008,
+    "doi": "10.1146/annurev.clinpsy.3.022806.091415",
+    "url": "https://doi.org/10.1146/annurev.clinpsy.3.022806.091415",
+    "supportedConcepts": [
+      "tự báo cáo lặp lại",
+      "hồi tưởng ngắn",
+      "trải nghiệm đời thường"
+    ],
+    "application": "Nguyên tắc tham khảo cho bộ câu hỏi chăm sóc dự kiến, không phải một giao thức EMA hoàn chỉnh.",
+    "limitations": "Bộ chăm sóc của trò chơi không có lịch lấy mẫu, quy trình phân tích hoặc mục tiêu nghiên cứu của EMA.",
+    "publicationCategory": "psychological_research",
+    "evidenceClassification": [
+      "peer_reviewed_research"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
+  },
+  {
+    "id": "R14",
+    "category": "official_health_guidance",
+    "title": "Stress",
+    "authors": [
+      "World Health Organization"
+    ],
+    "url": "https://www.who.int/news-room/questions-and-answers/item/stress",
+    "supportedConcepts": [
+      "nghỉ ngơi",
+      "thói quen hằng ngày",
+      "vận động",
+      "ăn uống",
+      "kết nối xã hội"
+    ],
+    "application": "Bối cảnh hướng dẫn phổ thông về những hoạt động đời sống có thể hỗ trợ ứng phó căng thẳng.",
+    "limitations": "Hướng dẫn phổ thông không phải công cụ chẩn đoán và không chứng minh tác động điều trị của cơ chế trò chơi.",
+    "publicationCategory": "official_health_guidance",
+    "evidenceClassification": [
+      "official_health_guidance"
+    ],
+    "relevantFinding": "Trang hỏi đáp WHO nêu các hoạt động đời thường như nghỉ ngơi, thói quen, vận động, ăn uống và kết nối xã hội trong ứng phó căng thẳng.",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã đối chiếu nội dung được mô tả trong relevantFinding với trang hoặc văn bản nguồn đã đọc."
+  },
+  {
+    "id": "B02",
+    "category": "botanical_reference",
+    "title": "Plants of the World Online",
+    "authors": [
+      "Royal Botanic Gardens, Kew"
+    ],
+    "url": "https://powo.science.kew.org/",
+    "supportedConcepts": [
+      "danh pháp và phân loại thực vật"
+    ],
+    "application": "Nguồn dự kiến để kiểm tra danh pháp từng loài trong sổ hoa.",
+    "limitations": "Trang tra cứu bị chặn trong lần kiểm tra; chưa xác nhận danh pháp cụ thể nào từ nguồn này.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Chưa xác nhận nội dung từ nguồn sơ cấp có thể truy cập; không sử dụng như bằng chứng đã được xác minh.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Chưa đọc được nội dung nguồn sơ cấp cần thiết; thông tin thư mục không đủ để xác nhận các supportedConcepts."
+  },
+  {
+    "id": "B03",
+    "category": "botanical_reference",
+    "title": "Bellis perennis",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/bellis-perennis/",
+    "supportedConcepts": [
+      "Bellis perennis; English Daisy name; photographed white, pink and red forms; perennial/rhizomatous growth."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Bellis perennis; English Daisy name; photographed white, pink and red forms; perennial/rhizomatous growth..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B04",
+    "category": "botanical_reference",
+    "title": "Lavandula",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/lavandula/",
+    "supportedConcepts": [
+      "Lavandula genus; fragrant plants; showy summer flowers; foliage and flower forms vary by species."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Lavandula genus; fragrant plants; showy summer flowers; foliage and flower forms vary by species..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B05",
+    "category": "botanical_reference",
+    "title": "Matricaria chamomilla",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/",
+    "supportedConcepts": [
+      "German chamomile; annual herb; finely divided leaves; white ray florets; yellow hollow disc."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: German chamomile; annual herb; finely divided leaves; white ray florets; yellow hollow disc..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B06",
+    "category": "botanical_reference",
+    "title": "Rhododendron (azalea group)",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/rhododendron/",
+    "supportedConcepts": [
+      "Azalea funnel-shaped flowers; pink among documented flower colors; woody shrubs; elliptic leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Azalea funnel-shaped flowers; pink among documented flower colors; woody shrubs; elliptic leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B07",
+    "category": "botanical_reference",
+    "title": "Hyacinthoides non-scripta",
+    "authors": [
+      "The Woodland Trust"
+    ],
+    "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bluebell/",
+    "supportedConcepts": [
+      "English bluebell identity; one-sided drooping inflorescence; six bell-shaped tepals; strap-shaped leaves; violet-blue flowers."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: English bluebell identity; one-sided drooping inflorescence; six bell-shaped tepals; strap-shaped leaves; violet-blue flowers..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B08",
+    "category": "botanical_reference",
+    "title": "Jasminum officinale",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/jasminum-officinale/",
+    "supportedConcepts": [
+      "Common Jasmine; perennial vine; fragrant pink-to-white flowers; climbing growth form."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Common Jasmine; perennial vine; fragrant pink-to-white flowers; climbing growth form..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B09",
+    "category": "botanical_reference",
+    "title": "Cosmos bipinnatus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/cosmos-bipinnatus/",
+    "supportedConcepts": [
+      "Daisy-like composite heads; ray and disc florets; maroon, pink, lavender and white flowers; bipinnate leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Daisy-like composite heads; ray and disc florets; maroon, pink, lavender and white flowers; bipinnate leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B10",
+    "category": "botanical_reference",
+    "title": "Iris",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/iris/",
+    "supportedConcepts": [
+      "Iris genus; six-parted flowers with three standards and three falls; sword-shaped leaves; broad color range."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Iris genus; six-parted flowers with three standards and three falls; sword-shaped leaves; broad color range..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B11",
+    "category": "botanical_reference",
+    "title": "Papaver",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/papaver/",
+    "supportedConcepts": [
+      "Poppy genus; solitary nodding flowers in multiple colors; basal leaves; many-seeded capsules."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Poppy genus; solitary nodding flowers in multiple colors; basal leaves; many-seeded capsules..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B12",
+    "category": "botanical_reference",
+    "title": "Helianthus annuus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/helianthus-annuus/",
+    "supportedConcepts": [
+      "Common Sunflower; large composite head; orangish-yellow ray florets and dark disc; rough upright stem; ovate-to-lanceolate leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Common Sunflower; large composite head; orangish-yellow ray florets and dark disc; rough upright stem; ovate-to-lanceolate leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B13",
+    "category": "botanical_reference",
+    "title": "Narcissus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/narcissus/",
+    "supportedConcepts": [
+      "Narcissus genus; six-parted perianth and projecting corona; cultivar groups vary; documented yellow petals with red-orange corona in cultivar Tahiti, and white/yellow or white/orange cultivar examples."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Narcissus genus; six-parted perianth and projecting corona; cultivar groups vary; documented yellow petals with red-orange corona in cultivar Tahiti, and white/yellow or white/orange cultivar examples..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B14",
+    "category": "botanical_reference",
+    "title": "Crocus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/crocus/",
+    "supportedConcepts": [
+      "Crocus genus; early-spring cormous perennial; low growth form; flowers close at night or in cloudy conditions."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Crocus genus; early-spring cormous perennial; low growth form; flowers close at night or in cloudy conditions..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B15",
+    "category": "botanical_reference",
+    "title": "Erica carnea",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/erica-carnea/",
+    "supportedConcepts": [
+      "Winter heath species; evergreen needle-like leaves in whorls; urn-shaped flowers; cultivar Isabell has white flowers."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Winter heath species; evergreen needle-like leaves in whorls; urn-shaped flowers; cultivar Isabell has white flowers..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B16",
+    "category": "botanical_reference",
+    "title": "Magnolia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/magnolia/",
+    "supportedConcepts": [
+      "Magnolia genus; trees or shrubs; fragrant saucer-shaped flowers in pink, purple, white or yellow; species vary."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Magnolia genus; trees or shrubs; fragrant saucer-shaped flowers in pink, purple, white or yellow; species vary..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B17",
+    "category": "botanical_reference",
+    "title": "Helleborus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/helleborus/",
+    "supportedConcepts": [
+      "Hellebore genus; single cup-shaped blooms; white, pink, red, purple and yellow range; evergreen deeply lobed leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Hellebore genus; single cup-shaped blooms; white, pink, red, purple and yellow range; evergreen deeply lobed leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B18",
+    "category": "botanical_reference",
+    "title": "Petunia × hybrida",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/petunia-x-hybrida/",
+    "supportedConcepts": [
+      "Petunia × hybrida; broad flower-color and cultivar range, including variegated flowers; funnel-shaped corollas; yellow anthers."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Petunia × hybrida; broad flower-color and cultivar range, including variegated flowers; funnel-shaped corollas; yellow anthers..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B19",
+    "category": "botanical_reference",
+    "title": "Gardenia jasminoides",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/gardenia-jasminoides/",
+    "supportedConcepts": [
+      "Gardenia species; fragrant creamy-white flowers; glossy dark-green foliage; shrub habit; opposite/whorled leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Gardenia species; fragrant creamy-white flowers; glossy dark-green foliage; shrub habit; opposite/whorled leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B20",
+    "category": "botanical_reference",
+    "title": "Camellia japonica",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/",
+    "supportedConcepts": [
+      "Japanese Camellia; white-to-red flower-color range; evergreen shrub/small tree; glossy leathery serrate leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Japanese Camellia; white-to-red flower-color range; evergreen shrub/small tree; glossy leathery serrate leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B21",
+    "category": "botanical_reference",
+    "title": "Convallaria majalis",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/convallaria-majalis/",
+    "supportedConcepts": [
+      "Lily of the Valley; fragrant white bell-shaped flowers; rhizomatous groundcover; broad basal leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Lily of the Valley; fragrant white bell-shaped flowers; rhizomatous groundcover; broad basal leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B22",
+    "category": "botanical_reference",
+    "title": "Rosa",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/rosa/",
+    "supportedConcepts": [
+      "Rose genus; five-part flower structure; prickles; alternate pinnately compound serrate leaves; flower colors include red, pink and white."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Rose genus; five-part flower structure; prickles; alternate pinnately compound serrate leaves; flower colors include red, pink and white..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B23",
+    "category": "botanical_reference",
+    "title": "Lathyrus odoratus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/",
+    "supportedConcepts": [
+      "Lathyrus odoratus; annual bush or climber; winged stems ending in tendrils; paired leaflets; cultivar Memories has lavender-white petals with a plum border."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Lathyrus odoratus; annual bush or climber; winged stems ending in tendrils; paired leaflets; cultivar Memories has lavender-white petals with a plum border..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B24",
+    "category": "botanical_reference",
+    "title": "Dianthus caryophyllus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/dianthus-caryophyllus/",
+    "supportedConcepts": [
+      "Carnation species; perennial; fringed flowers; documented pink, red, white and other flower colors."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Carnation species; perennial; fringed flowers; documented pink, red, white and other flower colors..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B25",
+    "category": "botanical_reference",
+    "title": "Myosotis sylvatica",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/myosotis-sylvatica/",
+    "supportedConcepts": [
+      "Woodland Forget-me-not; small blue flowers with yellow or white eyes; spring bloom; herbaceous growth."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Woodland Forget-me-not; small blue flowers with yellow or white eyes; spring bloom; herbaceous growth..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B26",
+    "category": "botanical_reference",
+    "title": "Matthiola incana",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/matthiola-incana/",
+    "supportedConcepts": [
+      "Stock species; upright herbaceous plant; oblong hairy gray-green leaves; dense flower spikes; pink, lavender, purple, white, yellow and red colors."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Stock species; upright herbaceous plant; oblong hairy gray-green leaves; dense flower spikes; pink, lavender, purple, white, yellow and red colors..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B27",
+    "category": "botanical_reference",
+    "title": "Tulipa",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/tulipa/",
+    "supportedConcepts": [
+      "Tulip genus; bulbous perennial; flowers in all colors except true blue; varied cultivar and flower forms."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Tulip genus; bulbous perennial; flowers in all colors except true blue; varied cultivar and flower forms..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B28",
+    "category": "botanical_reference",
+    "title": "Forsythia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/forsythia/",
+    "supportedConcepts": [
+      "Forsythia genus; deciduous woody shrubs; early spring flowers on old growth; flowering branches."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Forsythia genus; deciduous woody shrubs; early spring flowers on old growth; flowering branches..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B29",
+    "category": "botanical_reference",
+    "title": "Taraxacum officinale",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/taraxacum-officinale/",
+    "supportedConcepts": [
+      "Dandelion species; yellow composite heads; deeply toothed leaves; taproot; seed head."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Dandelion species; yellow composite heads; deeply toothed leaves; taproot; seed head..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B30",
+    "category": "botanical_reference",
+    "title": "Phalaenopsis",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/",
+    "supportedConcepts": [
+      "Phalaenopsis genus; epiphytic tropical perennial; moth-like bilateral orchid flowers; fleshy basal leaves; white, pale pink, cream, yellow, peach and purple-red flower colors; extensive hybrid diversity."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Phalaenopsis genus; epiphytic tropical perennial; moth-like bilateral orchid flowers; fleshy basal leaves; white, pale pink, cream, yellow, peach and purple-red flower colors; extensive hybrid diversity..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B31",
+    "category": "botanical_reference",
+    "title": "Zantedeschia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/zantedeschia/",
+    "supportedConcepts": [
+      "Zantedeschia genus; spadix surrounded by spathe; arrow-shaped leaves; white/green spathes and yellow, pink, red or purple cultivars."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Zantedeschia genus; spadix surrounded by spathe; arrow-shaped leaves; white/green spathes and yellow, pink, red or purple cultivars..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B32",
+    "category": "botanical_reference",
+    "title": "Hibiscus rosa-sinensis",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/",
+    "supportedConcepts": [
+      "Hibiscus rosa-sinensis; woody evergreen shrub; large funnel-shaped flowers; prominent staminal column; profile image caption describes a pink five-petaled flower with red staminal tube."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Hibiscus rosa-sinensis; woody evergreen shrub; large funnel-shaped flowers; prominent staminal column; profile image caption describes a pink five-petaled flower with red staminal tube..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B33",
+    "category": "botanical_reference",
+    "title": "Viola sororia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/viola-sororia/",
+    "supportedConcepts": [
+      "Common Blue Violet; purple-to-white spring flowers; solitary blooms; basal heart-shaped crenate leaves; petal hairs."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Common Blue Violet; purple-to-white spring flowers; solitary blooms; basal heart-shaped crenate leaves; petal hairs..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B34",
+    "category": "botanical_reference",
+    "title": "Begonia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/begonia/",
+    "supportedConcepts": [
+      "Begonia genus; single or double flowers; pink, red, orange, yellow and white colors; asymmetrical leaves."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Begonia genus; single or double flowers; pink, red, orange, yellow and white colors; asymmetrical leaves..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B35",
+    "category": "botanical_reference",
+    "title": "Freesia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/freesia/",
+    "supportedConcepts": [
+      "Freesia genus; 5–10 funnel-shaped flowers in one-sided racemes; narrow sword-like leaves; cormous perennial."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Freesia genus; 5–10 funnel-shaped flowers in one-sided racemes; narrow sword-like leaves; cormous perennial..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B36",
+    "category": "botanical_reference",
+    "title": "Ranunculus asiaticus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/ranunculus-asiaticus/",
+    "supportedConcepts": [
+      "Persian Buttercup; tuberous-rooted perennial; cup-shaped poppy-like flowers in varied colors."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Persian Buttercup; tuberous-rooted perennial; cup-shaped poppy-like flowers in varied colors..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B37",
+    "category": "botanical_reference",
+    "title": "Primula vulgaris",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/primula-vulgaris/",
+    "supportedConcepts": [
+      "Common Primrose; basal rosette of wrinkled leaves; fragrant bright-yellow blooms; low herbaceous perennial."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Common Primrose; basal rosette of wrinkled leaves; fragrant bright-yellow blooms; low herbaceous perennial..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B38",
+    "category": "botanical_reference",
+    "title": "Coreopsis grandiflora",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/coreopsis-grandiflora/",
+    "supportedConcepts": [
+      "Large-flowered Tickseed; bright-yellow heads; Early Sunrise cultivar has semi-double yellow rays and dark-yellow discs."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Large-flowered Tickseed; bright-yellow heads; Early Sunrise cultivar has semi-double yellow rays and dark-yellow discs..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B39",
+    "category": "botanical_reference",
+    "title": "Zinnia elegans",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/zinnia-elegans/",
+    "supportedConcepts": [
+      "Common Zinnia; composite flower heads; variable ray/disc forms; opposite sessile clasping leaves; Crystal White cultivar."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Common Zinnia; composite flower heads; variable ray/disc forms; opposite sessile clasping leaves; Crystal White cultivar..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B40",
+    "category": "botanical_reference",
+    "title": "Oncidium",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/oncidium/",
+    "supportedConcepts": [
+      "Dancing Lady Orchid genus; branching flower spikes; small flowers with ruffled labellum; yellow-to-brown forms and other colors; pseudobulbs."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Dancing Lady Orchid genus; branching flower spikes; small flowers with ruffled labellum; yellow-to-brown forms and other colors; pseudobulbs..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B41",
+    "category": "botanical_reference",
+    "title": "Hyacinthus orientalis",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/hyacinthus-orientalis/",
+    "supportedConcepts": [
+      "Hyacinthus orientalis; dense flower spike; cultivar Blue Jacket has navy flowers and Woodstock has maroon/burgundy-purple flowers."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Hyacinthus orientalis; dense flower spike; cultivar Blue Jacket has navy flowers and Woodstock has maroon/burgundy-purple flowers..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B42",
+    "category": "botanical_reference",
+    "title": "Hydrangea macrophylla",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/",
+    "supportedConcepts": [
+      "Bigleaf Hydrangea; mophead or lacecap clusters; blue/pink color affected by soil acidity; woody shrub."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Bigleaf Hydrangea; mophead or lacecap clusters; blue/pink color affected by soil acidity; woody shrub..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B43",
+    "category": "botanical_reference",
+    "title": "Lonicera japonica",
+    "authors": [
+      "A known non-native invasive species in North Carolina; graphics identity does not endorse planting."
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/lonicera-japonica/",
+    "supportedConcepts": [
+      "Japanese Honeysuckle; paired fragrant flowers, white aging to buff/yellow; twining woody vine; invasive in North Carolina."
+    ],
+    "application": "Đối chiếu danh tính và đặc điểm hình thái liên quan đến hoa trong sổ My Bouquet.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Japanese Honeysuckle; paired fragrant flowers, white aging to buff/yellow; twining woody vine; invasive in North Carolina..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B44",
+    "category": "botanical_reference",
+    "title": "Protea cynaroides — PlantZAfrica profile (access blocked)",
+    "authors": [
+      "South African National Biodiversity Institute"
+    ],
+    "url": "https://pza.sanbi.org/protea-cynaroides",
+    "supportedConcepts": [],
+    "application": "Nguồn dự kiến để xác minh danh tính, hình thái và màu sắc của F030.",
+    "limitations": "Yêu cầu trang trả về HTTP 403 khi kiểm tra ngày 2026-12-14; không dùng nội dung này làm bằng chứng.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Không đọc được nội dung trang; không có đặc điểm thực vật nào được xác minh từ URL này.",
+    "verificationStatus": "pending_verification",
+    "verificationDate": null,
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã thử mở URL hồ sơ riêng của loài; quyền truy cập bị từ chối (403)."
+  },
+  {
+    "id": "B45",
+    "category": "botanical_reference",
+    "title": "Lavandula angustifolia",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/",
+    "supportedConcepts": [
+      "English Lavender; evergreen perennial shrub; linear aromatic leaves; terminal flower spikes."
+    ],
+    "application": "Đối chiếu danh tính, màu hoa và hình thái cho hồ sơ visual tương ứng.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: English Lavender; evergreen perennial shrub; linear aromatic leaves; terminal flower spikes..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
+  },
+  {
+    "id": "B46",
+    "category": "botanical_reference",
+    "title": "Crocus tommasinianus",
+    "authors": [
+      "North Carolina State University Extension"
+    ],
+    "url": "https://plants.ces.ncsu.edu/plants/crocus-tommasinianus/",
+    "supportedConcepts": [
+      "Woodland Crocus; lavender blooms; low-growing cormous plant; early-season flowering."
+    ],
+    "application": "Đối chiếu danh tính, màu hoa và hình thái cho hồ sơ visual tương ứng.",
+    "limitations": "Giới hạn: các đặc điểm ngoài supportedConcepts chưa được xem là xác minh.",
+    "publicationCategory": "botanical_reference",
+    "evidenceClassification": [
+      "botanical_reference"
+    ],
+    "relevantFinding": "Các đặc điểm đã đối chiếu trực tiếp trên hồ sơ thực vật học: Woodland Crocus; lavender blooms; low-growing cormous plant; early-season flowering..",
+    "verificationStatus": "verified",
+    "verificationDate": "2026-12-14",
+    "lastCheckedDate": "2026-12-14",
+    "verificationScope": "Đã mở trang chuyên biệt và đọc các mục liên quan đến danh tính, hình thái hoặc màu hoa; không xác nhận nội dung ngoài phạm vi đã kiểm tra."
   }
 ]

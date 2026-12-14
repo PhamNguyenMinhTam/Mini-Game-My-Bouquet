@@ -1,27 +1,35 @@
 # Câu hỏi và căn cứ khái niệm
 
-Mười câu dưới đây là câu chữ tự soạn để suy ngẫm cá nhân, không phải bản dịch hay bản rút gọn của thang đo đã xác nhận. Nguồn trong cột cuối gợi ý khái niệm nền; nguồn không xác nhận tính giá trị của câu hỏi My Bouquet.
+## Mục tiêu
 
-| ID | Chủ đề | Câu hỏi | Chiều | Tham khảo |
+10 câu hỏi là câu chữ tự soạn để suy ngẫm cá nhân, dùng cùng thang tần suất 14 ngày. Nguồn gợi ý phạm vi khái niệm; không xác nhận giá trị, độ tin cậy hay ngưỡng của từng câu.
+
+| ID | Construct | Câu hỏi | Polarity | Nguồn và trạng thái |
 |---|---|---|---|---|
-| Q01 | Áp lực và quá tải | Mình cảm thấy những trách nhiệm và việc cần làm đang vượt quá sức của mình. | Khó khăn | R01 |
-| Q02 | Suy nghĩ và lo lắng kéo dài | Ngay cả khi đã có thời gian nghỉ ngơi, tâm trí mình vẫn bận rộn với những điều cần phải lo nghĩ. | Khó khăn | R03, R01 |
-| Q03 | Năng lượng tinh thần | Mình cảm thấy cạn năng lượng, kể cả khi chỉ làm những việc quen thuộc hằng ngày. | Khó khăn | R02 |
-| Q04 | Giấc ngủ và phục hồi | Sau khi ngủ dậy, mình cảm thấy cơ thể và tâm trí đã được nghỉ ngơi. | Trải nghiệm tích cực | R04, R02 |
-| Q05 | Kết nối và cảm giác cô đơn | Dù xung quanh có những người khác, đôi lúc mình vẫn cảm thấy thiếu một sự kết nối thật sự. | Khó khăn | R05 |
-| Q06 | Khả năng định hướng và kiểm soát | Mình thấy khó xác định bước tiếp theo khi đối diện với những thay đổi hoặc lựa chọn trong cuộc sống. | Khó khăn | R01 |
-| Q07 | Sự tử tế với bản thân | Khi mắc lỗi hoặc chưa làm tốt một việc, mình vẫn có thể đối xử với bản thân bằng sự dịu dàng. | Trải nghiệm tích cực | R06 |
-| Q08 | Cân bằng giữa trách nhiệm và nghỉ ngơi | Mình có thể dành một khoảng thời gian cho riêng mình mà không bị cuốn trở lại vào những việc phải làm. | Trải nghiệm tích cực | R03 |
-| Q09 | Niềm vui trong đời sống | Mình tìm thấy niềm vui trong những điều nhỏ bé của cuộc sống hằng ngày. | Trải nghiệm tích cực | R02 |
-| Q10 | Cảm nhận về sự hỗ trợ | Khi gặp chuyện khó khăn, mình cảm thấy có người mà mình có thể tìm đến để chia sẻ. | Trải nghiệm tích cực | R07 |
+| Q01 | Perceived stress | Mình cảm thấy những trách nhiệm và việc cần làm vượt quá khả năng hiện có của mình. | NEGATIVE | R01 — verified |
+| Q02 | Mental detachment | Trong lúc nghỉ ngơi, mình khó tạm gác những suy nghĩ về trách nhiệm. | NEGATIVE | R03 — pending; R01 — verified |
+| Q03 | Emotional energy | Mình cảm thấy thiếu năng lượng cho những sinh hoạt thường ngày. | NEGATIVE | R02 — verified |
+| Q04 | Sleep recovery | Mình cảm thấy được nghỉ ngơi sau khi ngủ. | POSITIVE | R04, R02 — verified |
+| Q05 | Loneliness | Mình cảm thấy thiếu một kết nối có ý nghĩa với người khác. | NEGATIVE | R05 — verified |
+| Q06 | Perceived control | Mình thấy khó xác định một bước tiếp theo phù hợp khi có những thay đổi hoặc lựa chọn trong cuộc sống. | NEGATIVE | R01 — verified |
+| Q07 | Self-compassion | Mình có thể đối xử với bản thân bằng sự dịu dàng khi mọi việc chưa diễn ra như mong muốn. | POSITIVE | R06 — pending |
+| Q08 | Recovery balance | Mình có thể dành thời gian cho những hoạt động thư giãn mà mình lựa chọn. | POSITIVE | R03 — pending |
+| Q09 | Positive emotion | Mình tìm thấy niềm vui trong những điều nhỏ bé của cuộc sống hằng ngày. | POSITIVE | R02 — verified |
+| Q10 | Social support | Khi gặp chuyện khó khăn, mình cảm thấy có người mà mình có thể tìm đến để chia sẻ. | POSITIVE | R07 — pending |
 
-## Cách đọc nguồn
+## Các sửa đổi trọng tâm
 
-- R01 gợi ý khái niệm áp lực cảm nhận và khả năng kiểm soát chủ quan; PSS gốc có khung thời gian một tháng. Q01/Q06 không phải câu hỏi PSS.
-- R02 gợi ý các khía cạnh hạnh phúc chủ quan; WHO-5 gốc có sáu mức và cách tính điểm riêng. Q03/Q04/Q09 không tái tạo WHO-5.
-- R03 cung cấp bối cảnh về thư giãn, tách rời tâm lý và phục hồi liên quan đến công việc; Q02/Q08 không phải bản dịch REQ.
-- R04 là hướng dẫn chính thức về giấc ngủ; Q04 không sàng lọc rối loạn giấc ngủ.
-- R05 gợi ý phân biệt cô đơn chủ quan với việc ở một mình; Q05 không phải thang UCLA.
-- R06/R07 lần lượt gợi ý lòng tử tế với bản thân và cảm nhận có hỗ trợ xã hội; Q07/Q10 không tái tạo các thang đo đó.
+- Q02 bỏ từ “lo lắng” để không nhập khái niệm tách rời tâm trí với chẩn đoán lo âu.
+- Q05 bỏ “đôi lúc” và giả định người chơi đang ở cạnh người khác; nhãn đáp ứng đã đo tần suất.
+- Q06 giữ câu hỏi về một bước tiếp theo, không gọi là purpose/life purpose.
+- Q07 bỏ giả định rằng người chơi đã mắc lỗi.
+- Q08 hỏi về thời gian cho hoạt động người chơi tự chọn, tách khỏi Q02 về suy nghĩ trách nhiệm còn vướng trong lúc nghỉ.
+- Q01, Q03 và Q04 được rút gọn để tần suất của đáp án áp dụng trực tiếp lên trải nghiệm, không lặp trạng từ tần suất trong câu.
 
-Toàn bộ câu hỏi dùng kỳ hồi tưởng 14 ngày. Câu trả lời chỉ chọn hoa theo nội dung trò chơi; không được cộng thành điểm, so sánh với ngưỡng hoặc dùng để suy luận tình trạng sức khỏe.
+## Cách diễn giải
+
+`NEGATIVE` chỉ hướng của trải nghiệm khó khăn; `POSITIVE` chỉ hướng của trải nghiệm tích cực. Không đảo chiều đáp án, không cộng điểm và không tạo kết luận toàn cục. 50 mục trong `response-interpretations.json` ghi rõ giới hạn từng câu/mức. Mức thấp ở mục tích cực không phải bằng chứng rối loạn; mức cao ở mục khó khăn không phải mức độ lâm sàng.
+
+## Quy trình và giới hạn
+
+R01/PSS-10 có khung một tháng và năm mức; R02/WHO-5 có năm mục, hai tuần và sáu mức. Đây chỉ là nguồn khái niệm/phương pháp; nội dung My Bouquet không sao chép và không tương đương thang chuẩn hóa. R03/R06/R07 đang chờ xác minh nội dung nguồn sơ cấp. Cần chuyên gia ngôn ngữ và chuyên môn đánh giá nội dung trước khi tuyên bố tính phù hợp đo lường.
