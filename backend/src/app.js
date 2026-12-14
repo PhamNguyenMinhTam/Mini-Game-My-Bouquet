@@ -4,6 +4,7 @@ import {resolveAppConfig} from './config/appConfig.js';
 import healthRoutes from './routes/healthRoutes.js';
 import flowerRoutes from './routes/flowerRoutes.js';
 import letterRoutes from './routes/letterRoutes.js';
+import bouquetRoutes from './routes/bouquetRoutes.js';
 import {notFoundHandler} from './middleware/notFoundHandler.js';
 import {errorHandler} from './middleware/errorHandler.js';
 
@@ -15,11 +16,12 @@ export function createApp({origins} = {}) {
     origin(origin, done) {
       done(null, !origin || allowedOrigins.has(origin));
     },
-    methods: ['GET', 'OPTIONS'],
+    methods: ['GET', 'POST', 'OPTIONS'],
   }));
   app.use(healthRoutes);
   app.use(flowerRoutes);
   app.use(letterRoutes);
+  app.use(bouquetRoutes);
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;

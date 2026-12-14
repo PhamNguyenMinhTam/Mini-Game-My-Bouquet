@@ -18,7 +18,7 @@
 
 ## Giới hạn sản phẩm và kiểm thử
 
-- `knowledge-base/v2/` là vùng dữ liệu độc lập. Bước này không đưa 10 câu hỏi vào ứng dụng đang chạy, không thay đổi API và không thay thế gameplay 5 câu/25 hoa.
+- STEP 03 đưa 10 câu hỏi, 50 hoa và thư V2 vào gameplay; đây vẫn là trải nghiệm tự suy ngẫm, không thay thế công cụ y tế.
 - Kiểm thử tự động xác nhận cấu trúc, ánh xạ, tham chiếu chéo và xử lý đầu vào; chúng không xác nhận chất lượng tâm lý, tính phù hợp văn hóa hoặc trải nghiệm người dùng.
 - Chưa có nghiên cứu người dùng, đánh giá chuyên gia, kiểm chứng bản dịch, kiểm toán toàn bộ taxonomy hay thử nghiệm triển khai sản xuất cho bộ dữ liệu v2.
 

@@ -9,7 +9,9 @@ flowchart TD
   App --> Feature[Questionnaire, bouquet, care, customization and journal UI]
   App --> Storage[storage/gameStorage.js]
   App --> LetterService[services/letterService.js]
-  LetterService --> API[GET /api/letters/:combination]
+  LetterService --> V2API[GET questions / flowers, POST compose]
+  LetterService --> LegacyAPI[GET /api/letters/:combination]
+  KnowledgeBase[knowledge-base/runtime.js] --> App
   App --> Graphics[graphics and scene modules]
   App --> Audio[audio/useGameAudio.js]
 ```
@@ -25,19 +27,20 @@ flowchart LR
   Controllers --> Validators[Request validators]
   Controllers --> Services[Services]
   Services --> Repositories[JSON repositories]
-  Repositories --> Data[Flowers and legacy letter JSON]
+  Repositories --> Data[Legacy flower and letter JSON]
+  Services --> RuntimeKB[knowledge-base/runtime.js]
   Controllers --> Response[Existing HTTP response]
 ```
 
-The JSON repositories load existing flower and letter data at module initialization, matching the prior in-memory lookup behavior. No database or dynamic letter generation is introduced.
+The legacy JSON repository retains existing letter lookup behavior. V2 composition validates ten answers and creates five deterministic paragraphs from the selected messages; it does not enumerate all possible bouquets or store player answers. Both deployables require the root-level `knowledge-base/` module in their build context.
 
 ## Deployment and shared data
 
-Vercel builds from the `frontend/` project root and Render builds from `backend/`. A root-level shared import is therefore not safe for production. The two flower JSON files remain deployment-local, byte-identical copies; a frontend test checks consistency. This avoids changing the project-root or build-context settings.
+Vercel uses `frontend/` and Render uses `backend/` as their project roots. Since both import a root-level shared runtime, the Vercel build must include source files outside `frontend/`, and Render's build context must include the sibling `knowledge-base/` folder. The two legacy flower JSON files remain deployment-local, byte-identical copies; a frontend test checks consistency.
 
 ## Existing data flows
 
-- Questionnaire answers remain five integers from `0` through `4`.
-- Bouquet IDs remain the existing base-five mapping.
-- The client retains the `my-bouquet-excel-v2` LocalStorage key and version-2 format.
-- Letter combinations remain five digits from `1` through `5`; the backend looks them up in five legacy JSON files.
+- V2 questionnaire answers are ten integers from `0` through `4`, persisted in save schema 3.
+- V2 bouquet IDs are direct base-five encodings across 9,765,625 possible combinations.
+- The client retains the `my-bouquet-excel-v2` key and migrates version-2 saves into distinct legacy fields.
+- Legacy letter combinations remain five digits from `1` through `5`; the backend looks them up in five existing JSON files.

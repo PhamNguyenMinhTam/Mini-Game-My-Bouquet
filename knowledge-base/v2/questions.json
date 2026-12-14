@@ -8,10 +8,7 @@
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "ACKNOWLEDGEMENT",
-    "researchSourceIds": ["R01"],
-    "rationale": "Gợi mở cảm nhận chủ quan về việc yêu cầu hằng ngày vượt quá khả năng xoay xở mà không gắn nhãn bệnh lý.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "ACKNOWLEDGEMENT"
   },
   {
     "id": "Q02",
@@ -22,10 +19,7 @@
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "ACKNOWLEDGEMENT",
-    "researchSourceIds": ["R03", "R01"],
-    "rationale": "Gợi mở khả năng tạm rời suy nghĩ về trách nhiệm trong thời gian nghỉ; câu trả lời không dùng để suy luận rối loạn lo âu.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "ACKNOWLEDGEMENT"
   },
   {
     "id": "Q03",
@@ -36,10 +30,7 @@
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "RECOVERY",
-    "researchSourceIds": ["R02"],
-    "rationale": "Phản ánh cảm nhận về năng lượng chủ quan; mệt mỏi có thể có nhiều nguyên nhân và không được diễn giải thành kiệt sức nghề nghiệp.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "RECOVERY"
   },
   {
     "id": "Q04",
@@ -50,10 +41,7 @@
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "RECOVERY",
-    "researchSourceIds": ["R04", "R02"],
-    "rationale": "Gợi mở cảm nhận chủ quan về sự hồi phục sau giấc ngủ; không suy luận rối loạn giấc ngủ hoặc đưa ra điều trị.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "RECOVERY"
   },
   {
     "id": "Q05",
@@ -64,10 +52,7 @@
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "CONNECTION",
-    "researchSourceIds": ["R05"],
-    "rationale": "Phân biệt cảm nhận thiếu kết nối có ý nghĩa với việc chỉ đang ở gần người khác; không đồng nhất cô đơn chủ quan với cô lập xã hội.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "CONNECTION"
   },
   {
     "id": "Q06",
@@ -78,10 +63,7 @@
     "polarity": "NEGATIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "PERSPECTIVE",
-    "researchSourceIds": ["R01"],
-    "rationale": "Gợi mở sự không chắc chắn khi đối diện yêu cầu cuộc sống; đây không phải câu hỏi đã được xác nhận về mục đích sống.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "PERSPECTIVE"
   },
   {
     "id": "Q07",
@@ -92,10 +74,7 @@
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "PERSPECTIVE",
-    "researchSourceIds": ["R06"],
-    "rationale": "Gợi mở lòng tử tế với bản thân trong lúc mắc lỗi hoặc chưa hoàn thành như mong muốn; không sao chép mục hỏi của thang đo.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "PERSPECTIVE"
   },
   {
     "id": "Q08",
@@ -106,10 +85,7 @@
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "RECOVERY",
-    "researchSourceIds": ["R03"],
-    "rationale": "Gợi mở thời gian cá nhân và khả năng thư giãn, tách khỏi trách nhiệm để phục hồi.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "RECOVERY"
   },
   {
     "id": "Q09",
@@ -120,10 +96,7 @@
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "ENCOURAGEMENT",
-    "researchSourceIds": ["R02"],
-    "rationale": "Gợi mở cảm xúc tích cực và sự tận hưởng trong sinh hoạt thường ngày, không xem câu trả lời là thước đo sức khỏe.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "ENCOURAGEMENT"
   },
   {
     "id": "Q10",
@@ -134,9 +107,6 @@
     "polarity": "POSITIVE",
     "responseScaleId": "frequency_5",
     "referencePeriodDays": 14,
-    "narrativeGroup": "CONNECTION",
-    "researchSourceIds": ["R07"],
-    "rationale": "Gợi mở cảm nhận chủ quan về sự sẵn có của hỗ trợ tinh thần, không suy luận quy mô hay chất lượng mạng lưới xã hội.",
-    "wordingType": "original_research_informed"
+    "narrativeGroup": "CONNECTION"
   }
 ]

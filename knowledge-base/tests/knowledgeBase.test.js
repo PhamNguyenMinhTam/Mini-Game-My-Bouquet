@@ -7,9 +7,17 @@ import {
   resolveBouquet,
   resolveFlower,
   resolveMessage,
+  decodeBouquetId,
+  decodeCombinationKey,
+  encodeBouquetId,
+  encodeCombinationKey,
+  createBouquetIdentity,
+  normalizeAnswers,
+  validateAnswerMap,
   validateAnswer,
   validateKnowledgeBase,
 } from '../index.js';
+import {runtimeKnowledgeBase} from '../runtime.js';
 
 test('Version 2 contains the complete and internally valid research dataset', () => {
   assert.deepEqual(validateKnowledgeBase(knowledgeBase), []);
@@ -25,6 +33,17 @@ test('Version 2 contains the complete and internally valid research dataset', ()
   const lotusEvidence = knowledgeBase.flowerEvidence.find(item => item.flowerId === 'F005');
   assert.equal(lotusEvidence.type, 'botanical_metaphor');
   assert.equal(lotusEvidence.sourceId, 'B01');
+});
+
+test('Runtime data omits research-only source references and rationales', () => {
+  assert.equal('researchSourceIds' in runtimeKnowledgeBase.questions[0], false);
+  assert.equal('rationale' in runtimeKnowledgeBase.questions[0], false);
+  assert.equal('mappingRationale' in runtimeKnowledgeBase.flowers[0], false);
+  assert.equal('evidenceIds' in runtimeKnowledgeBase.flowers[0], false);
+  assert.equal('contentType' in runtimeKnowledgeBase.messages[0], false);
+  assert.equal('purpose' in runtimeKnowledgeBase.narrativeGroups[0], false);
+  assert.equal('researchSourceIds' in knowledgeBase.questions[0], true);
+  assert.equal('mappingRationale' in knowledgeBase.flowers[0], true);
 });
 
 test('Every question and response level has one matching flower and message', () => {
@@ -66,4 +85,40 @@ test('Validator rejects unsupported affirmative claims but accepts clear negatio
   const valid = structuredClone(knowledgeBase);
   valid.questions[3].rationale = 'Câu trả lời không dùng để chẩn đoán hoặc đưa ra điều trị.';
   assert.deepEqual(validateKnowledgeBase(valid), []);
+});
+
+test('Base-five identities cover the full range and preserve leading zeros', () => {
+  const vectors = [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+    [0, 1, 2, 3, 4, 0, 1, 2, 3, 4],
+  ];
+  assert.equal(encodeBouquetId(vectors[0]), 1);
+  assert.equal(encodeBouquetId(vectors[1]), 9765625);
+  for (const answers of vectors) {
+    const id = encodeBouquetId(answers);
+    assert.deepEqual(decodeBouquetId(id), answers);
+    assert.deepEqual(decodeCombinationKey(encodeCombinationKey(answers)), answers);
+  }
+  assert.deepEqual(createBouquetIdentity(vectors[0]), {
+    numericId: 1,
+    combinationKey: '0000000000',
+    bouquetKey: 'v2-0000000000',
+    knowledgeBaseVersion: '2.0.0',
+  });
+  assert.throws(() => decodeBouquetId(0), RangeError);
+  assert.throws(() => decodeBouquetId(9765626), RangeError);
+  assert.throws(() => decodeBouquetId(1, 60, 10), RangeError);
+  assert.throws(() => encodeBouquetId(vectors[0], 4), RangeError);
+  assert.throws(() => decodeCombinationKey('0000000005'), RangeError);
+});
+
+test('Questionnaire records normalize by canonical question order and reject duplicate or extra IDs', () => {
+  const records = knowledgeBase.questions.slice().reverse().map(question => ({questionId: question.id, value: 0}));
+  assert.deepEqual(normalizeAnswers(records), Array(10).fill(0));
+  assert.equal(validateAnswerMap(Object.fromEntries(knowledgeBase.questions.map(question => [question.id, 0]))).Q01, 0);
+  assert.throws(() => validateAnswerMap({Q01: 0}, {allowIncomplete: false}));
+  assert.throws(() => validateAnswerMap({Q01: 0, Q99: 1}, {allowIncomplete: true}));
+  assert.throws(() => normalizeAnswers([...records.slice(1), records[1]]));
+  assert.throws(() => normalizeAnswers(records, '1.0.0'));
 });

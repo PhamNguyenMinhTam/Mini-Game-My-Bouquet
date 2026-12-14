@@ -1,4 +1,4 @@
-import {knowledgeBase} from '../index.js';
+import {runtimeKnowledgeBase as knowledgeBase} from '../runtime.js';
 
 const indexes = new WeakMap();
 

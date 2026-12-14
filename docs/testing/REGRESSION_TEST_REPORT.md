@@ -1,22 +1,20 @@
 # Regression test report
 
-## Baseline
+## Automated results
 
-- Frontend tests: 5 passed before the refactor.
-- Backend tests: could not start before dependency installation because `express` was not installed in the workspace.
+| Suite/check | Result |
+|---|---:|
+| Frontend (`npm test`) | 9 passed, 0 failed |
+| Backend (`npm test`) | 4 passed, 0 failed |
+| Knowledge base (`npm test`) | 7 passed, 0 failed |
+| Frontend production build | Passed with `VITE_API_URL=https://api.example.com` for build-time URL validation |
+| Production-bundle research-data check | Passed: research-only metadata/source fields absent |
+| Letter-composer benchmark | 100, 1,000 and 10,000 compositions completed; see [benchmark](../step03/BENCHMARK.md) |
 
-## Refactored checks
+The frontend suite covers ten questions, five response levels including zero, 50 stable flowers, base-five IDs, ten-flower resolution, legacy data compatibility, version-2 save migration and version-3 validation. The backend suite covers legacy endpoints plus V2 data, request validation, CORS, size limits, deterministic five-paragraph letters and trace IDs. Knowledge-base tests validate the complete research dataset while asserting that runtime records omit research-only metadata.
 
-The frontend test suite verifies all 3,125 letter mappings, 25 sprite definitions, answer/bouquet calculations, save normalization, local-date behavior, matching deployment-local flower data, and storage normalization.
+## Browser integration check
 
-The backend HTTP suite covers the existing root, hello, health, flower, and letter endpoints; valid/invalid letter combinations; CORS; unknown paths; and the frontend fetch wrapper.
+On the local development app, completed all ten questions with answer `0`, navigated back from question 2, changed the first answer and restored it to `0`, then submitted the questionnaire. The result was bouquet ID `1` / key `v2-0000000000`, with 10 flowers and `Sổ hoa 10/50`. Customized the vase and room, opened the generated letter, and verified five paragraph blocks with the opening and closing appearing once each. After reload, the saved bouquet remained available and the letter could be opened again. At a 390 px viewport, the header, interaction panel and letter card stayed within the viewport width.
 
-## Results
-
-- Frontend tests: 7 passed, 0 failed.
-- Backend tests: 1 passed, 0 failed. The test starts an ephemeral HTTP server and checks the existing endpoint contracts.
-- Frontend production build: passed with `VITE_API_URL` set to a valid example origin for build validation; no deployment was performed.
-- Browser startup: the development page rendered after the component extraction fix. Full click-through gameplay was not completed in the browser session.
-- `git diff --check`: passed.
-
-Dependency installation reported npm audit advisories (2 high for frontend dependencies; 1 high and 1 moderate for backend dependencies). Dependency versions were not changed as part of this structural refactor.
+The production build was performed locally only; no deploy was run. This was a browser integration check, not a human usability study or production-device matrix.

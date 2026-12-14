@@ -1,15 +1,49 @@
 import {defaults, customizationSizes} from '../config/customization.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
+import {manifest, questions} from '../../../knowledge-base/runtime.js';
 
 export const STORAGE_KEY = 'my-bouquet-excel-v2';
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
+
+const emptyAnswers = () => Object.fromEntries(questions.map(question => [question.id, null]));
+const emptyBouquet = () => ({
+  instanceId: null,
+  bouquetId: null,
+  combinationKey: null,
+  bouquetKey: null,
+  knowledgeBaseVersion: null,
+  compositionVersion: null,
+  answers: [],
+  flowerIds: [],
+  positions: arrangementDefaults.map(position => ({...position})),
+  letter: null,
+});
 
 export function createDefaultSave() {
   return {
     version: SAVE_VERSION,
-    answers: [],
-    unlocked: [],
+    knowledgeBaseVersion: manifest.version,
+    questionnaire: {
+      currentQuestionIndex: 0,
+      answers: emptyAnswers(),
+      status: 'not_started',
+    },
+    activeBouquet: emptyBouquet(),
+    legacyBouquet: {
+      answers: [],
+      flowerIds: [],
+      positions: arrangementDefaults.slice(0, 5).map(position => ({...position})),
+      complete: false,
+    },
+    legacyQuestionnaire: {
+      answers: [],
+      status: 'not_started',
+    },
+    flowerJournal: {
+      unlockedFlowerIds: [],
+      legacyUnlockedIds: [],
+    },
     custom: {...defaults},
     positions: arrangementDefaults.map(position => ({...position})),
     hasVase: false,

@@ -2,36 +2,64 @@ import React from 'react';
 import Btn from '../../components/common/Btn.jsx';
 import {Icon, FlowerIcon} from '../../graphics/pixel-art.jsx';
 
-export default function QuestionnaireScreen({step, choice, setChoice, sound, levels, themes, questions, flowers, collect, save, update}) {
+export default function QuestionnaireScreen({
+  step,
+  question,
+  questionCount,
+  groupTitle,
+  selectedValue,
+  levels,
+  referencePeriodLabel,
+  selectedFlower,
+  busy,
+  error,
+  onSelect,
+  onNext,
+  onPrevious,
+  onRestart,
+}) {
   return <>
     <div className="question-heading">
-      <span className="tiny-label">{themes[step]}</span>
-      <span className="question-count">{step + 1} / {questions.length}</span>
+      <span className="tiny-label">{groupTitle}</span>
+      <span className="question-count">Câu hỏi {step + 1}/{questionCount}</span>
     </div>
-    <div className="heart-progress">
-      {questions.map((_, index) => <Icon key={index} name="heart" size={17} className={index <= step ? 'lit' : ''}/>)}
+    <div className="heart-progress" aria-label={`Đã trả lời ${step + (selectedValue !== null ? 1 : 0)} trên ${questionCount} câu`}>
+      {Array.from({length: questionCount}, (_, index) =>
+        <Icon key={index} name="heart" size={14} className={index < step || (index === step && selectedValue !== null) ? 'lit' : ''}/>)}
     </div>
-    <h2 className="reflection-question" key={step}>{questions[step]}</h2>
-    <p className="selection-hint">Điều nào gần với bạn nhất hôm nay?</p>
-    <div className="answer-choices" role="radiogroup" aria-label="Mức độ giống bạn">
-      {levels.map((label, index) => <label className={`answer-option ${choice === index ? 'chosen' : ''}`} key={index}>
-        <input type="radio" name="answer" checked={choice === index} onChange={() => {setChoice(index); sound()}}/>
-        <span className="level-number">{index + 1}</span><span>{label}</span><Icon name="heart" size={14}/>
+    <p className="reference-period">{referencePeriodLabel}</p>
+    <h2 className="reflection-question" key={question.id}>{question.text}</h2>
+    <p className="selection-hint">Chọn tần suất gần với trải nghiệm của bạn.</p>
+    <div className="answer-choices" role="radiogroup" aria-label={`Câu hỏi ${step + 1}, tần suất trong hai tuần gần đây`}>
+      {levels.map(level => <label className={`answer-option ${selectedValue === level.value ? 'chosen' : ''}`} key={level.value}>
+        <input
+          type="radio"
+          name={question.id}
+          checked={selectedValue === level.value}
+          onChange={() => onSelect(question.id, level.value)}
+          disabled={busy}
+        />
+        <span className="level-number">{level.value}</span>
+        <span>{level.label}</span>
+        <Icon name="heart" size={14}/>
       </label>)}
     </div>
-    <div className={`flower-reveal ${choice !== null ? 'revealed' : ''}`} aria-live="polite">
-      {choice !== null
-        ? <><FlowerIcon id={step * levels.length + choice}/><div><small>BÔNG HOA ĐÃ TÌM THẤY BẠN</small><strong>{flowers[step * levels.length + choice].name}</strong><p>{flowers[step * levels.length + choice].meaning}</p></div></>
+    <div className={`flower-reveal ${selectedFlower ? 'revealed' : ''}`} aria-live="polite">
+      {selectedFlower
+        ? <><FlowerIcon id={selectedFlower.index} generic name={selectedFlower.vietnameseName}/><div><small>GỢI Ý HOA CHO LỰA CHỌN NÀY</small><strong>{selectedFlower.vietnameseName}</strong><p>Hình minh họa tạm thời · {selectedFlower.symbolicTheme}</p></div></>
         : <><Icon name="star"/><p>Một bông hoa đang chờ hé nở…</p></>}
     </div>
-    <Btn primary className="wide" icon="flower" disabled={choice === null} onClick={collect}>
-      {step === questions.length - 1 ? 'Nhận hoa & cùng cắm bình' : 'Nhận bông hoa này'}
-    </Btn>
-    {step > 0 && <button className="text-button" onClick={() => {
-      const last = save.answers.at(-1);
-      update({answers: save.answers.slice(0, -1)});
-      setChoice(last);
-      sound();
-    }}>← Quay lại câu trước</button>}
+    {error && <div className="questionnaire-error" role="alert">
+      <p>{error}</p>
+      <Btn onClick={onNext} disabled={busy || selectedValue === null}>Thử gửi lại câu trả lời</Btn>
+    </div>}
+    {busy && <p className="request-status" role="status">Đang xếp những bông hoa và viết lá thư cho bạn…</p>}
+    <div className="question-navigation">
+      {step > 0 && <Btn onClick={onPrevious} disabled={busy}>← Câu trước</Btn>}
+      <Btn primary className={step > 0 ? '' : 'wide'} disabled={selectedValue === null || busy} onClick={onNext}>
+        {busy ? 'Đang chuẩn bị…' : step === questionCount - 1 ? 'Hoàn thành & nhận bó hoa' : 'Câu tiếp theo →'}
+      </Btn>
+    </div>
+    <button className="text-button" onClick={onRestart} disabled={busy}>Bắt đầu lại bộ câu hỏi</button>
   </>;
 }
