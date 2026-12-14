@@ -1,14 +1,7 @@
 import React, {memo, useId} from 'react';
-import {curtainColors} from '../../config/customization.js';
+import {curtainColors, frameColors} from '../../config/customization.js';
 import {SkyLights, Stars} from './SkyDetails.jsx';
-
-const openings = [
-  'M11 82V24H16V16H23V9H73V16H80V24H85V82Z',
-  'M9 9H87V82H9Z',
-  'M24 9H72V15H80V22H86V69H80V76H72V82H24V76H16V69H10V22H16V15H24Z',
-  'M5 11H91V82H5Z',
-  'M9 31L48 3L87 31V82H9Z',
-];
+import {WINDOW_TRANSFORM, windowProfiles} from './sceneGeometry.js';
 
 // The left panel is mirrored about the window center line.
 const fabrics = [
@@ -60,10 +53,47 @@ function Curtains({style, color, pattern, uid}) {
   </>;
 }
 
-export default memo(function RoomWindow({shape, curtainStyle, curtainColor, curtainPattern}) {
+function framePalette(index) {
+  const edge = frameColors[index]?.[1] ?? frameColors[0][1];
+  return {
+    edge,
+    sill: index ? edge : '#9b7893',
+    highlight: index ? `color-mix(in srgb, ${edge}, #fff4e6 54%)` : '#d8b6bb',
+    glint: index ? `color-mix(in srgb, ${edge}, #fff4e6 80%)` : '#fff4e6',
+  };
+}
+
+function WindowFrame({opening, palette}) {
+  return <>
+    <path d={opening} fill="none" stroke={palette.edge} strokeWidth="3.5"/>
+    <path d={opening} fill="none" stroke={palette.highlight} strokeWidth="1.2"/>
+    <path d="M2 84H94V88H2ZM5 89H92V91H5Z" fill={palette.sill}/>
+    <path d="M2 84H94V86H2Z" fill={palette.glint}/>
+  </>;
+}
+
+export function WindowThumbnail({custom, curtains = false}) {
   const uid = useId();
-  const opening = openings[shape] ?? openings[0];
-  return <g className="room-window" transform="translate(4 13) scale(.98 1.37)">
+  const {path, bars = 'M48 5V82M5 49H91'} = windowProfiles[custom.window] ?? windowProfiles[0];
+  const palette = framePalette(custom.frameColor);
+  return <svg viewBox="-4 -2 104 97" aria-hidden="true" shapeRendering="crispEdges">
+    <defs><clipPath id={uid}><path d={path}/></clipPath></defs>
+    <g clipPath={`url(#${uid})`}>
+      <path d="M0 0H96V84H0Z" fill="#b7dce9"/>
+      <path d="M0 65H25V58H45V69H66V59H96V84H0Z" fill="#91ae84"/>
+      <path d={bars} stroke={palette.glint} strokeWidth="3"/>
+    </g>
+    <WindowFrame opening={path} palette={palette}/>
+    {curtains && <Curtains style={custom.curtainStyle} color={custom.curtainColor} pattern={custom.curtainPattern} uid={uid}/>}
+  </svg>;
+}
+
+export default memo(function RoomWindow({shape, frameColor, curtainStyle, curtainColor, curtainPattern}) {
+  const uid = useId();
+  const {path: opening, bars} = windowProfiles[shape] ?? windowProfiles[0];
+  const palette = framePalette(frameColor);
+  const {x, y, scaleX, scaleY} = WINDOW_TRANSFORM;
+  return <g className="room-window" data-window-style={shape} transform={`translate(${x} ${y}) scale(${scaleX} ${scaleY})`}>
     <defs><clipPath id={`${uid}-opening`}><path d={opening}/></clipPath></defs>
     <path d={opening} transform="translate(2 2)" stroke="#74566f" strokeWidth="7" fill="none" opacity=".25"/>
     <g className="window-outdoors" clipPath={`url(#${uid}-opening)`}>
@@ -80,14 +110,11 @@ export default memo(function RoomWindow({shape, curtainStyle, curtainColor, curt
         <path d="M22 72V56H25V50H34V54H38V68H31V75H28V68H22ZM79 75V60H82V54H89V59H93V72H86V77H83V71H79Z"/>
       </g>
       <path d="M14 19H31V21H26V23H21V25H14ZM54 59H67V61H63V63H59V65H54Z" fill="#f8fdff" opacity=".32"/>
-      <path d="M49 4V85M0 50H96" stroke="#937487" strokeWidth="3"/>
-      <path d="M47.5 4V85M0 48.5H96" stroke="#fff4e6" strokeWidth="2.2"/>
+      <path d={bars ?? 'M49 4V85M0 50H96'} stroke={palette.edge} strokeWidth="3"/>
+      <path d={bars ?? 'M47.5 4V85M0 48.5H96'} stroke={palette.glint} strokeWidth="2.2" transform={bars ? 'translate(-.6 -.6)' : undefined}/>
       <path d={opening} stroke="#584459" strokeWidth="7" opacity=".24" fill="none"/>
     </g>
-    <path d={opening} fill="none" stroke="#967287" strokeWidth="3.5"/>
-    <path d={opening} fill="none" stroke="#d8b6bb" strokeWidth="1.2"/>
-    <path d="M2 84H94V88H2ZM5 89H92V91H5Z" fill="#9b7893"/>
-    <path d="M2 84H94V86H2Z" fill="#fff4e6"/>
+    <WindowFrame opening={opening} palette={palette}/>
     <Curtains style={curtainStyle} color={curtainColor} pattern={curtainPattern} uid={uid}/>
   </g>;
 });

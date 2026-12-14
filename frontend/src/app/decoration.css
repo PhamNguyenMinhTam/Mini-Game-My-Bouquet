@@ -1,0 +1,82 @@
+.decoration-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.decoration-tabs .palette-peach {
+  --button-bg: #f6d0b9;
+  --button-highlight: #ffe9d7;
+  --button-shadow: #d3a68c;
+  --button-edge: #a2745d;
+  --button-ink: #603d31;
+}
+.decoration-tabs button {
+  min-height: 42px;
+  padding: 4px 5px;
+  font: 700 19px/1 var(--game-pixel-font);
+  gap: 5px;
+}
+.decoration-tabs button svg { width: 15px; height: 15px; }
+.decoration-tabs button[aria-pressed="true"] { outline: 2px solid var(--button-ink); outline-offset: -5px; }
+
+.decoration-options {
+  max-height: min(55dvh, 530px);
+  overflow: auto;
+  padding: 4px 6px 9px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.decoration-options .custom-group { min-width: 0; margin: 0 0 15px; padding: 0; border: 0; }
+.decoration-options .custom-group legend { font: 720 22px/1.15 var(--game-pixel-font); margin-bottom: 8px; }
+.decoration-options .choice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.decoration-options .color-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.gameplay-screen .decoration-options .choice-tile {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 42px 1fr;
+  gap: 3px;
+  min-width: 0;
+  min-height: 79px;
+  padding: 4px;
+  font: 650 17px/1.03 var(--game-pixel-font);
+  background: var(--game-card);
+  color: var(--game-ink);
+  border: 2px solid var(--game-edge);
+  box-shadow: inset 0 2px var(--game-raised), 0 3px var(--game-shadow);
+}
+.gameplay-screen .decoration-options .choice-tile[aria-pressed="true"] {
+  background: var(--game-selected);
+  border-color: var(--game-accent);
+}
+.gameplay-screen .decoration-options .choice-tile:active { transform: translateY(2px); box-shadow: inset 0 2px var(--game-raised); }
+.gameplay-screen .decoration-options .choice-tile > span:last-child { font: inherit; overflow-wrap: anywhere; }
+.gameplay-screen .decoration-options .choice-grid .choice-tile > svg { width: 100%; height: 42px; }
+.gameplay-screen .decoration-options :is(.window-curtain,.room-object-flame,.room-object-leaves,.room-pet-eyes,.room-pet-tail) { animation: none; }
+.gameplay-screen .decoration-options .color-grid .choice-tile { grid-template-rows: 1fr; width: 100%; height: auto; min-height: 42px; }
+.decoration-options .swatch {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 28px;
+  border: 1px solid #766275;
+  box-shadow: inset 0 2px #fff5e480;
+}
+.decoration-options .swatch b { background: #fff5df; color: #422b41; padding: 0 3px; border: 1px solid #422b41; }
+
+.room-decoration[data-lamp-on="true"] .room-object-lamp-glow { opacity: .44; }
+.room[data-light="night"] .room-object-lamp-glow { visibility: hidden; }
+.room-object-flame { transform-origin: 13px 7px; animation: room-flame-flicker 1.15s steps(2,end) infinite alternate; }
+.room-object-leaves { transform-origin: 13px 18px; animation: room-leaf-sway 7s ease-in-out infinite; }
+@keyframes room-flame-flicker { 0% {transform: scale(.86, 1.05)} 100% {transform: scale(1.15, .83); opacity: .83} }
+
+@media (max-width: 840px) {
+  .gameplay-screen .screen-custom .room-panel { position: sticky; top: 0; z-index: 2; }
+  .gameplay-screen .screen-custom .room { max-height: min(40dvh, 320px); }
+  .decoration-options { max-height: none; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-object-flame, .room-object-leaves { animation: none; }
+  .gameplay-screen .decoration-options .choice-tile:is(:hover,:active) { transform: none; }
+}

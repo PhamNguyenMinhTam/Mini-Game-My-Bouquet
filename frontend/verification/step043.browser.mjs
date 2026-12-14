@@ -3,6 +3,9 @@ import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {careActivities} from '../src/features/daily-care/dailyCareModel.js';
+import {customizationSizes} from '../src/config/customization.js';
+import {vaseGeometry} from '../src/graphics/bouquet/arrangementEngine.js';
+import {windowLightAnchor} from '../src/graphics/scene/sceneGeometry.js';
 
 const {chromium} = await import(process.env.PLAYWRIGHT_CORE_PATH
   ? pathToFileURL(process.env.PLAYWRIGHT_CORE_PATH).href
@@ -68,6 +71,83 @@ try {
   const room=()=>page.locator('.room').evaluate(e=>Array.from(e.querySelectorAll('*')).filter(n=>!n.closest('.window-outdoors')).map(n=>[n.getAttribute('transform'),getComputedStyle(n).fill,getComputedStyle(n).stroke,getComputedStyle(n).opacity]));
   const sky=()=>page.locator('.window-outdoors > path').first().evaluate(e=>getComputedStyle(e).fill);
   const modes=page.locator('.palette-mode');
+  const customized = {
+    shape: 14, color: 6, decor: 7, wall: 11, pattern: 9, window: 9, frameColor: 3,
+    curtainStyle: 4, curtainColor: 8, curtainPattern: 6, tableStyle: 7, tableColor: 9,
+    clothStyle: 5, clothColor: 2, clothPattern: 8, item: 7,
+  };
+  const categories = [
+    ['Bình hoa', ['shape','color','decor']], ['Tường', ['wall','pattern']],
+    ['Cửa sổ', ['window','frameColor']], ['Rèm cửa', ['curtainStyle','curtainColor','curtainPattern']],
+    ['Bàn', ['tableStyle','tableColor']], ['Khăn trải bàn', ['clothStyle','clothColor','clothPattern']],
+    ['Đồ trang trí', ['item']],
+  ];
+  const getSave = () => page.evaluate(() => JSON.parse(localStorage.getItem('my-bouquet-excel-v2')));
+  async function openDecoration() {
+    await page.getByRole('button',{name:'Sắp xếp và trang trí',exact:true}).click();
+    await page.getByRole('button',{name:'Trang trí góc hoa',exact:true}).click();
+  }
+  async function dressRoom() {
+    const before = await getSave();
+    const apiRequests = [];
+    const record = request => { if (request.url().includes('/api/')) apiRequests.push(request.url()); };
+    page.on('request', record);
+    await openDecoration();
+    assert.equal(await page.locator('.flower-tray').count(),0);
+    for (const [category, fields] of categories) {
+      await page.getByRole('button',{name:category,exact:true}).click();
+      assert.deepEqual(await page.locator('.decoration-options fieldset').evaluateAll(
+        groups => groups.map(group => group.dataset.choiceField)), fields);
+      for (const field of fields) {
+        const options = page.locator(`[data-choice-field="${field}"] button`);
+        assert.equal(await options.count(), customizationSizes[field]);
+        for (const index of new Set([0, customizationSizes[field]-1, customized[field]])) {
+          await options.nth(index).click();
+          assert.equal(await options.nth(index).getAttribute('aria-pressed'),'true');
+        }
+      }
+    }
+    await page.getByRole('button',{name:'Lưu góc hoa',exact:true}).click();
+    page.off('request', record);
+    assert.deepEqual(apiRequests, []);
+    const after = await getSave();
+    assert.deepEqual(after.custom, customized);
+    assert.deepEqual(after.positions, before.positions);
+    assert.deepEqual(after.activeBouquet, before.activeBouquet);
+    assert.deepEqual(after.dailyCare, before.dailyCare);
+    assert.deepEqual(after.flowerCare, before.flowerCare);
+    assert.deepEqual(after.notifications, before.notifications);
+    assert.equal(await page.locator('.room-window').getAttribute('data-window-style'),'9');
+    assert.equal(await page.locator('.room-table').getAttribute('data-table-style'),'7');
+    assert.equal(await page.locator('.room-tablecloth').getAttribute('data-cloth-style'),'5');
+    const lamp = page.getByRole('button',{name:'Đèn bàn',exact:true});
+    await lamp.click();
+    assert.equal(await lamp.getAttribute('aria-pressed'),'true');
+    await lamp.click();
+    assert.equal(await lamp.getAttribute('aria-pressed'),'false');
+    await page.reload();
+    assert.deepEqual((await getSave()).custom, customized);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await capture(page, 'decorated-room-day');
+    const interior = await room();
+    await modes.click();
+    await page.waitForTimeout(550);
+    assert.deepEqual(await room(), interior);
+    await capture(page, 'decorated-room-night');
+    await modes.click();
+    await page.setViewportSize({width:390,height:840});
+    await openDecoration();
+    await page.getByRole('button',{name:'Khăn trải bàn',exact:true}).click();
+    assert.ok(await page.locator('[data-choice-field="clothPattern"]').isVisible());
+    assert.ok((await page.locator('[data-choice-field="clothColor"] .swatch').first().boundingBox()).width > 35);
+    assert.ok((await page.locator('[data-choice-field="clothStyle"] button svg').first().boundingBox()).width > 55);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await capture(page, 'decoration-mobile');
+    await page.getByRole('button',{name:'Lưu góc hoa',exact:true}).click();
+    await page.setViewportSize({width:1440,height:960});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+  }
   const dayColors=await navColors(), dayRoom=await room(), daySky=await sky(), dayIcon=await modes.locator('svg').innerHTML();
   assert.equal(dayColors[0], 'rgb(242, 181, 208)');
   assert.equal(await page.locator('#nav-collection-count').innerText(), '10/50');
@@ -192,6 +272,9 @@ try {
     if (activity.id === 'watering') {
       await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.care-water-stream')).opacity) > .75);
       assert.equal(await careRoom.locator('.care-water-drop').count(),gentle ? 2 : 5);
+      const vase = vaseGeometry(gentle ? customized.shape : 0);
+      assert.equal(await careRoom.locator('.care-water-stream').locator('..').getAttribute('transform'),
+        `translate(${vase.x} ${vase.y + vase.lipOffset * vase.scaleY})`);
       await capture(page, 'watering'+suffix);
     }
     if (activity.id === 'light') {
@@ -199,6 +282,8 @@ try {
       if (mode === 'day') {
         assert.equal(await careRoom.locator('.care-window-dust rect').count(),gentle ? 3 : 8);
         await page.waitForFunction(() => getComputedStyle(document.querySelector('.window-curtain')).translate === '-9px');
+        const origin = windowLightAnchor(customized.window);
+        assert.equal(await careRoom.locator('.care-window-rays').getAttribute('data-light-origin'), `${origin.x},${origin.y}`);
       } else {
         await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.care-lamp-glow')).opacity) > .8);
       }
@@ -253,6 +338,7 @@ try {
 
   await modes.click();
   assert.equal(await page.locator('.room').getAttribute('data-light'),'night');
+  await dressRoom();
   await page.clock.setFixedTime(new Date(clockStart + 86400000));
   await page.reload();
   await openCare();

@@ -1,4 +1,5 @@
 import {getFlowerSprite} from '../sprites/flowerSpriteRegistry.js';
+import {TABLETOP_Y, TABLE_ANCHORS, vaseProfiles} from '../scene/sceneGeometry.js';
 
 export const ARRANGEMENT_VERSION = 1;
 export const SCENE_WIDTH = 320;
@@ -11,16 +12,14 @@ const slots = [
   {x: 130, y: 88, layer: 2}, {x: 164, y: 92, layer: 2}, {x: 199, y: 88, layer: 2},
 ];
 
-// Widths and lip heights match the ten existing vase paths before scaling.
-const mouths = [13, 8, 16, 8, 18, 9, 13, 20, 16, 11];
-export function vaseGeometry(shape) {
-  const bowl = shape === 7;
-  const scaleX = 1.45;
-  const scaleY = bowl ? 1.28 : 1.2;
+export function vaseGeometry(shape, legacy = false) {
+  const profile = vaseProfiles[shape] ?? vaseProfiles[0];
+  const scaleX = legacy ? 1 : 1.45;
+  const scaleY = legacy ? 1 : profile.scaleY ?? 1.2;
   return {
-    x: 164, y: 157 - (shape === 8 ? 30 : 29) * scaleY,
-    scaleX, scaleY, mouthHalfWidth: (mouths[shape] ?? mouths[0]) * scaleX,
-    lipOffset: bowl ? 9 : 0,
+    x: legacy ? TABLE_ANCHORS.legacyVaseX : TABLE_ANCHORS.vaseX,
+    y: TABLETOP_Y - profile.height * scaleY,
+    scaleX, scaleY, mouthHalfWidth: profile.mouth * scaleX, lipOffset: profile.lip ?? 0,
   };
 }
 

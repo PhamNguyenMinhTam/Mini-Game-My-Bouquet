@@ -17,7 +17,6 @@ import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {ARRANGEMENT_VERSION, clampFlowerPosition, defaultArrangement} from '../graphics/bouquet/arrangementEngine.js';
 import FlowerDetails from '../features/flowers/FlowerDetails.jsx';
 import {resolveFlower} from '../../../knowledge-base/utils/resolveKnowledgeBase.js';
-import {vaseColors, wallColors, shapeNames, decorNames, patternNames, windowNames, itemNames, curtainStyles, curtainColors, curtainPatterns} from '../config/customization.js';
 import {readSave, writeSave, deleteSavedData, hasPersistableData} from '../storage/gameStorage.js';
 import {createDefaultSave} from '../storage/saveSchema.js';
 import {composeBouquet} from '../services/letterService.js';
@@ -26,7 +25,8 @@ import {Icon, Room, FlowerIcon} from '../graphics/pixel-art.jsx';
 import Btn from '../components/common/Btn.jsx';
 import CloseButton from '../components/common/CloseButton.jsx';
 import SectionHeading from '../components/common/SectionHeading.jsx';
-import Choices from '../features/customization/Choices.jsx';
+import DecorationOptions from '../features/customization/DecorationOptions.jsx';
+import './decoration.css';
 import QuestionnaireScreen from '../features/questionnaire/QuestionnaireScreen.jsx';
 import DailyCareScreen from '../features/daily-care/DailyCareScreen.jsx';
 import CareThought from '../features/daily-care/CareThought.jsx';
@@ -589,20 +589,12 @@ export default function App() {
             <Btn primary className="wide" icon="arrow" onClick={arrangeDone}>{save.hasVase ? 'Bó hoa xong rồi · Nhận thư' : 'Chọn một chiếc bình'}</Btn>
             {save.hasVase && <Btn className="wide" icon="brush" onClick={openDecoration}>Trang trí góc hoa</Btn>}
           </>}
-          {screen === 'custom' && <><SectionHeading label="MAKE YOURSELF AT HOME">{editTab === 'vase' ? 'Một ngôi nhà cho hoa.' : editTab === 'curtains' ? 'Rèm cửa' : 'Thêm chút riêng mình.'}</SectionHeading>
-            <div className="custom-tabs">
-              <button aria-pressed={editTab === 'vase'} className={editTab === 'vase' ? 'active' : ''} onClick={() => {setEditTab('vase'); sound();}}><Icon name="flower"/> Chiếc bình</button>
-              <button aria-pressed={editTab === 'curtains'} className={editTab === 'curtains' ? 'active' : ''} onClick={() => {setEditTab('curtains'); sound();}}><Icon name="brush"/> Rèm cửa</button>
-              <button aria-pressed={editTab === 'corner'} className={editTab === 'corner' ? 'active' : ''} onClick={() => {setEditTab('corner'); sound();}}><Icon name="home"/> Góc đặt hoa</button>
-            </div>
-            <div className="custom-scroller">{editTab === 'vase'
-              ? <><Choices save={save} customize={customize} label="Dáng bình" field="shape" items={shapeNames} type="vase"/><Choices save={save} customize={customize} label="Màu bình" field="color" items={vaseColors} type="color"/><Choices save={save} customize={customize} label="Trang trí bình" field="decor" items={decorNames}/></>
-              : editTab === 'curtains'
-                ? <><Choices save={save} customize={customize} label="Kiểu rèm" field="curtainStyle" items={curtainStyles}/><Choices save={save} customize={customize} label="Màu rèm" field="curtainColor" items={curtainColors} type="named-color"/><Choices save={save} customize={customize} label="Họa tiết rèm" field="curtainPattern" items={curtainPatterns} type="pattern"/></>
-                : <><Choices save={save} customize={customize} label="Họa tiết tường" field="pattern" items={patternNames} type="pattern"/><Choices save={save} customize={customize} label="Màu tường" field="wall" items={wallColors} type="color"/><Choices save={save} customize={customize} label="Khung cửa sổ" field="window" items={windowNames} type="window"/><Choices save={save} customize={customize} label="Một món đồ nhỏ" field="item" items={itemNames} type="item"/></>}
-            </div>
-            <Btn primary className="wide" icon={editTab === 'vase' ? 'arrow' : firstBouquetSetup ? 'letter' : 'heart'} onClick={editTab === 'vase' ? () => {setEditTab('corner'); sound();} : finishCustom}>
-              {editTab === 'vase' ? 'Tiếp theo · Góc đặt hoa' : firstBouquetSetup ? 'Góc nhỏ xong rồi · Nhận thư' : 'Lưu góc hoa'}
+          {screen === 'custom' && <>
+            <DecorationOptions save={save} customize={customize} category={editTab}
+              onCategory={category => {setEditTab(category); sound();}}/>
+            <Btn primary className="wide" icon={firstBouquetSetup && editTab === 'vase' ? 'arrow' : firstBouquetSetup ? 'letter' : 'heart'}
+              onClick={firstBouquetSetup && editTab === 'vase' ? () => {setEditTab('wall'); sound();} : finishCustom}>
+              {firstBouquetSetup && editTab === 'vase' ? 'Tiếp theo · Góc đặt hoa' : firstBouquetSetup ? 'Góc nhỏ xong rồi · Nhận thư' : 'Lưu góc hoa'}
             </Btn>
           </>}
           {screen === 'letter' && <LetterExperience network={letterNetwork} load={legacyLetter.load}

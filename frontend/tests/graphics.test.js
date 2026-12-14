@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {v2Flowers} from '../src/features/flowers/flowerCatalog.js';
 import {getFlowerSprite} from '../src/graphics/sprites/flowerSpriteRegistry.js';
+import {vaseProfiles} from '../src/graphics/scene/sceneGeometry.js';
 import {
   ARRANGEMENT_VERSION, bouquetPlacements, clampFlowerPosition, defaultArrangement, vaseGeometry,
 } from '../src/graphics/bouquet/arrangementEngine.js';
@@ -47,7 +48,7 @@ test('deterministic 3–4–3 layouts keep ten heads inside the scene and every 
     assert.deepEqual(defaultArrangement(ids, key), defaults);
     assert.deepEqual([0, 1, 2].map(layer => defaults.filter(point => point.layer === layer).length), [3, 4, 3]);
     const dragEdge = ids.map((id, i) => clampFlowerPosition(id, {x: i % 2 ? -900 : 999, y: i < 4 ? -100 : 500}));
-    for (let shape = 0; shape < 10; shape++) {
+    for (let shape = 0; shape < vaseProfiles.length; shape++) {
       const vase = vaseGeometry(shape);
       const placements = bouquetPlacements(ids, dragEdge, shape, key);
       assert.equal(placements.length, 10);

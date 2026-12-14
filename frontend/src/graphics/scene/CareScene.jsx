@@ -1,4 +1,5 @@
 import React from 'react';
+import {TABLE_ANCHORS} from './sceneGeometry.js';
 
 export function CareTool({id, mode}) {
   if (id === 'pruning') return <g stroke="#69475a" strokeWidth="1">
@@ -49,7 +50,9 @@ export function OlderLeaf({leaf, className}) {
 
 export function fallenLeafPosition(leaf, mouth) {
   const side = leaf.x < mouth.x ? -1 : 1;
-  return {...leaf, x: mouth.x + side * Math.max(46, mouth.halfWidth + 22), y: 147};
+  const x = mouth.x + side * Math.max(46, mouth.halfWidth + 22);
+  return {...leaf, x: Math.max(TABLE_ANCHORS.landing.left, Math.min(TABLE_ANCHORS.landing.right, x)),
+    y: TABLE_ANCHORS.landing.y};
 }
 
 function Pour({mouth, replacement, gentle}) {
@@ -70,22 +73,28 @@ function Pour({mouth, replacement, gentle}) {
   </g>;
 }
 
-export function CareScene({active, mouth, leaf, light}) {
+export function CareScene({active, mouth, leaf, light, windowAnchor, hasTableLamp}) {
   const id = active?.id;
   const landed = leaf && fallenLeafPosition(leaf, mouth);
+  const {x: wx, y: wy} = windowAnchor;
+  const lamp = hasTableLamp ? TABLE_ANCHORS.tableLamp : TABLE_ANCHORS.careLamp;
+  const basin = TABLE_ANCHORS.basin;
   return <g className="room-care-illustration" pointerEvents="none" aria-hidden="true">
-    {light === 'day' && <path className="care-window-rays" d="M53 69L122 113H140ZM55 79L111 125H124ZM56 62L148 99H163Z" fill="#fff3b0" opacity=".48"/>}
+    {light === 'day' && <path className="care-window-rays" data-light-origin={`${wx},${wy}`}
+      d={`M${wx} ${wy}L122 113H140ZM${wx+2} ${wy+8}L111 125H124ZM${wx+3} ${wy-6}L148 99H163Z`} fill="#fff3b0" opacity=".48"/>}
     {id === 'light' && light === 'day' && <g className="care-window-dust" fill="#fff6cf">
       {Array.from({length: active.gentle ? 3 : 8}, (_, index) =>
-        <rect key={index} x={61 + index * 8} y={72 + index * 4 + (index % 2) * 7} width="2" height="2"
+        <rect key={index} x={wx + 8 + index * 8} y={wy + 3 + index * 4 + (index % 2) * 7} width="2" height="2"
           style={{animationDelay: `${-index * .17}s`}}/>)}
     </g>}
-    {light === 'night' && <g className="care-lamp-glow">
-      <path d="M292 153H306L317 177H280Z" fill="#ffd790" opacity=".33"/>
-      <path d="M298 153H303L310 171H288Z" fill="#ffe1a5" opacity=".37"/>
+    {light === 'night' && <g className="care-lamp-glow" transform={`translate(${lamp.x} ${lamp.y})`}>
+      <path d="M-7 -1H7L18 23H-19Z" fill="#ffd790" opacity=".33"/>
+      <path d="M-1 -1H4L11 17H-11Z" fill="#ffe1a5" opacity=".37"/>
     </g>}
-    <path d="M291 165H307V168H291Z" fill="#927481" opacity=".26"/>
-    <g transform="translate(299 154)" opacity={light === 'night' ? 1 : .8}><CareTool id="light" mode="night"/></g>
+    {!hasTableLamp && <g transform={`translate(${lamp.x} ${lamp.y})`}>
+      <path d="M-8 11H8V14H-8Z" fill="#927481" opacity=".26"/>
+      <g opacity={light === 'night' ? 1 : .8}><CareTool id="light" mode="night"/></g>
+    </g>}
     {id === 'watering' && <Pour mouth={mouth} gentle={active.gentle}/>}
     {id === 'pruning' && leaf && <>
       <g transform={`translate(${leaf.x} ${leaf.y}) scale(${leaf.direction} 1)`}>
@@ -96,10 +105,14 @@ export function CareScene({active, mouth, leaf, light}) {
       </g>
     </>}
     {id === 'replace-water' && <>
-      <g className="care-waste-water" transform={`translate(${mouth.x} ${mouth.y})`}>
-        <path d="M26 25H52L49 34H30Z" fill="#bd8e9c" stroke="#755365"/>
-        <path d="M28 25H50V28H28Z" fill="#9eb7b1"/>
-        <path className="care-old-stream" d={`M${mouth.halfWidth} -2Q29 4 34 25`} fill="none" stroke="#9bab91" strokeWidth="3" strokeDasharray="6 2"/>
+      <g className="care-waste-water">
+        <g transform={`translate(${basin.x} ${basin.y})`}>
+          <path d={`M-${basin.halfWidth} -9H${basin.halfWidth}L9 0H-8Z`} fill="#bd8e9c" stroke="#755365"/>
+          <path d="M-10 -8H10V-5H-10Z" fill="#9eb7b1"/>
+        </g>
+        <path className="care-old-stream"
+          d={`M${mouth.x+mouth.halfWidth} ${mouth.y-3}Q${basin.x-9} ${mouth.y+5} ${basin.x-2} ${basin.y-8}`}
+          fill="none" stroke="#9bab91" strokeWidth="3" strokeDasharray="6 2"/>
       </g>
       <Pour mouth={mouth} replacement gentle={active.gentle}/>
     </>}
