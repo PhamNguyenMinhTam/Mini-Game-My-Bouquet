@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import Cottage from '../graphics/scene/Cottage.jsx';
+import HomeScreen from '../features/home/HomeScreen.jsx';
 import {useGameAudio} from '../audio/useGameAudio.js';
 import {v2Flowers as flowers} from '../features/flowers/flowerCatalog.js';
 import legacyFlowers from '../features/flowers/flowers.json' with {type: 'json'};
@@ -61,6 +61,7 @@ export default function App() {
   const heading = useRef(null);
   const initial = useRef(true);
   const submission = useRef(null);
+  const preferenceChanged = useRef(false);
 
   const update = patch => setSave(current => ({...current, ...patch}));
   const currentQuestion = questions[save.questionnaire.currentQuestionIndex];
@@ -91,7 +92,7 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
   useEffect(() => {
-    if (!hasPersistableData(save)) {
+    if (!preferenceChanged.current && !hasPersistableData(save)) {
       setStorageError(false);
       return;
     }
@@ -141,6 +142,19 @@ export default function App() {
     music.play(kind, force);
   }
 
+  function toggleSound() {
+    preferenceChanged.current = true;
+    if (!save.sound) sound('bloom', true);
+    else sound();
+    setSave(current => ({...current, sound: !current.sound}));
+  }
+
+  function toggleTheme() {
+    sound();
+    preferenceChanged.current = true;
+    setSave(current => ({...current, homeTheme: current.homeTheme === 'night' ? 'day' : 'night'}));
+  }
+
   function effect(type) {
     setFx(type);
     clearTimeout(fxTimer.current);
@@ -154,14 +168,15 @@ export default function App() {
   }
 
   function deletePersonalData() {
-    if (!window.confirm('Xóa câu trả lời, bó hoa, thư và tiến trình My Bouquet đã lưu trên trình duyệt này? Không thể khôi phục sau khi xóa.')) return;
+    if (!window.confirm('Xóa câu trả lời, bó hoa, thư và tiến trình My Bouquet đã lưu trên trình duyệt này? Không thể khôi phục sau khi xóa.')) return false;
     if (!deleteSavedData()) {
       notify('Chưa thể xóa toàn bộ dữ liệu đã lưu. Hãy thử lại hoặc kiểm tra quyền lưu trữ của trình duyệt.');
-      return;
+      return false;
     }
     submission.current?.abort();
     submission.current = null;
     clearTimeout(letterTimer.current);
+    preferenceChanged.current = false;
     setSave(createDefaultSave());
     setCare([null, null, null]);
     setNewFlowers([]);
@@ -174,6 +189,7 @@ export default function App() {
     setScreen('intro');
     setStorageError(false);
     notify('Dữ liệu My Bouquet đã lưu trên trình duyệt này đã được xóa.');
+    return true;
   }
 
   function go(next) {
@@ -393,7 +409,6 @@ export default function App() {
   }
 
   const titles = {
-    intro: 'Một góc nhỏ dành cho bạn',
     home: 'Mừng bạn trở về',
     reflect: 'Lắng nghe mình một chút',
     arrange: 'Cắm hoa theo cách của bạn',
@@ -410,6 +425,26 @@ export default function App() {
       return flower;
     })();
   const letterText = letter?.letter?.fullText ?? letter?.text ?? '';
+  const feedback = <>
+    {toast && <div className="toast" role="status"><Icon name="heart"/>{toast}</div>}
+    {storageError && <div className="storage-warning" role="status">Trình duyệt chưa lưu được tiến trình. Bạn vẫn có thể chơi trong phiên này.</div>}
+  </>;
+
+  if (screen === 'intro') {
+    const inProgress = save.questionnaire.status === 'in_progress';
+    return <>
+      <HomeScreen theme={save.homeTheme} soundEnabled={save.sound} questionnaireInProgress={inProgress}
+        headingRef={heading} migrationNotice={save.legacyQuestionnaire.status === 'in_progress' ? legacyFlowersMigrationNotice : ''}
+        onSoundToggle={toggleSound} onThemeToggle={toggleTheme} onDeleteData={deletePersonalData} playTap={sound}
+        onStart={() => {
+          sound();
+          if (inProgress) continueQuestionnaire();
+          else startNewBouquet();
+        }}
+      />
+      {feedback}
+    </>;
+  }
 
   return <div className="world" onPointerOver={event => {
     const button = event.target.closest('button:not(:disabled)');
@@ -441,7 +476,7 @@ export default function App() {
           <i className="brand-star star-a" aria-hidden="true">✦</i>
           <i className="brand-star star-b" aria-hidden="true">✧</i>
         </button>
-        <div className="header-controls" hidden={screen === 'intro'}>
+        <div className="header-controls">
           <div className="notification-wrap">
             <button className="care-bell" aria-label="Thông báo chăm hoa" aria-expanded={notice} onClick={() => setNotice(value => !value)}>
               <Icon name="bell" size={26}/>{hasBouquet && save.careDate !== day && <span className="notification-dot"/>}
@@ -455,10 +490,7 @@ export default function App() {
           <Btn icon="book" onClick={openBook} aria-current={screen === 'journal' ? 'page' : undefined}>
             Sổ hoa <b>{save.flowerJournal.unlockedFlowerIds.length}/{flowers.length}</b>
           </Btn>
-          <button className={`sound-button ${save.sound ? 'sound-on' : ''}`} aria-label={save.sound ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={save.sound} onClick={() => {
-            update({sound: !save.sound});
-            if (!save.sound) sound('bloom', true);
-          }}>
+          <button className={`sound-button ${save.sound ? 'sound-on' : ''}`} aria-label={save.sound ? 'Tắt âm thanh' : 'Bật âm thanh'} aria-pressed={save.sound} onClick={toggleSound}>
             <Icon name="music"/>{!save.sound && <span className="mute-line"/>}
           </button>
         </div>
@@ -521,9 +553,7 @@ export default function App() {
         </section> : <div className="play-layout">
           <section className="room-panel" aria-label="Góc hoa của bạn">
             <div className="room-top"><span><Icon name="sun" size={14}/> {screen === 'care' ? 'Một ngày để dịu dàng' : screen === 'arrange' ? 'Bàn cắm hoa của bạn' : 'Một góc bình yên'}</span><span>✦ &nbsp; ✦ &nbsp; ✦</span></div>
-            {screen === 'intro'
-              ? <Cottage/>
-              : <Room
+            <Room
                 flowerIndexes={displayedIndexes}
                 canonicalIds={displayedV2Flowers}
                 bouquetKey={save.activeBouquet.bouquetKey}
@@ -536,14 +566,14 @@ export default function App() {
                 onMove={moveFlower}
                 fx={fx}
                 onBouquetTap={() => {effect('sparkle'); sound('bloom');}}
-              />}
+              />
             <div className="room-caption"><Icon name="heart" size={13}/>
               {screen === 'arrange'
                 ? 'Kéo bông hoa để sắp xếp. Hoặc chọn hoa rồi dùng nút mũi tên.'
                 : fx ? {water: 'Một chút nước mát cho hoa.', sun: 'Nắng ghé vào góc nhỏ rồi.', scissors: 'Bớt một chiếc lá, thêm một khoảng thở.', sparkle: 'Bó hoa khẽ chào bạn.'}[fx]
                   : 'Không cần vội. Hoa cũng nở theo nhịp riêng.'}
             </div>
-            {screen !== 'intro' && <div className="flower-tray" aria-label="Mười vị trí hoa trong bó">
+            <div className="flower-tray" aria-label="Mười vị trí hoa trong bó">
               {Array.from({length: questions.length}, (_, index) => {
                 const flowerIndexValue = displayedIndexes[index];
                 const v2Flower = displayedV2Flowers[index] ? flowerById(displayedV2Flowers[index]) : null;
@@ -557,18 +587,10 @@ export default function App() {
                   <small>{name ?? `Hoa ${index + 1}`}</small>
                 </button>;
               })}
-            </div>}
-            {v2BouquetActive && screen !== 'intro' && <div className="bouquet-label">MY BOUQUET <span>No. {save.activeBouquet.bouquetId} · {save.activeBouquet.bouquetKey}</span></div>}
+            </div>
+            {v2BouquetActive && <div className="bouquet-label">MY BOUQUET <span>No. {save.activeBouquet.bouquetId} · {save.activeBouquet.bouquetKey}</span></div>}
           </section>
           <section className="interaction-panel">
-            {screen === 'intro' && <div className="welcome-panel">
-              <span className="tiny-label"><Icon name="heart" size={14}/> MỘT MÓN QUÀ CHO CHÍNH MÌNH</span>
-              <h2>Một bó hoa<br/>dành riêng cho bạn.</h2>
-              <div className="welcome-path"><span><Icon name="heart"/>Lắng nghe</span><i>···</i><span><Icon name="flower"/>Cắm hoa</span><i>···</i><span><Icon name="letter"/>Nhận thư</span></div>
-              {save.legacyQuestionnaire.status === 'in_progress' && <p className="migration-notice" role="note">{legacyFlowersMigrationNotice} Phần trả lời cũ vẫn được lưu riêng.</p>}
-              <Btn primary className="wide" onClick={save.questionnaire.status === 'in_progress' ? continueQuestionnaire : startNewBouquet}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Bắt đầu'}</Btn>
-              <small className="gentle-note">Mười câu hỏi tự suy ngẫm, không có đáp án đúng hay sai. Bạn có thể dừng lại bất cứ lúc nào.</small>
-            </div>}
             {screen === 'reflect' && currentQuestion && <QuestionnaireScreen
               step={step}
               question={currentQuestion}
@@ -662,7 +684,7 @@ export default function App() {
         <span>Câu trả lời được gửi đến máy chủ để ghép hoa và viết thư. Tiến trình được lưu trên trình duyệt này.</span>
         <button className="privacy-delete" onClick={deletePersonalData}>Xóa dữ liệu đã lưu</button>
       </footer>
-      {['intro', 'home'].includes(screen) && <p className="quiet-disclaimer">Một trò chơi tự suy ngẫm, không phải bài đánh giá sức khỏe tâm lý.</p>}
+      {screen === 'home' && <p className="quiet-disclaimer">Một trò chơi tự suy ngẫm, không phải bài đánh giá sức khỏe tâm lý.</p>}
     </div>
     {burst && <div className="click-burst" key={burst.id} style={{left: burst.x, top: burst.y}} aria-hidden="true">
       {Array.from({length: 7}, (_, index) => <i key={index} style={{
@@ -672,7 +694,6 @@ export default function App() {
       }}/>)}
     </div>}
     <div className="garden-motes" aria-hidden="true">{Array.from({length: 9}, (_, index) => <i key={index} style={{left: `${6 + index * 11}%`, animationDelay: `${-index * 1.7}s`, animationDuration: `${12 + index % 4 * 2}s`}}/>)}</div>
-    {toast && <div className="toast" role="status"><Icon name="heart"/>{toast}</div>}
-    {storageError && <div className="storage-warning" role="status">Trình duyệt chưa lưu được tiến trình. Bạn vẫn có thể chơi trong phiên này.</div>}
+    {feedback}
   </div>;
 }

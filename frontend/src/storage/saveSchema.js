@@ -3,6 +3,7 @@ import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
 import {ARRANGEMENT_VERSION} from '../graphics/bouquet/arrangementEngine.js';
+import {defaultHomeTheme} from '../config/homeThemes.js';
 
 export const STORAGE_KEY = 'my-bouquet-excel-v2';
 export const SAVE_VERSION = 3;
@@ -53,6 +54,7 @@ export function createDefaultSave() {
     careDate: '',
     care: Array(careQuestions.length).fill(null),
     sound: true,
+    homeTheme: defaultHomeTheme,
   };
 }
 

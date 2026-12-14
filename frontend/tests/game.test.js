@@ -211,3 +211,28 @@ test('Default state is not persisted and deletion removes saved answers and lega
   assert.deepEqual([...entries], [['unrelated-app-data', 'keep']]);
   assert.equal(deleteSavedData({removeItem: () => {throw new Error('blocked');}}), false);
 });
+
+test('Home theme round-trips through the existing save and defaults safely in older saves', () => {
+  const save = createDefaultSave();
+  save.questionnaire.status = 'in_progress';
+  save.questionnaire.answers.Q01 = 0;
+  save.custom.color = 2;
+  save.sound = false;
+  save.homeTheme = 'night';
+  const entries = new Map();
+  const storage = {
+    setItem: (key, value) => entries.set(key, value),
+    getItem: key => entries.get(key) ?? null,
+  };
+
+  assert.equal(hasPersistableData({...createDefaultSave(), homeTheme: 'night'}), true);
+  assert.equal(writeSave(save, storage), true);
+  const restored = readSave(storage);
+  assert.equal(restored.homeTheme, 'night');
+  assert.equal(restored.questionnaire.answers.Q01, 0);
+  assert.equal(restored.custom.color, 2);
+  assert.equal(restored.sound, false);
+  assert.equal(normalizeSave({...save, homeTheme: 'automatic'}).homeTheme, 'day');
+  assert.equal(normalizeSave({...save, homeTheme: undefined}).homeTheme, 'day');
+  assert.equal(normalizeSave({version: 2, answers: [0, 1], sound: false}).homeTheme, 'day');
+});

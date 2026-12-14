@@ -51,5 +51,6 @@ export function hasPersistableData(save) {
     save.complete ||
     Boolean(save.careDate) ||
     !save.sound ||
+    save.homeTheme !== defaults.homeTheme ||
     JSON.stringify(save.custom) !== JSON.stringify(defaults.custom);
 }

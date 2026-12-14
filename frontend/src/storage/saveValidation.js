@@ -3,6 +3,7 @@ import {arrangementDefaults, flowerIds as resolveFlowerIndexes} from '../feature
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
 import {ARRANGEMENT_VERSION, restoreArrangement} from '../graphics/bouquet/arrangementEngine.js';
+import {normalizeHomeTheme} from '../config/homeThemes.js';
 
 const questionIds = questions.map(question => question.id);
 const supportedKnowledgeBaseVersions = new Set([manifest.version, ...(manifest.compatibleVersions ?? [])]);
@@ -168,6 +169,7 @@ export function normalizeSave(raw) {
       }
     }
     migrated.sound = raw.sound !== false;
+    migrated.homeTheme = normalizeHomeTheme(raw.homeTheme);
     migrated.careDate = typeof raw.careDate === 'string' ? raw.careDate : '';
     if (Array.isArray(raw.care) && raw.care.length === careQuestions.length) {
       migrated.care = raw.care.map(value => typeof value === 'boolean' ? value : null);
@@ -183,6 +185,7 @@ export function normalizeSave(raw) {
     }
   }
   migrated.sound = raw.sound !== false;
+  migrated.homeTheme = normalizeHomeTheme(raw.homeTheme);
   migrated.careDate = typeof raw.careDate === 'string' ? raw.careDate : '';
   if (Array.isArray(raw.care) && raw.care.length === careQuestions.length) {
     migrated.care = raw.care.map(value => typeof value === 'boolean' ? value : null);
