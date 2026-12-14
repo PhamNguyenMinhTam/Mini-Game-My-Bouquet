@@ -1,11 +1,18 @@
 import {manifest, questions} from '../../../knowledge-base/runtime.js';
 import {validateAnswerVector} from '../../../knowledge-base/utils/answerValidation.js';
 import {legacyAnswerKey, legacyBouquetId} from '../features/bouquet/utils/arrangement.js';
+import {parseApiOrigin} from '../config/apiOrigin.js';
 
-const apiBase = () => (import.meta.env?.VITE_API_URL || '').replace(/\/$/, '');
+const apiBase = parseApiOrigin(import.meta.env?.VITE_API_URL) ?? '';
 
 async function requestJson(path, options = {}) {
-  const response = await fetch(`${apiBase()}${path}`, options);
+  let response;
+  try {
+    response = await fetch(`${apiBase}${path}`, options);
+  } catch (error) {
+    if (error.name === 'AbortError') throw error;
+    throw new Error('Chưa kết nối được với máy chủ. Câu trả lời của bạn vẫn được giữ. Bạn thử lại nhé.');
+  }
   const payload = await response.json().catch(error => {
     if (!(error instanceof SyntaxError)) throw error;
     return null;
@@ -53,5 +60,5 @@ export async function fetchLetter(base, key, expectedId, signal) {
 }
 
 export function getLegacyLetter(answers, signal) {
-  return fetchLetter(apiBase(), legacyAnswerKey(answers), legacyBouquetId(answers), signal);
+  return fetchLetter(apiBase, legacyAnswerKey(answers), legacyBouquetId(answers), signal);
 }

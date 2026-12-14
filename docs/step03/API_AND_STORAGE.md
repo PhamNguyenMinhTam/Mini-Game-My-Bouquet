@@ -22,4 +22,4 @@ Progress is stored only in the player's browser. The backend does not receive sa
 
 ## Deployment build context
 
-Frontend and backend modules import the root-level `knowledge-base/` runtime. Keep that folder available in both deploy build contexts. For Vercel, if `frontend/` is the Root Directory, enable inclusion of source files outside that directory; alternatively set the repository root as the build context and use the frontend package paths in build commands. Render keeps `rootDir: backend`; its build context must include the sibling `knowledge-base/` folder. No deployment was performed for this change.
+Frontend and backend modules import the root-level `knowledge-base/` runtime. On Vercel, set the Root Directory to `frontend/` and enable inclusion of source files outside that directory. On Render, leave Root Directory blank and use `npm ci --prefix backend` and `npm start --prefix backend` from the repository root. See the [release steps](../../README.md#triển-khai-bản-cuối).

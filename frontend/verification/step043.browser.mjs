@@ -44,14 +44,23 @@ try {
   const font=el=>el.evaluate(e=>[getComputedStyle(e).fontFamily, parseFloat(getComputedStyle(e).fontSize)]);
   const [q,a]=await Promise.all([font(page.locator('.reflection-question')),font(page.locator('.answer-option').first())]);
   assert.match(q[0],/Handjet/); assert.equal(q[0],a[0]); assert.ok(q[1]>a[1]);
+  await page.route('**/api/v2/bouquets/compose', route=>route.abort('failed'), {times:1});
   for(let i=0;i<10;i++){
+    assert.equal(await page.locator('.answer-option input').count(),5);
     await page.locator('.answer-option input').first().check();
     if(i) await page.waitForTimeout(230);
     await page.locator('.question-navigation button').last().click();
   }
+  await page.getByText(/Chưa kết nối được với máy chủ/).waitFor();
+  assert.equal(await page.locator('.answer-option input:checked').count(),1);
+  await page.getByRole('button',{name:'Thử gửi lại câu trả lời'}).click();
   await page.locator('.screen-arrange').waitFor();
   assert.equal(await page.locator('.flower-tray').count(),0);
   assert.deepEqual(responses,[200]);
+  await page.getByRole('button',{name:'Cài đặt',exact:true}).click();
+  const setupSettings=page.getByRole('dialog',{name:'Cài đặt'});
+  assert.equal(await setupSettings.getByRole('button',{name:'Về góc hoa'}).count(),0);
+  await setupSettings.getByRole('button',{name:'Đóng cài đặt'}).click();
   await page.getByRole('button',{name:'Chọn một chiếc bình'}).click();
   assert.equal(await page.locator('.flower-tray').count(),0);
   await page.getByRole('button',{name:/Tiếp theo/}).click();
@@ -231,7 +240,13 @@ try {
   const bell = page.locator('.palette-bell');
   await bell.click();
   assert.equal(await page.locator('.notification-item').count(), 8);
-  await page.getByRole('button',{name:'Đóng thông báo'}).click();
+  const notificationPanel=page.locator('.game-notification-panel');
+  const closeNotifications=page.getByRole('button',{name:'Đóng thông báo'});
+  await notificationPanel.evaluate(panel=>{panel.scrollTop=panel.scrollHeight;});
+  assert.ok(await notificationPanel.evaluate(panel=>panel.scrollTop>0));
+  const notificationBox=await notificationPanel.boundingBox(), closeBox=await closeNotifications.boundingBox();
+  assert.ok(closeBox.y>=notificationBox.y && closeBox.y+closeBox.height<=notificationBox.y+notificationBox.height);
+  await closeNotifications.click();
   assert.equal(await page.locator('.notification-count').count(), 0);
 
   const openCare = () => page.getByRole('button',{name:'Chăm hoa',exact:true}).click();
@@ -365,7 +380,7 @@ try {
   assert.equal(await thought.locator('.care-thought-text').innerText(),careActivities[0].thought);
   await page.getByRole('button',{name:'Câu tiếp theo',exact:true}).waitFor();
   await page.getByRole('button',{name:'Để mình quay lại sau',exact:true}).click();
-  for(const width of [900,768,390,320]){
+  for(const width of [900,768,600,390,320]){
     await page.setViewportSize({width,height:840});
     const [viewport,body]=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
     assert.equal(body,viewport);
@@ -377,7 +392,7 @@ try {
     await page.getByRole('button',{name:'Sổ hoa',exact:true}).click();
     const columns = await journal.locator('.flower-journal-grid').evaluate(grid =>
       getComputedStyle(grid).gridTemplateColumns.split(' ').length);
-    assert.equal(columns, width > 880 ? 5 : width > 580 ? 4 : 2);
+    assert.equal(columns, width > 880 ? 5 : width > 660 ? 4 : width > 580 ? 3 : 2);
     if(width===390) await capture(page, 'bouquet-mobile');
     await page.keyboard.press('Escape');
     if(width===900) {
@@ -390,6 +405,21 @@ try {
   await page.getByRole('button',{name:'Sổ hoa',exact:true}).click();
   await capture(page, 'bouquet-mobile-journal-day');
   await page.keyboard.press('Escape');
+  await page.evaluate(()=>{
+    localStorage.setItem('release-test-unrelated','keep');
+    localStorage.setItem('my-bouquet-excel-v2-before-reset','old');
+  });
+  await page.getByRole('button',{name:'Cài đặt',exact:true}).click();
+  page.once('dialog', confirmation => confirmation.accept());
+  await deletion.click();
+  await page.locator('.title-start').waitFor();
+  await page.reload();
+  await page.locator('.title-start').waitFor();
+  assert.deepEqual(await page.evaluate(()=>[
+    localStorage.getItem('my-bouquet-excel-v2'),
+    localStorage.getItem('my-bouquet-excel-v2-before-reset'),
+    localStorage.getItem('release-test-unrelated'),
+  ]),[null,null,'keep']);
   assert.deepEqual(errors,[]);
-  console.log('Chrome passed: all eight care paths, Vietnamese thought bubbles, reload and local-day rollover, notification and journal regression checks, 320–1440px.');
+  console.log('Chrome passed: network retry, first-vase gate, eight care paths, Vietnamese thought bubbles, reload and local-day rollover, deletion, notifications and journal, 320–1440px.');
 } finally {await browser.close();}

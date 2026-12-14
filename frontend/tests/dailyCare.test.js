@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {careActivities, carePresentation, dailyQuestions, finishCare, flowerCondition, nextCareActivity, splitGraphemes} from '../src/features/daily-care/dailyCareModel.js';
+import bank from '../../knowledge-base/v2/daily-care.json' with {type: 'json'};
+import {careActivities, carePresentation, finishCare, flowerCondition, nextCareActivity, normalizeReflections, splitGraphemes} from '../src/features/daily-care/dailyCareModel.js';
 import {dailyCareEvents, recordNotifications} from '../src/features/notifications/notifications.js';
 import {createDefaultSave} from '../src/storage/saveSchema.js';
 import {normalizeSave} from '../src/storage/saveValidation.js';
@@ -8,15 +9,23 @@ import {normalizeSave} from '../src/storage/saveValidation.js';
 const day = '2026-12-14';
 const nextDay = '2026-12-15';
 
-test('reflection rotates through 12 domains, preserves valid partial answers and leaves care untouched', () => {
-  const today = dailyQuestions(day);
-  assert.equal(today.length, 4);
-  assert.equal(new Set(today.map(question => question.domain)).size, 4);
-  assert.equal(new Set([day, nextDay, '2026-12-16'].flatMap(date => dailyQuestions(date).map(question => question.id))).size, 12);
-  const first = today[0].id;
+test('legacy reflections preserve the original daily rotation and accepted values', () => {
+  for (const date of [day, nextDay, '2026-12-16']) {
+    const dayNumber = Date.parse(date + 'T00:00:00Z') / 86400000;
+    const start = dayNumber * 4 % bank.questions.length;
+    const today = bank.questions.slice(start, start + 4);
+    for (const value of [0, 1, 2, 3, 4, 5, null, '0']) {
+      const answers = Object.fromEntries(bank.questions.map(question => [question.id, value]));
+      const expected = today.filter(question => bank.scales
+        .find(scale => scale.id === question.responseScaleId).levels.some(level => level.value === value));
+      assert.deepEqual(normalizeReflections({[date]: answers}), {
+        [date]: Object.fromEntries(expected.map(question => [question.id, value])),
+      });
+    }
+  }
   const save = createDefaultSave();
-  const resumed = normalizeSave({...save, reflections: {[day]: {[first]: 0, [today[1].id]: 9, unknown: 3}}});
-  assert.deepEqual(resumed.reflections, {[day]: {[first]: 0}});
+  const resumed = normalizeSave({...save, reflections: {[day]: {unknown: 3}}});
+  assert.deepEqual(resumed.reflections, {[day]: {}});
   assert.deepEqual(resumed.dailyCare, save.dailyCare);
   assert.deepEqual(resumed.flowerCare, save.flowerCare);
 });

@@ -96,12 +96,21 @@ test('V2 API serves player-facing data and composes validated personalized resul
     });
     assert.equal(nonJson.status, 400);
 
+    const malformed = await fetch(`${base}/api/v2/bouquets/compose`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: '{',
+    });
+    assert.equal(malformed.status, 400);
+    assert.equal(malformed.headers.get('cache-control'), 'no-store');
+
     const oversized = await fetch(`${base}/api/v2/bouquets/compose`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({knowledgeBaseVersion: '2.2.0', answers, extra: 'x'.repeat(5000)}),
     });
     assert.equal(oversized.status, 413);
+    assert.equal(oversized.headers.get('cache-control'), 'no-store');
     assert.equal((await oversized.json()).error.code, 'REQUEST_TOO_LARGE');
   } finally {
     await new Promise(resolve => server.close(resolve));

@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useImperativeHandle, useRef, useState} from 'react';
 import HomeScreen from '../features/home/HomeScreen.jsx';
 import GameNavigation from '../features/home/GameNavigation.jsx';
 import {TitleIcon} from '../features/home/TitleIcon.jsx';
@@ -33,6 +33,26 @@ import CareThought from '../features/daily-care/CareThought.jsx';
 import {careActivities, carePresentation, finishCare, flowerCondition, nextCareActivity, normalizeFlowerCare} from '../features/daily-care/dailyCareModel.js';
 import './daily-care.css';
 
+function ClickBurst({ref}) {
+  const [burst, setBurst] = useState(null);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useImperativeHandle(ref, () => ({
+    show(x, y) {
+      setBurst({x, y, id: performance.now()});
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setBurst(null), 650);
+    },
+  }), []);
+  return burst && <div className="click-burst" key={burst.id} style={{left: burst.x, top: burst.y}} aria-hidden="true">
+    {Array.from({length: 7}, (_, index) => <i key={index} style={{
+      '--dx': `${Math.cos(index * Math.PI * 2 / 7) * 37}px`,
+      '--dy': `${Math.sin(index * Math.PI * 2 / 7) * 37}px`,
+      '--turn': `${index * 45}deg`,
+    }}/>)}
+  </div>;
+}
+
 const questionById = new Map(questions.map(question => [question.id, question]));
 const groupById = new Map(narrativeGroups.map(group => [group.id, group]));
 const legacyFlowersMigrationNotice = 'My Bouquet vừa có thêm những bông hoa và lời nhắn mới. Bạn có thể tạo một bình hoa mới từ bộ câu hỏi đã được mở rộng nhé.';
@@ -54,7 +74,6 @@ export default function App() {
   const [storageError, setStorageError] = useState(false);
   const journal = useRef(null);
   const [inspectedSlot, setInspectedSlot] = useState(null);
-  const [burst, setBurst] = useState(null);
   const [day, setDay] = useState(localDay);
   const care = save.dailyCare.day === day ? save.dailyCare.completed : [];
   const caredToday = care.length === careActivities.length;
@@ -62,7 +81,7 @@ export default function App() {
   const [careResult, setCareResult] = useState(null);
   const careRun = useRef(null);
   const music = useGameAudio(save.sound);
-  const burstTimer = useRef(null);
+  const clickBurst = useRef(null);
   const fxTimer = useRef(null);
   const questionNavigationAt = useRef(-Infinity);
   const toastTimer = useRef(null);
@@ -88,6 +107,7 @@ export default function App() {
   const hasBouquet = v2BouquetActive || save.legacyBouquet.complete;
   const condition = flowerCondition(save.flowerCare, activeCare?.day ?? day, displayedV2Flowers.length || displayedIndexes.length);
   const firstBouquetSetup = v2BouquetActive && !save.hasVase;
+  const careAvailable = hasBouquet && !firstBouquetSetup;
   const compositionBusy = compositionStatus === 'loading';
   const step = save.questionnaire.currentQuestionIndex;
   const legacyLetter = useLegacyLetter(!v2BouquetActive && save.legacyBouquet.complete ? save.legacyBouquet.answers : null, screen === 'letter');
@@ -98,7 +118,7 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
   useEffect(() => {
-    if (!hasBouquet) return;
+    if (!careAvailable) return;
     setSave(current => {
       const completed = current.dailyCare.day === day ? current.dailyCare.completed : [];
       const notifications = recordNotifications(current.notifications, dailyCareEvents(day, completed));
@@ -107,7 +127,7 @@ export default function App() {
       return notifications === current.notifications && flowerCare === current.flowerCare ? current :
         {...current, notifications, flowerCare};
     });
-  }, [day, hasBouquet]);
+  }, [day, careAvailable]);
   useEffect(() => {
     if (!activeCare) return;
     const {id, duration, cues, day: actionDay, mode} = activeCare;
@@ -139,7 +159,6 @@ export default function App() {
     heading.current?.focus({preventScroll: true});
   }, [screen]);
   useEffect(() => () => {
-    clearTimeout(burstTimer.current);
     clearTimeout(fxTimer.current);
     clearTimeout(toastTimer.current);
     submission.current?.abort();
@@ -242,7 +261,7 @@ export default function App() {
   }
 
   function postponeQuestionnaire() {
-    setScreen(hasBouquet ? 'home' : 'intro');
+    setScreen(firstBouquetSetup ? 'arrange' : hasBouquet ? 'home' : 'intro');
   }
 
   function selectAnswer(questionId, value) {
@@ -358,7 +377,7 @@ export default function App() {
     const action = item.relatedAction;
     const currentBouquet = item.id === `${save.activeBouquet.instanceId}:${item.type}`;
     if (action === 'journal') openBook();
-    else if (action === 'care' && hasBouquet && item.localDate === day) openCare();
+    else if (action === 'care' && careAvailable && item.localDate === day) openCare();
     else if (action === 'home' && currentBouquet && save.hasVase) go('home');
     else if (action === 'letter' && currentBouquet && save.hasVase) go('letter');
     else return false;
@@ -465,7 +484,7 @@ export default function App() {
       {label: 'Để câu hỏi lại sau', run: postponeQuestionnaire, disabled: compositionBusy},
       {label: 'Bắt đầu lại bộ câu hỏi', run: restartQuestionnaire, disabled: compositionBusy},
     ] : []),
-    ...(hasBouquet && screen !== 'home' ? [{label: 'Về góc hoa', run: () => go('home'), disabled: compositionBusy}] : []),
+    ...(careAvailable && screen !== 'home' ? [{label: 'Về góc hoa', run: () => go('home'), disabled: compositionBusy}] : []),
   ];
 
   if (screen === 'intro') {
@@ -492,15 +511,14 @@ export default function App() {
     if (!button || button.matches('.letter-envelope, .care-thought')) return;
     music.wake();
     music.play('tap');
-    if (button.matches('.care-answers button')) return;
-    const rect = button.getBoundingClientRect();
-    setBurst({
-      x: event.detail ? event.clientX : rect.left + rect.width / 2,
-      y: event.detail ? event.clientY : rect.top + rect.height / 2,
-      id: performance.now(),
-    });
-    clearTimeout(burstTimer.current);
-    burstTimer.current = setTimeout(() => setBurst(null), 650);
+    if (!clickBurst.current || button.matches('.care-answers button') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (event.detail) {
+      clickBurst.current.show(event.clientX, event.clientY);
+    } else {
+      const rect = button.getBoundingClientRect();
+      clickBurst.current.show(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
   }}>
     <GameNavigation {...navigation} actions={secondaryActions} gameplay={{
       openJournal: openBook,
@@ -624,13 +642,7 @@ export default function App() {
         </section>
       </div>
     </main>
-    {burst && <div className="click-burst" key={burst.id} style={{left: burst.x, top: burst.y}} aria-hidden="true">
-      {Array.from({length: 7}, (_, index) => <i key={index} style={{
-        '--dx': `${Math.cos(index * Math.PI * 2 / 7) * 37}px`,
-        '--dy': `${Math.sin(index * Math.PI * 2 / 7) * 37}px`,
-        '--turn': `${index * 45}deg`,
-      }}/>)}
-    </div>}
+    <ClickBurst ref={clickBurst}/>
     <div className="garden-motes" aria-hidden="true">{Array.from({length: 9}, (_, index) => <i key={index} style={{left: `${6 + index * 11}%`, animationDelay: `${-index * 1.7}s`, animationDuration: `${12 + index % 4 * 2}s`}}/>)}</div>
     {feedback}
   </div>;

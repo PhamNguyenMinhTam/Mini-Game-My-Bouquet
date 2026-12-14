@@ -13,3 +13,7 @@ Measured the synchronous `composeLetter()` function in a local Node process on W
 | 10,000 | 696.42 ms | 0.0696 ms | 14,359 calls/s | +2,979,680 bytes |
 
 The negative heap deltas indicate garbage collection during measurement, not negative allocations. These local samples are a repeatability/sanity check, not a production performance guarantee. The composer resolves only the requested ten flowers/messages and five paragraphs; it does not iterate over the full 9,765,625-ID space.
+
+## STEP 06 rerun
+
+On Windows with Node.js v24.23.0, 1,000 warm-up calls preceded five timed batches of 1,000 calls. Each batch used the same 1,000 distinct valid answer vectors, drawn from base-five representations of `index * 7919 + 17`. Batch times were 68.89, 64.97, 60.78, 83.29 and 79.13 ms. The median was 68.89 ms per batch, about 0.069 ms per letter. This measures the synchronous composer only, with no HTTP, server startup or frontend rendering.

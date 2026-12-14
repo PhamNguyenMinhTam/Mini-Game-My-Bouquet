@@ -1,8 +1,8 @@
-# Phương pháp dữ liệu daily care (chưa kích hoạt)
+# Phương pháp bộ dữ liệu suy ngẫm hằng ngày
 
 ## Phạm vi
 
-`knowledge-base/v2/daily-care.json` chuẩn bị 12 mục cho giai đoạn sau. Nó chưa được import vào runtime, chưa được nối vào UI, không điều khiển hoa, điểm, completion, notification, streak hoặc phần thưởng. Ba câu hỏi hiện hoạt vẫn là UI hiện hữu và không bị thay bằng bộ dữ liệu 12 mục.
+`knowledge-base/v2/daily-care.json` lưu bộ 12 mục của STEP 03.1, từng dùng trong STEP 05.1. Bản cuối dùng bốn câu Có/Không theo [thiết kế ẩn dụ STEP 05.3](../step05/DAILY_CARE_METAPHORS.md) cho tưới nước, đón sáng, tỉa lá và thay nước. Game giữ các phản hồi cũ hợp lệ khi đọc bản lưu, còn bộ dữ liệu 12 mục dùng để truy xuất nguồn và kiểm thử migration.
 
 ## Domains và scale
 

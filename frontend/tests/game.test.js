@@ -17,6 +17,7 @@ import {
 } from '../src/game-data.js';
 import {sprites} from '../src/graphics/sprites/flowerSprites.js';
 import {readSave, writeSave, deleteSavedData, hasPersistableData} from '../src/storage/gameStorage.js';
+import {parseApiOrigin} from '../src/config/apiOrigin.js';
 import {createDefaultSave, STORAGE_KEY} from '../src/storage/saveSchema.js';
 
 test('Knowledge Base V2 drives ten questionnaire questions and fifty unique flowers', () => {
@@ -179,18 +180,33 @@ test('Deployment-local legacy flower data remains byte-identical', () => {
 
 test('Storage retains corrupted data, safely normalizes, and reports write failures', () => {
   const entries = new Map([[STORAGE_KEY, '{malformed']]);
+  let writes = 0;
   const storage = {
     getItem: key => entries.get(key) ?? null,
-    setItem: (key, value) => entries.set(key, value),
+    setItem: (key, value) => {
+      writes++;
+      entries.set(key, value);
+    },
     removeItem: key => entries.delete(key),
   };
   assert.equal(readSave(storage).version, 3);
   assert.equal(entries.get(STORAGE_KEY), '{malformed');
   const save = normalizeSave({version: 2, answers: [0, 1, 2], sound: false});
   assert.equal(writeSave(save, storage), true);
+  assert.equal(writeSave(save, storage), true);
+  assert.equal(writes, 1);
   assert.equal(JSON.parse(entries.get(STORAGE_KEY)).legacyQuestionnaire.status, 'in_progress');
   const failedStorage = {getItem: () => null, setItem: () => {throw new Error('quota');}};
   assert.equal(writeSave(save, failedStorage), false);
+});
+
+test('API configuration accepts origins and rejects paths, credentials and URL suffixes', () => {
+  assert.equal(parseApiOrigin(' https://api.example/ '), 'https://api.example');
+  assert.equal(parseApiOrigin('http://127.0.0.1:3001'), 'http://127.0.0.1:3001');
+  for (const value of [undefined, '', '/api', 'ftp://api.example', 'https://api.example/api',
+    'https://user:pass@api.example', 'https://api.example/?', 'https://api.example/#']) {
+    assert.equal(parseApiOrigin(value), null);
+  }
 });
 
 test('Default state is not persisted and deletion removes saved answers and legacy backup only', () => {

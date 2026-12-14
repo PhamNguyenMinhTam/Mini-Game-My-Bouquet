@@ -28,7 +28,6 @@ export function getV2Flowers(req, res) {
 }
 
 export function postComposeBouquet(req, res) {
-  res.set('Cache-Control', 'no-store');
   try {
     const answers = validateCompositionRequest(req.body);
     const result = composeLetter(answers, {knowledgeBaseVersion: req.body.knowledgeBaseVersion});

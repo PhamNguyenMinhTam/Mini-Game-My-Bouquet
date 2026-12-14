@@ -13,7 +13,9 @@ export function readSave(storage) {
 
 export function writeSave(save, storage) {
   try {
-    (storage ?? globalThis.localStorage).setItem(STORAGE_KEY, JSON.stringify(save));
+    const target = storage ?? globalThis.localStorage;
+    const serialized = JSON.stringify(save);
+    if (target.getItem(STORAGE_KEY) !== serialized) target.setItem(STORAGE_KEY, serialized);
     return true;
   } catch {
     return false;

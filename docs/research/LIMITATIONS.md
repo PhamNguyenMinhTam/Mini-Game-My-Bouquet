@@ -30,6 +30,6 @@
 - Chưa có user research, đánh giá chuyên gia độc lập, kiểm chứng dịch thuật, accessibility audit đầy đủ hoặc nghiên cứu triển khai.
 - Kiểm tra cấu trúc/test/build không chứng minh tính khoa học hoặc an toàn cho mọi người dùng.
 
-## Trạng thái STEP 04
+## Phạm vi bản cuối
 
-Release `3.2.0` vẫn bị chặn cho STEP 04 do F030/F033 và 26 visual specs chưa đủ chứng cứ hình thái. Hoàn tất các blocker và xác minh tên hiển thị trước khi vẽ sprite. STEP 03.2 không tự triển khai STEP 04, không deploy, commit hoặc push.
+Các ghi nhận thiếu nguồn tại STEP 03.2 là trạng thái lịch sử trước khi STEP 04 hoàn tất bộ sprite. Bản cuối giữ 50 mẫu và các giới hạn theo loài trong đặc tả hình thái. Bốn câu hỏi chăm hoa là ẩn dụ thiết kế. Hoạt ảnh và tiến độ phản ánh thao tác chơi, còn phản hồi cảm xúc không quyết định trạng thái bó hoa.

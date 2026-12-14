@@ -1,5 +1,3 @@
-import bank from '../../../../knowledge-base/v2/daily-care.json' with {type: 'json'};
-
 export const careActivities = [
   {
     id: 'watering', label: 'Tưới nước', message: 'Bình hoa đã được tưới nước.', duration: 1900, cues: [[510, 'pour']],
@@ -46,7 +44,8 @@ export function splitGraphemes(message) {
 
 const legacyActivities = ['watering', 'light', 'pruning'];
 const activityIds = new Set(careActivities.map(activity => activity.id));
-const scales = new Map(bank.scales.map(scale => [scale.id, scale.levels]));
+// Frozen STEP 05.1 scale bounds in D01–D12 order, used only to restore old saves.
+const legacyReflectionMax = [4, 4, 4, 4, 4, 4, 4, 2, 2, 4, 2, 4];
 const localDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 const validDay = value => localDatePattern.test(value) && Number.isFinite(dayNumber(value));
 
@@ -54,12 +53,12 @@ function dayNumber(day) {
   return Math.floor(Date.parse(day + 'T00:00:00Z') / 86400000);
 }
 
-export function dailyQuestions(day) {
-  const {questions} = bank;
-  const start = ((dayNumber(day) * 4 % questions.length) + questions.length) % questions.length;
-  return Array.from({length: 4}, (_, index) => {
-    const question = questions[(start + index) % questions.length];
-    return {...question, scaleLevels: scales.get(question.responseScaleId)};
+function legacyReflectionQuestions(day) {
+  const length = legacyReflectionMax.length;
+  const start = ((dayNumber(day) * 4 % length) + length) % length;
+  return Array.from({length: 4}, (_, offset) => {
+    const index = (start + offset) % length;
+    return [`D${String(index + 1).padStart(2, '0')}`, legacyReflectionMax[index]];
   });
 }
 
@@ -84,9 +83,9 @@ export function normalizeFlowerCare(raw) {
 export function normalizeReflections(raw) {
   const validDays = Object.keys(raw ?? {}).filter(validDay);
   return Object.fromEntries(validDays.map(day => [day, Object.fromEntries(
-    dailyQuestions(day).flatMap(question => {
-      const value = raw[day]?.[question.id];
-      return question.scaleLevels.some(level => level.value === value) ? [[question.id, value]] : [];
+    legacyReflectionQuestions(day).flatMap(([id, max]) => {
+      const value = raw[day]?.[id];
+      return Number.isInteger(value) && value >= 0 && value <= max ? [[id, value]] : [];
     }),
   )]));
 }
