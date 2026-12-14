@@ -163,14 +163,8 @@
   z-index: auto;
   max-width: none;
   margin: 12px 0 0;
-  padding-right: 42px;
+  padding-right: 58px;
   box-shadow: 3px 3px var(--game-shadow);
-}
-.gameplay-screen .close-detail {
-  min-width: 34px;
-  min-height: 34px;
-  background: var(--game-paper);
-  color: var(--game-ink);
 }
 @keyframes slot-reveal { from { opacity: .4; transform: scale(.85); } to { opacity: 1; transform: none; } }
 
@@ -288,6 +282,19 @@
 .gameplay-screen .window-clouds { animation: window-clouds 20s linear infinite alternate; }
 .gameplay-screen .window-tree { animation: window-tree 6s ease-in-out infinite alternate; transform-origin: 56px 76px; }
 .gameplay-screen .window-curtain { animation: window-tree 7s ease-in-out infinite alternate; }
+.room-plant-leaves { transform-origin: 0 22px; animation: room-leaf-sway 8s ease-in-out infinite; }
+.room-pet-eyes { transform-box: fill-box; transform-origin: center; animation: room-pet-blink 6s steps(1,end) infinite; }
+.room-pet-tail { transform-origin: 3px 23px; animation: room-tail-wag 8s ease-in-out infinite; }
+.room-vase-glint { animation: room-vase-shine 11s ease-in-out infinite; }
+.room-decoration { cursor: pointer; }
+.room-decoration:hover .room-decoration-art { filter: brightness(1.07); }
+.room-decoration:focus-visible { outline: 2px solid #85546e; }
+.room-decoration[data-reacting="true"] .room-decoration-art { animation: room-decoration-reaction 290ms steps(5,end); }
+@keyframes room-leaf-sway { 0%, 100% { transform: none; } 50% { transform: rotate(3deg); } }
+@keyframes room-pet-blink { 0%, 94%, 100% { transform: none; } 95%, 97% { transform: scaleY(.25); } }
+@keyframes room-tail-wag { 0%, 85%, 100% { transform: none; } 91% { transform: rotate(-10deg); } 96% { transform: rotate(5deg); } }
+@keyframes room-vase-shine { 0%, 77%, 100% { opacity: 0; } 84% { opacity: .8; } }
+@keyframes room-decoration-reaction { 0%, 100% { transform: none; } 45% { transform: translateY(-3px); } }
 @keyframes window-clouds { from { transform: translateX(-12px); } to { transform: translateX(10px); } }
 @keyframes window-tree { from { transform: rotate(-.55deg); } to { transform: rotate(.85deg); } }
 
@@ -339,12 +346,9 @@
 }
 .gameplay-screen .letter-envelope-glint { z-index: 5; top: 3%; right: 7%; color: #fff8d2; opacity: 0; }
 .gameplay-screen .letter-envelope:hover .letter-envelope-glint { opacity: 1; }
-.gameplay-screen [data-phase="opening"] .letter-envelope-flap { animation: flap-unfold 540ms ease both; }
-.gameplay-screen [data-phase="opening"] .letter-envelope-sheet { animation: letter-lift 540ms ease both; }
-.gameplay-screen [data-phase="opening"] :is(.letter-envelope-seal,.letter-envelope-glint) { animation: seal-release 400ms ease both; }
-.gameplay-screen [data-phase="open"] .letter-envelope-flap { transform: scaleY(-.7); }
-.gameplay-screen [data-phase="open"] .letter-envelope-sheet { transform: translateY(-44%); }
-.gameplay-screen [data-phase="open"] .letter-envelope-seal { opacity: 0; }
+.gameplay-screen [data-phase="opening"] .letter-envelope-flap { animation: flap-unfold 320ms ease both; }
+.gameplay-screen [data-phase="opening"] .letter-envelope-sheet { animation: letter-lift 320ms ease both; }
+.gameplay-screen [data-phase="opening"] :is(.letter-envelope-seal,.letter-envelope-glint) { animation: seal-release 300ms ease both; }
 @keyframes flap-unfold { 0%, 12% { transform: scaleY(1); } 63%, 100% { transform: scaleY(-.7); } }
 @keyframes letter-lift { 0%, 40% { transform: none; } 100% { transform: translateY(-44%); } }
 @keyframes seal-release { 40% { opacity: .85; } 70%,100% { opacity: 0; } }
@@ -352,6 +356,7 @@
 .gameplay-screen .letter-retry { width: 100%; padding: 10px; }
 .gameplay-screen .letter-retry p { margin-bottom: 9px; }
 .gameplay-screen .gameplay-main .invitation-paper {
+  animation: paper-appear 300ms ease-out both;
   margin: 0 0 14px;
   padding: 28px clamp(13px, 2vw, 26px);
   background: #fff5df;
@@ -368,7 +373,7 @@
 .gameplay-screen .invitation-paper .letter-content h2 {
   margin: 0 0 12px; font: 700 26px/1.3 var(--game-pixel-font); color: inherit;
 }
-.gameplay-screen .invitation-paper .letter-content p { margin: 0 0 1em; line-height: inherit; animation: paper-appear 220ms ease both; animation-delay: calc(var(--paragraph-index) * 32ms); }
+.gameplay-screen .invitation-paper .letter-content p { margin: 0 0 1em; line-height: inherit; }
 .gameplay-screen .invitation-paper .letter-content p:last-child { margin-bottom: 0; font-weight: 700; }
 @keyframes paper-appear { from { opacity: .55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
@@ -381,7 +386,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .gameplay-screen .night-star, .gameplay-screen .window-clouds, .gameplay-screen .window-tree,
-  .gameplay-screen .window-curtain, .gameplay-screen .letter-envelope *, .gameplay-screen .invitation-paper p {
+  .gameplay-screen .window-curtain, .gameplay-screen .letter-envelope *, .gameplay-screen .gameplay-main .invitation-paper,
+  .room-plant-leaves, .room-pet-eyes, .room-pet-tail, .room-vase-glint, .room-decoration[data-reacting="true"] .room-decoration-art {
     animation: none;
   }
+  .room-vase-glint { opacity: 0; }
 }

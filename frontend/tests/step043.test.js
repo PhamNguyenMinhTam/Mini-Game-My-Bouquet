@@ -10,10 +10,11 @@ import {createDefaultSave, STORAGE_KEY} from '../src/storage/saveSchema.js';
 import {deleteSavedData, readSave, writeSave} from '../src/storage/gameStorage.js';
 
 const today = '2026-12-14';
+const presented = items => new Map(items.map(item => [item.id, item.category]));
 
 test('daily events change from available to completed even for a negative reflection answer', () => {
   const state = recordNotifications({items: []}, dailyCareEvents(today, []));
-  const read = markNotificationsRead(state, state.items.map(item => item.id));
+  const read = markNotificationsRead(state, presented(state.items));
   assert.equal(recordNotifications(read, dailyCareEvents(today, [])), read);
   const partial = recordNotifications(read, dailyCareEvents(today, [false, null, null]));
   assert.equal(partial.items.length, 3);
@@ -35,7 +36,7 @@ test('bouquet notifications reflect new discoveries and persist with bounded his
   }
   assert.equal(history.items.length, HISTORY_LIMIT);
   assert.equal(recordNotifications(history, dailyCareEvents(today, [true])), history);
-  const notifications = markNotificationsRead(history, [history.items.at(-1).id]);
+  const notifications = markNotificationsRead(history, presented(history.items.slice(-1)));
   const values = new Map();
   const storage = {setItem: values.set.bind(values), getItem: values.get.bind(values), removeItem: values.delete.bind(values)};
   assert.ok(writeSave({...createDefaultSave(), notifications}, storage));
@@ -45,20 +46,29 @@ test('bouquet notifications reflect new discoveries and persist with bounded his
   assert.deepEqual(readSave(storage).notifications.items, []);
 });
 
-test('journal combines accent-insensitive names, real palette colors and collection filters', () => {
+test('closing notifications only marks the presented versions of items read', () => {
+  const first = recordNotifications({items: []}, dailyCareEvents(today, []));
+  const session = presented(first.items);
+  const changed = recordNotifications(first, dailyCareEvents(today, [true]));
+  const next = recordNotifications(changed, bouquetEvents('next', today, 10, 0));
+  const closed = markNotificationsRead(next, session);
+  assert.deepEqual(closed.items.filter(item => item.read).map(item => item.type), ['light', 'pruning']);
+  assert.equal(closed.items.find(item => item.type === 'watering').read, false);
+  assert.equal(markNotificationsRead(closed, presented(closed.items)).items.every(item => item.read), true);
+});
+
+test('journal combines accent-insensitive names and collection filters in collection order', () => {
   const sunflower = v2Flowers.find(flower => flower.englishName === 'Sunflower');
   const ids = [sunflower.id, v2Flowers[0].id];
   assert.equal(v2Flowers.length, 50);
-  assert.deepEqual(filterJournal(v2Flowers, ids, {query: 'huong duong', color: 'yellow'}), [sunflower]);
+  assert.deepEqual(filterJournal(v2Flowers, ids, {query: 'huong duong'}), [sunflower]);
   assert.deepEqual(filterJournal(v2Flowers, ids, {query: 'sunflower', status: 'unlocked'}), [sunflower]);
   assert.deepEqual(filterJournal(v2Flowers, [], {query: 'Hướng dương'}), []);
-  assert.deepEqual(filterJournal(v2Flowers, ids, {status: 'locked', color: 'yellow'}), []);
+  assert.deepEqual(filterJournal(v2Flowers, ids, {status: 'locked', query: 'sunflower'}), []);
   assert.ok(journalColors(v2Flowers[0]).includes('multi'));
   assert.equal(filterJournal(v2Flowers, ids, {status: 'locked'}).length, 48);
-  assert.deepEqual(filterJournal(v2Flowers, ids, {sort: 'unlocked'}).slice(0, 2).map(flower => flower.id), ids.slice().reverse());
-  const sorted = filterJournal(v2Flowers, [sunflower.id, v2Flowers[1].id], {sort: 'name'});
-  assert.equal(sorted[0], sunflower);
-  assert.equal(sorted[2], v2Flowers[0]);
+  assert.deepEqual(filterJournal(v2Flowers, ids, {status: 'unlocked'}), [v2Flowers[0], sunflower]);
+  assert.deepEqual(filterJournal(v2Flowers, ids, {color: 'blue', sort: 'name'}), v2Flowers);
 });
 
 test('the shipped font maps Vietnamese letters and punctuation to real glyphs', () => {

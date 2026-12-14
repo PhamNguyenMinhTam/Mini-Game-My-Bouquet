@@ -48,8 +48,9 @@ function Curtains({style, color, pattern, uid}) {
         style={{animationDelay: mirror ? '-2.2s' : '0s', transformOrigin: style === 2 ? '10px 44px' : '10px 8px'}}>
         <path d={fabric} fill={tint} stroke="#795a72" strokeWidth="1"/>
         <g clipPath={`url(#${uid}-fabric)`}>
-          <path d="M2 8H6V87H2ZM10 8H13V87H10Z" fill="#fff3e6" fillOpacity=".35"/>
-          <path d="M7 8H9V87H7ZM17 8H20V87H17Z" fill="var(--room-curtain-shadow, #856279)" fillOpacity=".28"/>
+          <path d="M2 8H6V87H2ZM10 8H13V87H10ZM15 8H17V60H15Z" fill="#fff3e6" fillOpacity=".42"/>
+          <path d="M0 8H2V87H0ZM7 8H10V87H7ZM17 8H20V87H17ZM23 8H27V87H23Z" fill="#856279" fillOpacity=".28"/>
+          <path d="M2 81H27V87H2Z" fill="#856279" fillOpacity=".2"/>
           {pattern > 0 && <path d={fabric} fill={`url(#${uid}-fabric-pattern)`}/>}
           {(style === 4 || pattern === 7) && <path d="M0 79H26V83H0Z" fill="#fff7eb" opacity=".7"/>}
         </g>
@@ -64,6 +65,7 @@ export default memo(function RoomWindow({shape, curtainStyle, curtainColor, curt
   const opening = openings[shape] ?? openings[0];
   return <g className="room-window" transform="translate(4 13) scale(.98 1.37)">
     <defs><clipPath id={`${uid}-opening`}><path d={opening}/></clipPath></defs>
+    <path d={opening} transform="translate(2 2)" stroke="#74566f" strokeWidth="7" fill="none" opacity=".25"/>
     <g className="window-outdoors" clipPath={`url(#${uid}-opening)`}>
       <path d="M0 0H96V86H0Z" fill="var(--scene-sky, #c8e8f3)"/>
       <path d="M0 44H96V85H0Z" fill="var(--scene-horizon, #dcefe7)"/>
@@ -77,11 +79,15 @@ export default memo(function RoomWindow({shape, curtainStyle, curtainColor, curt
       <g className="window-tree" fill="var(--scene-hedge, #80a37c)">
         <path d="M22 72V56H25V50H34V54H38V68H31V75H28V68H22ZM79 75V60H82V54H89V59H93V72H86V77H83V71H79Z"/>
       </g>
-      <path d="M48 4V85M0 49H96" stroke="var(--room-frame-light, #fff4e6)" strokeWidth="2.2"/>
+      <path d="M14 19H31V21H26V23H21V25H14ZM54 59H67V61H63V63H59V65H54Z" fill="#f8fdff" opacity=".32"/>
+      <path d="M49 4V85M0 50H96" stroke="#937487" strokeWidth="3"/>
+      <path d="M47.5 4V85M0 48.5H96" stroke="#fff4e6" strokeWidth="2.2"/>
+      <path d={opening} stroke="#584459" strokeWidth="7" opacity=".24" fill="none"/>
     </g>
-    <path d={opening} fill="none" stroke="var(--room-frame, #9b7893)" strokeWidth="2.5"/>
-    <path d="M2 84H94V88H2Z" fill="var(--room-frame, #9b7893)"/>
-    <path d="M2 84H94V86H2Z" fill="var(--room-frame-light, #fff4e6)"/>
+    <path d={opening} fill="none" stroke="#967287" strokeWidth="3.5"/>
+    <path d={opening} fill="none" stroke="#d8b6bb" strokeWidth="1.2"/>
+    <path d="M2 84H94V88H2ZM5 89H92V91H5Z" fill="#9b7893"/>
+    <path d="M2 84H94V86H2Z" fill="#fff4e6"/>
     <Curtains style={curtainStyle} color={curtainColor} pattern={curtainPattern} uid={uid}/>
   </g>;
 });

@@ -1,12 +1,3 @@
-export function letterPhase(phase, event) {
-  switch (event) {
-    case 'activate': return phase === 'closed' ? 'opening' : phase;
-    case 'motion-complete': return phase === 'opening' ? 'open' : phase;
-    case 'content-ready': return phase === 'open' ? 'reading' : phase;
-    default: return phase;
-  }
-}
-
 export function createLetterResource(load, publish) {
   let key = null;
   let status = 'idle';

@@ -1,19 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createLetterResource, letterPhase} from '../src/features/letter/letterInteraction.js';
-
-test('one activation opens and reads when motion and content are both ready', () => {
-  let phase = letterPhase('closed', 'activate');
-  assert.equal(phase, 'opening');
-  phase = letterPhase(phase, 'activate');
-  assert.equal(phase, 'opening');
-  phase = letterPhase(phase, 'content-ready');
-  assert.equal(phase, 'opening');
-  phase = letterPhase(phase, 'motion-complete');
-  assert.equal(phase, 'open');
-  assert.equal(letterPhase(phase, 'content-ready'), 'reading');
-  assert.equal(letterPhase('closed', 'content-ready'), 'closed');
-});
+import {createLetterResource} from '../src/features/letter/letterInteraction.js';
 
 test('legacy letter requests deduplicate, retry after failure and retain just the active result', async () => {
   const requests = [];

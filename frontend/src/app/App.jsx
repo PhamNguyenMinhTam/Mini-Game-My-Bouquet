@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import HomeScreen from '../features/home/HomeScreen.jsx';
 import GameNavigation from '../features/home/GameNavigation.jsx';
 import {TitleIcon} from '../features/home/TitleIcon.jsx';
@@ -25,6 +25,7 @@ import {composeBouquet} from '../services/letterService.js';
 import {localDay} from '../utils/localDate.js';
 import {Icon, Room, FlowerIcon} from '../graphics/pixel-art.jsx';
 import Btn from '../components/common/Btn.jsx';
+import CloseButton from '../components/common/CloseButton.jsx';
 import SectionHeading from '../components/common/SectionHeading.jsx';
 import Choices from '../features/customization/Choices.jsx';
 import QuestionnaireScreen from '../features/questionnaire/QuestionnaireScreen.jsx';
@@ -67,6 +68,9 @@ export default function App() {
   const preferenceChanged = useRef(false);
 
   const update = patch => setSave(current => ({...current, ...patch}));
+  const readNotifications = useCallback(presented => setSave(current => ({
+    ...current, notifications: markNotificationsRead(current.notifications, presented),
+  })), []);
   const currentQuestion = questions[save.questionnaire.currentQuestionIndex];
   const selectedValue = currentQuestion ? save.questionnaire.answers[currentQuestion.id] : null;
   const answerVector = questions.map(question => save.questionnaire.answers[question.id]);
@@ -425,8 +429,6 @@ export default function App() {
       {label: 'Bắt đầu lại bộ câu hỏi', run: restartQuestionnaire, disabled: compositionBusy},
     ] : []),
     ...(hasBouquet && screen !== 'home' ? [{label: 'Về góc hoa', run: () => go('home'), disabled: compositionBusy}] : []),
-    ...(hasBouquet && screen !== 'care' ? [{label: 'Chăm hoa hôm nay', run: openCare, disabled: compositionBusy}] : []),
-    {label: 'Về màn hình mở đầu', run: () => go('intro'), disabled: compositionBusy},
   ];
 
   if (screen === 'intro') {
@@ -450,7 +452,7 @@ export default function App() {
     if (event.pointerType === 'mouse' && button && !button.contains(event.relatedTarget)) music.play('hover');
   }} onClickCapture={event => {
     const button = event.target.closest('button:not(:disabled)');
-    if (!button) return;
+    if (!button || button.classList.contains('letter-envelope')) return;
     music.wake();
     music.play('tap');
     const rect = button.getBoundingClientRect();
@@ -465,8 +467,7 @@ export default function App() {
     <GameNavigation {...navigation} actions={secondaryActions} gameplay={{
       openJournal: openBook,
       collectionCount: `${save.flowerJournal.unlockedFlowerIds.length}/${v2Flowers.length}`,
-      notifications: <NotificationPanel items={visibleNotifications(save.notifications, day)} day={day}
-        onRead={ids => setSave(current => ({...current, notifications: markNotificationsRead(current.notifications, ids)}))}
+      notifications: <NotificationPanel items={visibleNotifications(save.notifications, day)} onRead={readNotifications}
         onAction={openNotificationAction}/>,
     }}/>
     <FlowerJournal ref={journal} journal={save.flowerJournal}/>
@@ -510,7 +511,7 @@ export default function App() {
             {screen !== 'arrange' && (inspectedFlower || inspectedLegacy !== undefined) && <section className="flower-detail slot-detail" aria-live="polite">
               {inspectedFlower ? <FlowerDetails flower={inspectedFlower}/> :
                 <><FlowerIcon id={inspectedLegacy}/><strong>{legacyFlowerName(inspectedLegacy)}</strong></>}
-              <button className="close-detail" onClick={() => setInspectedSlot(null)} aria-label="Đóng chi tiết hoa">×</button>
+              <CloseButton className="close-detail" onClick={() => setInspectedSlot(null)} aria-label="Đóng chi tiết hoa"/>
             </section>}
           </div>
         </section>

@@ -66,7 +66,7 @@ export function visibleNotifications(state, day) {
   return state.items.filter(item => item.category !== 'today' || item.localDate === day).reverse();
 }
 
-export function markNotificationsRead(state, ids) {
-  const selected = new Set(ids);
-  return {items: state.items.map(item => selected.has(item.id) ? {...item, read: true} : item)};
+export function markNotificationsRead(state, presented) {
+  return {items: state.items.map(item =>
+    !item.read && presented.get(item.id) === item.category ? {...item, read: true} : item)};
 }

@@ -2,6 +2,7 @@ import React, {useRef} from 'react';
 import {homeThemes} from '../../config/homeThemes.js';
 import {FlowerIcon, PixelTitle} from '../../graphics/pixel-art.jsx';
 import {TitleIcon} from './TitleIcon.jsx';
+import CloseButton from '../../components/common/CloseButton.jsx';
 
 export default function GameNavigation({
   theme, soundEnabled, migrationNotice, headingRef, onSoundToggle,
@@ -9,6 +10,7 @@ export default function GameNavigation({
 }) {
   const LogoHeading = headingRef ? 'h1' : 'div';
   const settings = useRef(null);
+  const information = useRef(null);
   const night = theme === 'night';
   const {label} = homeThemes[theme];
   const soundLabel = soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh';
@@ -52,11 +54,12 @@ export default function GameNavigation({
       </nav>
     </header>
     <dialog ref={settings} className="title-settings" aria-labelledby="title-settings-heading"
+      onClose={() => { if (information.current) information.current.open = false; }}
       onClick={event => { if (event.target === settings.current) settings.current.close(); }}>
       <div className="title-settings-panel">
         <header>
           <h2 id="title-settings-heading">Cài đặt</h2>
-          <button type="button" className="title-control" aria-label="Đóng cài đặt" onClick={() => settings.current.close()}>×</button>
+          <CloseButton aria-label="Đóng cài đặt" onClick={() => settings.current.close()}/>
         </header>
         <div className="title-settings-row">
           <span>Âm thanh</span>
@@ -66,12 +69,14 @@ export default function GameNavigation({
           <span>Khung cảnh</span>
           <button type="button" aria-label={themeLabel} aria-pressed={night} onClick={onThemeToggle}>{label}</button>
         </div>
-        <p>My Bouquet là trò chơi tự suy ngẫm qua những bông hoa và lời nhắn. Trò chơi không dùng để đánh giá sức khỏe tâm lý.</p>
         {migrationNotice && <p>{migrationNotice}</p>}
         {actions.length > 0 && <div className="title-settings-actions">{actions.map(({label, run, disabled}) => <button type="button" key={label} disabled={disabled} onClick={() => { settings.current.close(); run(); }}>{label}</button>)}</div>}
-        <h3>Quyền riêng tư</h3>
-        <p>Câu trả lời được gửi đến máy chủ để ghép hoa và viết thư. Tiến trình, thư và tùy chọn được lưu trên trình duyệt này.</p>
-        <button type="button" className="title-delete" onClick={() => { if (onDeleteData()) settings.current.close(); }}>Xóa dữ liệu đã lưu</button>
+        <details className="title-settings-information" ref={information}>
+          <summary>Về trò chơi và quyền riêng tư</summary>
+          <p>My Bouquet giúp bạn dành thời gian tự suy ngẫm. Trò chơi không dùng để đánh giá sức khỏe tâm lý.</p>
+          <p>Câu trả lời được gửi đến máy chủ để ghép hoa và viết thư. Tiến trình, thư và tùy chọn được lưu trên trình duyệt này.</p>
+        </details>
+        <button type="button" className="title-delete" onClick={() => { if (onDeleteData()) settings.current.close(); }}>Xóa dữ liệu</button>
       </div>
     </dialog>
   </>;

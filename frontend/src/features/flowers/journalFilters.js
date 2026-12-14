@@ -23,24 +23,13 @@ export function journalColors(flower) {
 }
 
 const foldName = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd');
-const collator = new Intl.Collator('vi');
-
-export function filterJournal(flowers, unlockedIds, {query = '', status = 'all', color = '', sort = 'default'} = {}) {
+export function filterJournal(flowers, unlockedIds, {query = '', status = 'all'} = {}) {
   const unlocked = new Set(unlockedIds);
   const search = foldName(query.trim());
-  const matches = flowers.filter(flower => {
+  return flowers.filter(flower => {
     const discovered = unlocked.has(flower.id);
     if (status === 'unlocked' && !discovered || status === 'locked' && discovered) return false;
-    if ((search || color) && !discovered) return false;
-    if (color && !journalColors(flower).includes(color)) return false;
+    if (search && !discovered) return false;
     return !search || [flower.vietnameseName, flower.englishName].some(name => name && foldName(name).includes(search));
   });
-  if (sort === 'unlocked' || sort === 'name') {
-    matches.sort((a, b) => {
-      const order = Number(unlocked.has(b.id)) - Number(unlocked.has(a.id));
-      if (order || sort !== 'name' || !unlocked.has(a.id)) return order;
-      return collator.compare(a.vietnameseName, b.vietnameseName);
-    });
-  }
-  return matches;
 }
