@@ -1,14 +1,18 @@
 import React, {useEffect, useRef, useState} from 'react';
 import HomeScreen from '../features/home/HomeScreen.jsx';
 import GameNavigation from '../features/home/GameNavigation.jsx';
+import {TitleIcon} from '../features/home/TitleIcon.jsx';
 import {sceneVariables} from '../config/homeThemes.js';
 import LetterExperience from '../features/letter/LetterExperience.jsx';
 import useLegacyLetter from '../features/letter/useLegacyLetter.js';
 import './gameplay.css';
 import {useGameAudio} from '../audio/useGameAudio.js';
-import {v2Flowers as flowers} from '../features/flowers/flowerCatalog.js';
+import FlowerJournal from '../features/flowers/FlowerJournal.jsx';
+import NotificationPanel from '../features/notifications/NotificationPanel.jsx';
+import {bouquetEvents, dailyCareEvents, markNotificationsRead, recordNotifications, visibleNotifications} from '../features/notifications/notifications.js';
+import './step043.css';
 import legacyFlowers from '../features/flowers/flowers.json' with {type: 'json'};
-import {flowerIndex, flowerById} from '../features/flowers/flowerCatalog.js';
+import {flowerIndex, flowerById, v2Flowers} from '../features/flowers/flowerCatalog.js';
 import {questions, levels, responseScale, narrativeGroups} from '../features/questionnaire/questionnaireData.js';
 import {arrangementDefaults} from '../features/bouquet/utils/arrangement.js';
 import {ARRANGEMENT_VERSION, clampFlowerPosition, defaultArrangement} from '../graphics/bouquet/arrangementEngine.js';
@@ -46,13 +50,12 @@ export default function App() {
   const [fx, setFx] = useState('');
   const [toast, setToast] = useState('');
   const [storageError, setStorageError] = useState(false);
-  const [bookFilter, setBookFilter] = useState('all');
-  const [bookFlower, setBookFlower] = useState(null);
+  const journal = useRef(null);
   const [inspectedSlot, setInspectedSlot] = useState(null);
-  const [returnScreen, setReturnScreen] = useState('home');
-  const [care, setCare] = useState(() => save.careDate === localDay() ? save.care : [null, null, null]);
   const [burst, setBurst] = useState(null);
   const [day, setDay] = useState(localDay);
+  const care = save.careDate === day ? save.care : [null, null, null];
+  const caredToday = care.every(answer => answer !== null);
   const music = useGameAudio(save.sound);
   const burstTimer = useRef(null);
   const fxTimer = useRef(null);
@@ -79,16 +82,20 @@ export default function App() {
   const compositionBusy = compositionStatus === 'loading';
   const step = save.questionnaire.currentQuestionIndex;
   const legacyLetter = useLegacyLetter(!v2BouquetActive && save.legacyBouquet.complete ? save.legacyBouquet.answers : null, screen === 'letter');
-  const bookList = flowers.filter(flower => {
-    if (bookFilter === 'all') return true;
-    const unlocked = save.flowerJournal.unlockedFlowerIds.includes(flower.id);
-    return bookFilter === 'unlocked' ? unlocked : !unlocked;
-  });
+
 
   useEffect(() => {
     const interval = setInterval(() => setDay(localDay()), 30000);
     return () => clearInterval(interval);
   }, []);
+  useEffect(() => {
+    if (!hasBouquet) return;
+    setSave(current => {
+      const answers = current.careDate === day ? current.care : [];
+      const notifications = recordNotifications(current.notifications, dailyCareEvents(day, answers));
+      return notifications === current.notifications ? current : {...current, notifications};
+    });
+  }, [day, hasBouquet]);
   useEffect(() => {
     if (!preferenceChanged.current && !hasPersistableData(save)) {
       setStorageError(false);
@@ -148,7 +155,6 @@ export default function App() {
     submission.current = null;
     preferenceChanged.current = false;
     setSave(createDefaultSave());
-    setCare([null, null, null]);
     setNewFlowers([]);
     setCompositionStatus('idle');
     setCompositionError('');
@@ -161,7 +167,6 @@ export default function App() {
   function go(next) {
     sound();
     setScreen(next);
-    setBookFlower(null);
     setInspectedSlot(null);
   }
 
@@ -250,8 +255,12 @@ export default function App() {
       const positions = defaultArrangement(flowerIds, result.bouquetKey);
       if (positions.length !== questions.length) throw new Error('Bó hoa chưa đầy đủ. Bạn thử lại nhé.');
       setNewFlowers(flowerIds.filter(id => !save.flowerJournal.unlockedFlowerIds.includes(id)));
+      const instanceId = globalThis.crypto.randomUUID?.() ?? Array.from(
+        globalThis.crypto.getRandomValues(new Uint32Array(4)), value => value.toString(16).padStart(8, '0'),
+      ).join('');
+      const eventDay = localDay();
       const activeBouquet = {
-        instanceId: null,
+        instanceId,
         bouquetId: result.bouquetId,
         combinationKey: result.combinationKey,
         bouquetKey: result.bouquetKey,
@@ -267,6 +276,8 @@ export default function App() {
         ...current,
         questionnaire: {...current.questionnaire, status: 'completed'},
         activeBouquet,
+        notifications: recordNotifications(current.notifications, bouquetEvents(instanceId, eventDay, flowerIds.length,
+          flowerIds.filter(id => !current.flowerJournal.unlockedFlowerIds.includes(id)).length)),
         positions: activeBouquet.positions.map(position => ({...position})),
         complete: true,
         flowerJournal: {
@@ -302,12 +313,24 @@ export default function App() {
   }
 
   function openBook() {
-    if (screen !== 'journal') setReturnScreen(screen);
-    go('journal');
+    journal.current.showModal();
   }
 
-  function returnHome() {
-    go(save.questionnaire.status === 'in_progress' ? 'reflect' : hasBouquet ? 'home' : 'intro');
+  function openNotificationAction(item) {
+    if (compositionBusy) return false;
+    const action = item.relatedAction;
+    const currentBouquet = item.id === `${save.activeBouquet.instanceId}:${item.type}`;
+    if (action === 'journal') openBook();
+    else if (action === 'care' && hasBouquet && item.localDate === day) openCare();
+    else if (action === 'home' && currentBouquet && save.hasVase) go('home');
+    else if (action === 'letter' && currentBouquet && save.hasVase) go('letter');
+    else return false;
+    return true;
+  }
+
+  function openDecoration() {
+    setEditTab('vase');
+    go('custom');
   }
 
   function arrangeDone() {
@@ -355,16 +378,20 @@ export default function App() {
   }
 
   function openCare() {
-    setCare(save.careDate === day ? save.care : [null, null, null]);
     go('care');
   }
 
   function careAnswer(index, value) {
-    const next = care.map((answer, currentIndex) => currentIndex === index ? value : answer);
-    setCare(next);
+    const today = localDay();
+    setDay(today);
+    setSave(current => {
+      const progress = current.careDate === today ? current.care : [null, null, null];
+      const next = progress.map((answer, currentIndex) => currentIndex === index ? value : answer);
+      return {...current, careDate: today, care: next,
+        notifications: recordNotifications(current.notifications, dailyCareEvents(today, next))};
+    });
     effect(['water', 'sun', 'scissors'][index]);
     sound('bloom');
-    if (next.every(answer => answer !== null)) update({careDate: localDay(), care: next});
   }
 
   const titles = {
@@ -374,7 +401,6 @@ export default function App() {
     custom: 'Trang trí góc hoa',
     letter: 'Một lá thư gửi riêng bạn',
     care: 'Chăm hoa, chăm mình',
-    journal: 'Sổ hoa của bạn',
   };
   const feedback = <>
     {toast && <div className="toast" role="status"><Icon name="heart"/>{toast}</div>}
@@ -436,71 +462,34 @@ export default function App() {
     clearTimeout(burstTimer.current);
     burstTimer.current = setTimeout(() => setBurst(null), 650);
   }}>
-    <GameNavigation {...navigation} actions={secondaryActions}/>
+    <GameNavigation {...navigation} actions={secondaryActions} gameplay={{
+      openJournal: openBook,
+      collectionCount: `${save.flowerJournal.unlockedFlowerIds.length}/${v2Flowers.length}`,
+      notifications: <NotificationPanel items={visibleNotifications(save.notifications, day)} day={day}
+        onRead={ids => setSave(current => ({...current, notifications: markNotificationsRead(current.notifications, ids)}))}
+        onAction={openNotificationAction}/>,
+    }}/>
+    <FlowerJournal ref={journal} journal={save.flowerJournal}/>
     <main className={`gameplay-main screen-${screen}`}>
-      {screen === 'journal' && <h1 className="journal-title" ref={heading} tabIndex={-1}>{titles[screen]}</h1>}
-        {screen === 'journal' ? <section className="journal-layout">
-          <div className="journal-toolbar">
-            <p>Bạn đã khám phá {save.flowerJournal.unlockedFlowerIds.length}/{flowers.length} mẫu hoa.</p>
-            <Btn onClick={() => go(compositionBusy ? 'reflect' : returnScreen)} icon="home">Quay lại</Btn>
-          </div>
-          {save.flowerJournal.legacyUnlockedIds.length > 0 && <p className="legacy-journal-note">
-            Còn lưu riêng {save.flowerJournal.legacyUnlockedIds.length} hoa đã tìm thấy ở phiên bản trước.
-          </p>}
-          <div className="book-filters" aria-label="Lọc sổ hoa">
-            {[
-              ['all', 'Tất cả'],
-              ['unlocked', 'Đã khám phá'],
-              ['locked', 'Chưa khám phá'],
-            ].map(([value, label]) => <button key={value} aria-pressed={bookFilter === value} className={bookFilter === value ? 'active' : ''} onClick={() => {
-              setBookFilter(value);
-              sound();
-            }}>{label}</button>)}
-          </div>
-          <div className="journal-grid">{bookList.map(flower => {
-            const unlocked = save.flowerJournal.unlockedFlowerIds.includes(flower.id);
-            return <button className={`journal-card ${unlocked ? 'unlocked' : ''}`} key={flower.id} onClick={() => {
-              setBookFlower(flower.id);
-              sound();
-            }} aria-label={unlocked ? `Xem ${flower.vietnameseName}` : 'Xem mẫu hoa chưa mở khóa'}>
-              <span className="flower-number">{flower.id.slice(1)}</span>
-              <FlowerIcon flowerId={flower.id} name={flower.vietnameseName} locked={!unlocked}/>
-              <strong>{unlocked ? flower.vietnameseName : 'Chưa hé nở'}</strong>
-              <small>{unlocked ? flower.symbolicTheme : 'Một điều dịu dàng đang đợi'}</small>
-              {unlocked ? <span className="unlocked-label">Đã tìm thấy</span> : <Icon name="lock" size={13}/>}
-            </button>;
-          })}</div>
-          {bookFlower && <section className="flower-detail" aria-live="polite">
-            {save.flowerJournal.unlockedFlowerIds.includes(bookFlower) ? <FlowerDetails flower={flowerById(bookFlower)}/> :
-              <><FlowerIcon flowerId={bookFlower} locked/><div><h2>Một bông hoa chưa hé nở</h2><p>Thông tin sẽ xuất hiện khi bạn tìm thấy mẫu hoa này.</p></div></>}
-            <button className="close-detail" onClick={() => setBookFlower(null)} aria-label="Đóng chi tiết hoa">×</button>
-          </section>}
-          {save.flowerJournal.legacyUnlockedIds.length > 0 && <section className="legacy-journal">
-            <h2>Bộ sưu tập phiên bản trước</h2>
-            <div>{save.flowerJournal.legacyUnlockedIds.map(id => <span key={id}><FlowerIcon id={id}/>{legacyFlowerName(id)}</span>)}</div>
-          </section>}
-          {!bookList.length && <div className="empty-book">
-            <Icon name="flower" size={32}/><p>Bông hoa đầu tiên đang đợi bạn ở hành trình lắng nghe.</p><Btn primary onClick={returnHome}>Về góc hoa</Btn>
-          </div>}
-        </section> : <div className="play-layout">
-          <section className="room-panel" aria-label="Góc hoa của bạn">
-            <Room
-                flowerIndexes={displayedIndexes}
-                canonicalIds={displayedV2Flowers}
-                bouquetKey={save.activeBouquet.bouquetKey}
-                custom={save.custom}
-                positions={displayedPositions.length ? displayedPositions : arrangementDefaults}
-                showVase={v2BouquetActive || save.hasVase || ['custom', 'letter', 'home', 'care'].includes(screen)}
-                editable={screen === 'arrange' && displayedV2Flowers.length === questions.length}
-                selected={selected}
-                onSelect={setSelected}
-                onMove={moveFlower}
-                fx={fx}
-                onBouquetTap={() => {effect('sparkle'); sound('bloom');}}
-              />
+      <div className="play-layout">
+        <section className="room-panel" aria-label="Góc hoa của bạn">
+          <Room
+              flowerIndexes={displayedIndexes}
+              canonicalIds={displayedV2Flowers}
+              bouquetKey={save.activeBouquet.bouquetKey}
+              custom={save.custom}
+              positions={displayedPositions.length ? displayedPositions : arrangementDefaults}
+              showVase={v2BouquetActive || save.hasVase || ['custom', 'letter', 'home', 'care'].includes(screen)}
+              editable={screen === 'arrange' && displayedV2Flowers.length === questions.length}
+              selected={selected}
+              onSelect={setSelected}
+              onMove={moveFlower}
+              fx={fx}
+              onBouquetTap={() => {effect('sparkle'); sound('bloom');}}
+            />
+          <div className="room-collection">
             <div className="collection-toolbar">
               <span>Bộ hoa của bạn</span>
-              <Btn icon="book" onClick={openBook} disabled={compositionBusy}>Sổ hoa · {save.flowerJournal.unlockedFlowerIds.length}/{flowers.length}</Btn>
             </div>
             <div className="flower-tray" aria-label="Mười vị trí hoa trong bó">
               {Array.from({length: questions.length}, (_, index) => {
@@ -523,84 +512,90 @@ export default function App() {
                 <><FlowerIcon id={inspectedLegacy}/><strong>{legacyFlowerName(inspectedLegacy)}</strong></>}
               <button className="close-detail" onClick={() => setInspectedSlot(null)} aria-label="Đóng chi tiết hoa">×</button>
             </section>}
-          </section>
-          <section className="interaction-panel">
-            <h1 className={screen === 'reflect' ? 'game-sr-only' : 'panel-title'} ref={heading} tabIndex={-1}>{titles[screen]}</h1>
-            {screen === 'reflect' && currentQuestion && <QuestionnaireScreen
-              step={step}
-              question={currentQuestion}
-              questionCount={questions.length}
-              groupTitle={groupById.get(currentQuestion.narrativeGroup).title}
-              selectedValue={selectedValue}
-              answers={answerVector}
-              levels={levels}
-              referencePeriodLabel={responseScale.displayInstruction}
-              selectedFlower={previewFlowers?.[step]}
-              busy={compositionBusy}
-              error={compositionError}
-              onSelect={selectAnswer}
-              onNext={nextQuestion}
-              onPrevious={() => changeQuestion(step - 1)}
-            />}
-            {screen === 'arrange' && <><SectionHeading label="TEN FEELINGS, ONE BOUQUET">Mười bông hoa đã ở đây.</SectionHeading>
-              <p>Kéo hoa hoặc chọn hoa rồi dùng phím mũi tên để sắp xếp.</p>
-              {newFlowers.length > 0 && <div className="unlock-card" role="status">
-                <FlowerIcon flowerId={newFlowers[0]} name={flowerById(newFlowers[0]).vietnameseName}/>
-                <span>{newFlowers.length} mẫu hoa mới đã vào sổ hoa.</span>
-              </div>}
-              {displayedV2Flowers[selected] && <div className="selected-flower">
-                <FlowerDetails flower={flowerById(displayedV2Flowers[selected])}/>
-              </div>}
-              <div className="arrange-pad" aria-label="Di chuyển bông hoa đã chọn">
-                <button onClick={() => nudge(0, -3)} aria-label="Nâng hoa lên">↑</button>
-                <div><button onClick={() => nudge(-3, 0)} aria-label="Dịch hoa sang trái">←</button><span><Icon name="flower"/></span><button onClick={() => nudge(3, 0)} aria-label="Dịch hoa sang phải">→</button></div>
-                <button onClick={() => nudge(0, 3)} aria-label="Hạ hoa xuống">↓</button>
-              </div>
-              <button className="text-button" onClick={() => {
-                const positions = defaultArrangement(displayedV2Flowers, save.activeBouquet.bouquetKey);
-                update({positions, activeBouquet: {...save.activeBouquet, positions, arrangementVersion: ARRANGEMENT_VERSION}});
-                setSelected(0);
-                sound();
-              }}>Đặt lại bố cục</button>
-              <Btn primary className="wide" icon="arrow" onClick={arrangeDone}>{save.hasVase ? 'Bó hoa xong rồi · Nhận thư' : 'Chọn một chiếc bình'}</Btn>
-            </>}
-            {screen === 'custom' && <><SectionHeading label="MAKE YOURSELF AT HOME">{editTab === 'vase' ? 'Một ngôi nhà cho hoa.' : editTab === 'curtains' ? 'Rèm cửa' : 'Thêm chút riêng mình.'}</SectionHeading>
-              <div className="custom-tabs">
-                <button aria-pressed={editTab === 'vase'} className={editTab === 'vase' ? 'active' : ''} onClick={() => {setEditTab('vase'); sound();}}><Icon name="flower"/> Chiếc bình</button>
-                <button aria-pressed={editTab === 'curtains'} className={editTab === 'curtains' ? 'active' : ''} onClick={() => {setEditTab('curtains'); sound();}}><Icon name="brush"/> Rèm cửa</button>
-                <button aria-pressed={editTab === 'corner'} className={editTab === 'corner' ? 'active' : ''} onClick={() => {setEditTab('corner'); sound();}}><Icon name="home"/> Góc đặt hoa</button>
-              </div>
-              <div className="custom-scroller">{editTab === 'vase'
-                ? <><Choices save={save} customize={customize} label="Dáng bình" field="shape" items={shapeNames} type="vase"/><Choices save={save} customize={customize} label="Màu bình" field="color" items={vaseColors} type="color"/><Choices save={save} customize={customize} label="Trang trí bình" field="decor" items={decorNames}/></>
-                : editTab === 'curtains'
-                  ? <><Choices save={save} customize={customize} label="Kiểu rèm" field="curtainStyle" items={curtainStyles}/><Choices save={save} customize={customize} label="Màu rèm" field="curtainColor" items={curtainColors} type="named-color"/><Choices save={save} customize={customize} label="Họa tiết rèm" field="curtainPattern" items={curtainPatterns} type="pattern"/></>
-                  : <><Choices save={save} customize={customize} label="Họa tiết tường" field="pattern" items={patternNames} type="pattern"/><Choices save={save} customize={customize} label="Màu tường" field="wall" items={wallColors} type="color"/><Choices save={save} customize={customize} label="Khung cửa sổ" field="window" items={windowNames} type="window"/><Choices save={save} customize={customize} label="Một món đồ nhỏ" field="item" items={itemNames} type="item"/></>}
-              </div>
-              <Btn primary className="wide" icon={editTab === 'vase' ? 'arrow' : firstBouquetSetup ? 'letter' : 'heart'} onClick={editTab === 'vase' ? () => {setEditTab('corner'); sound();} : finishCustom}>
-                {editTab === 'vase' ? 'Tiếp theo · Góc đặt hoa' : firstBouquetSetup ? 'Góc nhỏ xong rồi · Nhận thư' : 'Lưu góc hoa'}
-              </Btn>
-            </>}
-            {screen === 'letter' && <LetterExperience network={letterNetwork} load={legacyLetter.load}
-              play={sound} onRead={() => { if (!save.complete || !save.hasVase) update({complete: true, hasVase: true}); }}
-              onDone={() => go('home')}/>}
-            {screen === 'home' && <><SectionHeading label="YOUR LITTLE SANCTUARY">Hoa vẫn ở đây,<br/>đợi bạn một chút.</SectionHeading>
-              {save.legacyBouquet.complete && !v2BouquetActive && <p className="migration-notice" role="note">{legacyFlowersMigrationNotice}</p>}
-              <div className="daily-note"><Icon name={save.careDate === day ? 'heart' : ['water', 'sun', 'scissors'][new Date().getDate() % 3]} size={27}/>
-                <div><strong>{save.careDate === day ? 'Hôm nay hoa đã được chăm rồi.' : ['Hoa đang mong một chút nước mát.', 'Góc hoa đang đợi chút nắng ấm.', 'Vài chiếc lá đang đợi được chăm.'][new Date().getDate() % 3]}</strong>
-                  <p>{save.careDate === day ? 'Cảm ơn bạn đã dành chút dịu dàng cho góc nhỏ này.' : 'Mình ghé thăm hoa, rồi hỏi han chính mình một chút nhé.'}</p>
-                </div>
-              </div>
-              <Btn primary className="wide" icon="water" onClick={openCare}>Chăm hoa hôm nay</Btn>
-              <div className="home-menu">
-                {v2BouquetActive && <Btn icon="flower" onClick={() => {setNewFlowers([]); go('arrange');}}>Sắp xếp lại hoa</Btn>}
-                <Btn icon="brush" onClick={() => {setEditTab('vase'); go('custom');}}>Trang trí góc hoa</Btn>
-                <Btn icon="letter" onClick={() => go('letter')}>Đọc lại lá thư</Btn>
-                <Btn icon="flower" onClick={save.questionnaire.status === 'in_progress' ? continueQuestionnaire : startNewBouquet}>{save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Tạo bó hoa mới'}</Btn>
-              </div>
-            </>}
-            {screen === 'care' && <DailyCareScreen care={care} careAnswer={careAnswer} go={go}/>}
-          </section>
-        </div>}
+          </div>
+        </section>
+        <section className="interaction-panel">
+          <h1 className={screen === 'reflect' ? 'game-sr-only' : 'panel-title'} ref={heading} tabIndex={-1}>{titles[screen]}</h1>
+          {screen === 'reflect' && currentQuestion && <QuestionnaireScreen
+            step={step}
+            question={currentQuestion}
+            questionCount={questions.length}
+            groupTitle={groupById.get(currentQuestion.narrativeGroup).title}
+            selectedValue={selectedValue}
+            answers={answerVector}
+            levels={levels}
+            referencePeriodLabel={responseScale.displayInstruction}
+            selectedFlower={previewFlowers?.[step]}
+            busy={compositionBusy}
+            error={compositionError}
+            onSelect={selectAnswer}
+            onNext={nextQuestion}
+            onPrevious={() => changeQuestion(step - 1)}
+          />}
+          {screen === 'arrange' && <><SectionHeading label="TEN FEELINGS, ONE BOUQUET">Mười bông hoa đã ở đây.</SectionHeading>
+            <p>Kéo hoa hoặc chọn hoa rồi dùng phím mũi tên để sắp xếp.</p>
+            {newFlowers.length > 0 && <div className="unlock-card" role="status">
+              <FlowerIcon flowerId={newFlowers[0]} name={flowerById(newFlowers[0]).vietnameseName}/>
+              <span>{newFlowers.length} mẫu hoa mới đã vào sổ hoa.</span>
+            </div>}
+            {displayedV2Flowers[selected] && <div className="selected-flower">
+              <FlowerDetails flower={flowerById(displayedV2Flowers[selected])}/>
+            </div>}
+            <div className="arrange-pad" aria-label="Di chuyển bông hoa đã chọn">
+              <button onClick={() => nudge(0, -3)} aria-label="Nâng hoa lên">↑</button>
+              <div><button onClick={() => nudge(-3, 0)} aria-label="Dịch hoa sang trái">←</button><span><Icon name="flower"/></span><button onClick={() => nudge(3, 0)} aria-label="Dịch hoa sang phải">→</button></div>
+              <button onClick={() => nudge(0, 3)} aria-label="Hạ hoa xuống">↓</button>
+            </div>
+            <button className="text-button" onClick={() => {
+              const positions = defaultArrangement(displayedV2Flowers, save.activeBouquet.bouquetKey);
+              update({positions, activeBouquet: {...save.activeBouquet, positions, arrangementVersion: ARRANGEMENT_VERSION}});
+              setSelected(0);
+              sound();
+            }}>Đặt lại bố cục</button>
+            <Btn primary className="wide" icon="arrow" onClick={arrangeDone}>{save.hasVase ? 'Bó hoa xong rồi · Nhận thư' : 'Chọn một chiếc bình'}</Btn>
+            {save.hasVase && <Btn className="wide" icon="brush" onClick={openDecoration}>Trang trí góc hoa</Btn>}
+          </>}
+          {screen === 'custom' && <><SectionHeading label="MAKE YOURSELF AT HOME">{editTab === 'vase' ? 'Một ngôi nhà cho hoa.' : editTab === 'curtains' ? 'Rèm cửa' : 'Thêm chút riêng mình.'}</SectionHeading>
+            <div className="custom-tabs">
+              <button aria-pressed={editTab === 'vase'} className={editTab === 'vase' ? 'active' : ''} onClick={() => {setEditTab('vase'); sound();}}><Icon name="flower"/> Chiếc bình</button>
+              <button aria-pressed={editTab === 'curtains'} className={editTab === 'curtains' ? 'active' : ''} onClick={() => {setEditTab('curtains'); sound();}}><Icon name="brush"/> Rèm cửa</button>
+              <button aria-pressed={editTab === 'corner'} className={editTab === 'corner' ? 'active' : ''} onClick={() => {setEditTab('corner'); sound();}}><Icon name="home"/> Góc đặt hoa</button>
+            </div>
+            <div className="custom-scroller">{editTab === 'vase'
+              ? <><Choices save={save} customize={customize} label="Dáng bình" field="shape" items={shapeNames} type="vase"/><Choices save={save} customize={customize} label="Màu bình" field="color" items={vaseColors} type="color"/><Choices save={save} customize={customize} label="Trang trí bình" field="decor" items={decorNames}/></>
+              : editTab === 'curtains'
+                ? <><Choices save={save} customize={customize} label="Kiểu rèm" field="curtainStyle" items={curtainStyles}/><Choices save={save} customize={customize} label="Màu rèm" field="curtainColor" items={curtainColors} type="named-color"/><Choices save={save} customize={customize} label="Họa tiết rèm" field="curtainPattern" items={curtainPatterns} type="pattern"/></>
+                : <><Choices save={save} customize={customize} label="Họa tiết tường" field="pattern" items={patternNames} type="pattern"/><Choices save={save} customize={customize} label="Màu tường" field="wall" items={wallColors} type="color"/><Choices save={save} customize={customize} label="Khung cửa sổ" field="window" items={windowNames} type="window"/><Choices save={save} customize={customize} label="Một món đồ nhỏ" field="item" items={itemNames} type="item"/></>}
+            </div>
+            <Btn primary className="wide" icon={editTab === 'vase' ? 'arrow' : firstBouquetSetup ? 'letter' : 'heart'} onClick={editTab === 'vase' ? () => {setEditTab('corner'); sound();} : finishCustom}>
+              {editTab === 'vase' ? 'Tiếp theo · Góc đặt hoa' : firstBouquetSetup ? 'Góc nhỏ xong rồi · Nhận thư' : 'Lưu góc hoa'}
+            </Btn>
+          </>}
+          {screen === 'letter' && <LetterExperience network={letterNetwork} load={legacyLetter.load}
+            play={sound} onRead={() => { if (!save.complete || !save.hasVase) update({complete: true, hasVase: true}); }}
+            onDone={() => go('home')}/>}
+          {screen === 'home' && <><SectionHeading label="YOUR LITTLE SANCTUARY">Hoa vẫn ở đây,<br/>đợi bạn một chút.</SectionHeading>
+            {save.legacyBouquet.complete && !v2BouquetActive && <p className="migration-notice" role="note">{legacyFlowersMigrationNotice}</p>}
+            <div className="daily-note">
+              <Icon name={caredToday ? 'heart' : 'water'} size={27}/>
+              <strong>Chăm hoa hôm nay · {care.filter(answer => answer !== null).length}/{care.length}</strong>
+            </div>
+            <div className="bouquet-actions">
+              <button className="pixel-raised palette-yellow" onClick={() => {
+                setNewFlowers([]);
+                if (v2BouquetActive) go('arrange');
+                else openDecoration();
+              }}><TitleIcon name="arrange" shaded/> Sắp xếp và trang trí</button>
+              <button className="pixel-raised palette-yellow" onClick={() => go('letter')}><TitleIcon name="envelope" shaded/> Đọc lại lá thư</button>
+              <button className="pixel-raised palette-pink bouquet-action-wide" onClick={openCare}><TitleIcon name="watering" shaded/> Chăm hoa</button>
+              <button className="pixel-raised palette-green bouquet-action-wide" onClick={save.questionnaire.status === 'in_progress' ? continueQuestionnaire : startNewBouquet}>
+                <TitleIcon name="bouquet" shaded/> {save.questionnaire.status === 'in_progress' ? 'Tiếp tục câu hỏi' : 'Tạo bó hoa mới'}
+              </button>
+            </div>
+          </>}
+          {screen === 'care' && <DailyCareScreen care={care} careAnswer={careAnswer} go={go}/>}
+        </section>
+      </div>
     </main>
     {burst && <div className="click-burst" key={burst.id} style={{left: burst.x, top: burst.y}} aria-hidden="true">
       {Array.from({length: 7}, (_, index) => <i key={index} style={{

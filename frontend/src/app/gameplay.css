@@ -1,40 +1,41 @@
 .title-screen.gameplay-screen {
   --game-back: #f2e4d7;
   --game-paper: #fff8eb;
-  --game-raised: #fffdf5;
-  --game-edge: #b1878d;
-  --game-shadow: #d6b8ae;
+  --game-raised: #faeddf;
+  --game-card: #fffdf5;
+  --game-input: #fffcf7;
+  --game-dialog: #fff3e9;
+  --game-journal: #fff9ef;
+  --game-journal-header: #fbe3ed;
+  --game-edge: #a88088;
+  --game-shadow: #d6b7ad;
   --game-ink: #493647;
   --game-muted: #695468;
   --game-accent: #a64e60;
+  --game-primary: #a64e60;
+  --game-primary-hover: #934059;
   --game-selected: #f6dce4;
   background: var(--game-back);
   color: var(--game-ink);
   font-family: system-ui, sans-serif;
 }
 .title-screen.gameplay-screen[data-theme="night"] {
-  --game-back: #242238;
-  --game-paper: #38314b;
-  --game-raised: #463b58;
-  --game-edge: #89749a;
-  --game-shadow: #211a30;
-  --game-ink: #fff0e4;
-  --game-muted: #e2cde5;
-  --game-accent: #a64e67;
-  --game-selected: #5c4566;
-  --room-frame: #8a719b;
-  --room-frame-light: #bda2be;
-  --room-rod: #ac8ba8;
-  --room-curtain-shadow: #54436f;
-  --room-ceiling: #827091;
-  --room-ceiling-light: #ac91aa;
-  --room-floor: #8e7883;
-  --room-floor-lines: #65566a;
-  --room-skirting: #6a5579;
-  --room-table: #af8d91;
-  --room-table-light: #e4bda9;
-  --room-table-shadow: #755f78;
-  --room-table-legs: #927177;
+  --game-back: #1d2338;
+  --game-paper: #343a55;
+  --game-raised: #414967;
+  --game-card: #3c4560;
+  --game-input: #262d45;
+  --game-dialog: #4b4665;
+  --game-journal: #343a55;
+  --game-journal-header: #3c3856;
+  --game-edge: #7885a6;
+  --game-shadow: #13192b;
+  --game-ink: #fff3e1;
+  --game-muted: #d8dcef;
+  --game-accent: #eda7c7;
+  --game-primary: #8f4d72;
+  --game-primary-hover: #7d3f62;
+  --game-selected: #535d86;
 }
 .gameplay-screen .title-nav { font-family: "Courier New", monospace; }
 .gameplay-screen .title-settings-actions {
@@ -77,9 +78,9 @@
   width: 100%;
   min-height: 0;
   max-height: none;
-  border: 3px solid var(--game-edge);
-  background: var(--game-paper);
-  box-shadow: 4px 4px var(--game-shadow);
+  border: 3px solid #b1878d;
+  background: #fff8eb;
+  box-shadow: 4px 4px #a585953f;
 }
 .gameplay-screen .gameplay-main .room-panel::after { display: none; }
 .gameplay-screen .gameplay-main .interaction-panel {
@@ -194,7 +195,7 @@
 .gameplay-screen .interaction-panel .reference-period { margin: 0 0 6px; font-size: 15px; color: var(--game-muted); }
 .gameplay-screen .reflection-question {
   min-height: 0; margin: 0 0 16px;
-  font: 800 clamp(22px, 1.8vw, 26px)/1.45 system-ui, sans-serif;
+  font: 800 clamp(22px, 1.8vw, 26px)/1.45 var(--game-pixel-font);
   letter-spacing: -.01em; color: var(--game-ink);
 }
 .gameplay-screen .answer-choices { gap: 8px; }
@@ -205,7 +206,7 @@
   justify-content: space-between;
   min-height: 47px;
   padding: 10px 12px;
-  font: 600 clamp(16px, 1.2vw, 18px)/1.35 system-ui, sans-serif;
+  font: 600 clamp(16px, 1.2vw, 18px)/1.35 var(--game-pixel-font);
   color: var(--game-ink);
   background: var(--game-raised);
   border: 2px solid var(--game-edge);
@@ -239,11 +240,11 @@
 }
 .gameplay-screen .pixel-button.primary {
   color: #fff8ee;
-  background: var(--game-accent);
+  background: var(--game-primary);
   border-color: #774054;
   box-shadow: 0 3px var(--game-shadow), inset 0 2px #e6a4ab;
 }
-.gameplay-screen .pixel-button.primary:hover:not(:disabled) { background: #934059; }
+.gameplay-screen .pixel-button.primary:hover:not(:disabled) { background: var(--game-primary-hover); }
 .gameplay-screen .pixel-button:hover:not(:disabled), .gameplay-screen .custom-tabs button:hover,
 .gameplay-screen .choice-tile:hover, .gameplay-screen .book-filters button:hover { transform: translateY(-2px); }
 .gameplay-screen .pixel-button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
@@ -267,28 +268,22 @@
 .gameplay-screen .journal-layout { padding: 0; }
 .gameplay-screen :is(.journal-card,.flower-detail,.selected-flower,.flower-reveal,.daily-note,.care-card,
   .migration-notice,.legacy-journal,.unlock-card,.questionnaire-error,.letter-retry) {
-  background: var(--game-raised); color: var(--game-ink); border-color: var(--game-edge);
+  background: var(--game-card); color: var(--game-ink); border-color: var(--game-edge);
 }
 .gameplay-screen :is(.option-caption,.text-button,.journal-card strong,.journal-card small,.journal-card .unlocked-label,
   .section-heading h2,.flower-information h3,.flower-information small,.daily-note strong,.care-card h3,.care-response,
   .flower-reveal strong,.flower-reveal p,.request-status) { color: var(--game-ink); }
-.gameplay-screen .flower-information a { color: var(--game-ink); }
 .gameplay-screen .journal-card strong { font-size: 14px; }
 .gameplay-screen .journal-card small { font-size: 12px; }
 .gameplay-screen .yes-no button { color: var(--game-ink); background: var(--game-paper); border-color: var(--game-edge); }
 .gameplay-screen .yes-no button.chosen { color: var(--game-ink); background: var(--game-selected); border-color: var(--game-accent); }
 .gameplay-screen .custom-tabs button svg, .gameplay-screen .collection-toolbar .pixel-button svg { flex-shrink: 0; }
 
-.gameplay-screen[data-theme="night"] .room-wall-color {
-  fill: color-mix(in srgb, var(--chosen-wall, #f5e0e5) 44%, #4e446b);
-}
 .title-screen .night-sky { opacity: 0; transition: opacity 520ms; }
 .title-screen[data-theme="night"] .night-sky { opacity: 1; }
 .title-screen .day-sky { transition: opacity 520ms; }
 .title-screen[data-theme="night"] .day-sky { opacity: 0; }
-.gameplay-screen .room-lamplight { pointer-events: none; }
-.gameplay-screen .room-window path,
-.gameplay-screen .room-wall-color { transition: fill 400ms, stroke 400ms; }
+.gameplay-screen .window-outdoors path { transition: fill 400ms, stroke 400ms; }
 .gameplay-screen .night-star { animation: title-twinkle 5.5s ease-in-out infinite; }
 .gameplay-screen .window-clouds { animation: window-clouds 20s linear infinite alternate; }
 .gameplay-screen .window-tree { animation: window-tree 6s ease-in-out infinite alternate; transform-origin: 56px 76px; }
@@ -367,14 +362,14 @@
 .gameplay-screen .invitation-paper .letter-content {
   max-height: none; overflow: visible; padding-right: 0;
   white-space: pre-wrap; overflow-wrap: anywhere;
-  font: 450 clamp(17px, 1.3vw, 20px)/1.8 system-ui, sans-serif;
+  font: 550 clamp(18px, 1.4vw, 20px)/1.7 var(--game-pixel-font);
   color: #482e41;
 }
 .gameplay-screen .invitation-paper .letter-content h2 {
-  margin: 0 0 12px; font: 750 26px/1.3 system-ui, sans-serif; color: #631f43;
+  margin: 0 0 12px; font: 700 26px/1.3 var(--game-pixel-font); color: inherit;
 }
 .gameplay-screen .invitation-paper .letter-content p { margin: 0 0 1em; line-height: inherit; animation: paper-appear 220ms ease both; animation-delay: calc(var(--paragraph-index) * 32ms); }
-.gameplay-screen .invitation-paper .letter-content p:last-child { margin-bottom: 0; color: #75405a; font-weight: 700; }
+.gameplay-screen .invitation-paper .letter-content p:last-child { margin-bottom: 0; font-weight: 700; }
 @keyframes paper-appear { from { opacity: .55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 840px) {

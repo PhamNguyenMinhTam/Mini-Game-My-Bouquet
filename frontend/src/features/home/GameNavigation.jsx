@@ -1,26 +1,11 @@
 import React, {useRef} from 'react';
 import {homeThemes} from '../../config/homeThemes.js';
 import {FlowerIcon, PixelTitle} from '../../graphics/pixel-art.jsx';
-const pixels = {
-  speaker: 'M2 6H5L10 2V16L5 12H2Z',
-  waves: 'M12 6H14V12H12ZM15 3H17V15H15Z',
-  mute: 'M12 6H14V8H15V6H17V8H16V10H17V12H15V10H14V12H12V10H13V8H12Z',
-  sun: 'M6 5H12V6H13V12H12V13H6V12H5V6H6ZM8 1H10V3H8ZM8 15H10V17H8ZM1 8H3V10H1ZM15 8H17V10H15ZM3 3H5V5H3ZM13 3H15V5H13ZM3 13H5V15H3ZM13 13H15V15H13Z',
-  moon: 'M6 2H12V4H9V6H7V10H9V12H13V10H16V13H14V15H11V16H6V15H4V13H2V6H4V4H6Z',
-  settings: 'M7 1H11V4H13V3H15V5H14V7H17V11H14V13H15V15H13V14H11V17H7V14H5V15H3V13H4V11H1V7H4V5H3V3H5V4H7ZM7 7V11H11V7Z',
-  arrow: 'M3 3H5V4H7V5H9V6H11V7H13V8H15V10H13V11H11V12H9V13H7V14H5V15H3Z',
-};
-
-export function TitleIcon({name, extra}) {
-  return <svg viewBox="0 0 18 18" aria-hidden="true" shapeRendering="crispEdges">
-    <path d={pixels[name]} fill="currentColor" fillRule="evenodd"/>
-    {extra && <path d={pixels[extra]} fill="currentColor"/>}
-  </svg>;
-}
+import {TitleIcon} from './TitleIcon.jsx';
 
 export default function GameNavigation({
   theme, soundEnabled, migrationNotice, headingRef, onSoundToggle,
-  onThemeToggle, onDeleteData, playTap, actions = [],
+  onThemeToggle, onDeleteData, playTap, actions = [], gameplay,
 }) {
   const LogoHeading = headingRef ? 'h1' : 'div';
   const settings = useRef(null);
@@ -35,23 +20,35 @@ export default function GameNavigation({
   }
 
   return <>
-    <header className="title-nav">
+    <header className={gameplay ? "title-nav game-navigation" : "title-nav"}>
       <LogoHeading className="title-logo" ref={headingRef} tabIndex={-1}>
         <span className="title-logo-flower" aria-hidden="true"><FlowerIcon id={10}/></span>
         <span className="title-wordmark"><PixelTitle/><span>A LITTLE KINDNESS GROWS HERE</span></span>
         <span className="title-logo-flower title-logo-flower-end" aria-hidden="true"><FlowerIcon id={1}/></span>
       </LogoHeading>
       <nav className="title-controls" aria-label="Điều khiển trò chơi">
-        <button type="button" className="title-control" onClick={onSoundToggle} aria-label={soundLabel} title={soundLabel} aria-pressed={soundEnabled}>
-          <TitleIcon name="speaker" extra={soundEnabled ? 'waves' : 'mute'}/>
-        </button>
-        <button type="button" className="title-control title-theme" aria-label={themeLabel} title={themeLabel} aria-pressed={night} onClick={onThemeToggle}>
-          <span className="title-theme-sun"><TitleIcon name="sun"/></span>
-          <span className="title-theme-moon"><TitleIcon name="moon"/></span>
-        </button>
-        <button type="button" className="title-control" onClick={openSettings} aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog">
-          <TitleIcon name="settings"/>
-        </button>
+        {gameplay ? <>
+          <button type="button" className="game-nav-button pixel-raised palette-journal" aria-haspopup="dialog"
+            aria-label="Sổ hoa" aria-describedby="nav-collection-count" onClick={gameplay.openJournal}>
+            <TitleIcon name="book" shaded/>
+            <span>Sổ hoa <small id="nav-collection-count">{gameplay.collectionCount}</small></span>
+          </button>
+          {gameplay.notifications}
+          <button type="button" className="game-nav-button pixel-raised palette-sound" onClick={onSoundToggle} aria-label={soundLabel} title={soundLabel} aria-pressed={soundEnabled}><TitleIcon name="speaker" extra={soundEnabled ? 'waves' : 'mute'} shaded/></button>
+          <button type="button" className="game-nav-button pixel-raised palette-settings" onClick={openSettings} aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog"><TitleIcon name="settings" shaded/></button>
+          <button type="button" className="game-nav-button pixel-raised palette-mode" aria-label={themeLabel} title={themeLabel} aria-pressed={night} onClick={onThemeToggle}><TitleIcon name={night ? 'moon' : 'sun'} shaded/></button>
+        </> : <>
+          <button type="button" className="title-control" onClick={onSoundToggle} aria-label={soundLabel} title={soundLabel} aria-pressed={soundEnabled}>
+            <TitleIcon name="speaker" extra={soundEnabled ? 'waves' : 'mute'}/>
+          </button>
+          <button type="button" className="title-control title-theme" aria-label={themeLabel} title={themeLabel} aria-pressed={night} onClick={onThemeToggle}>
+            <span className="title-theme-sun"><TitleIcon name="sun"/></span>
+            <span className="title-theme-moon"><TitleIcon name="moon"/></span>
+          </button>
+          <button type="button" className="title-control" onClick={openSettings} aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog">
+            <TitleIcon name="settings"/>
+          </button>
+        </>}
       </nav>
     </header>
     <dialog ref={settings} className="title-settings" aria-labelledby="title-settings-heading"

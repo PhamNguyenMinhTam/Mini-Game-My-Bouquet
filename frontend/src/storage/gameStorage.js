@@ -49,6 +49,7 @@ export function hasPersistableData(save) {
     save.flowerJournal.legacyUnlockedIds.length > 0 ||
     save.hasVase ||
     save.complete ||
+    save.notifications.items.length > 0 ||
     Boolean(save.careDate) ||
     !save.sound ||
     save.theme !== defaults.theme ||

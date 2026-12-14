@@ -68,17 +68,10 @@ export function Room({answers=[],flowerIndexes,custom,positions=arrangementDefau
  const move=(event)=>{if(drag.current===null)return;const box=ref.current.getBoundingClientRect();const scale=Math.min(box.width/320,box.height/210);const ox=box.left+(box.width-320*scale)/2,oy=box.top+(box.height-210*scale)/2;onMove?.(drag.current,{x:Math.max(112,Math.min(199,Math.round((event.clientX-ox)/scale))),y:Math.max(43,Math.min(102,Math.round((event.clientY-oy)/scale)))});};
  return <svg ref={ref} className={`room ${fx?'room-active':''}`} viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`} aria-label="Căn phòng hoa pixel pastel" role={editable ? 'group' : 'img'} shapeRendering="crispEdges" onPointerMove={move} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
  <defs><pattern id={`${uid}wall`} width="16" height="16" patternUnits="userSpaceOnUse">{custom.pattern===1?<path d="M7 7H9V9H7Z" fill="#d7b9cc"/>:custom.pattern===2?<path d="M0 0H3V16H0Z" fill="#fff7ef" opacity=".6"/>:custom.pattern===3?<path d="M0 0V16M0 0H16" stroke="#fff5ed" strokeWidth="2"/>:custom.pattern===4?<path d="M7 4H9V6H11V8H9V10H7V8H5V6H7Z" fill="#dec1d4"/>:null}</pattern></defs>
- <path d="M0 0H320V210H0Z" className="room-wall-color" fill={wallColors[custom.wall]}
-   style={{'--chosen-wall': wallColors[custom.wall]}}/><path d="M0 0H320V167H0Z" fill={`url(#${uid}wall)`}/>
+ <path d="M0 0H320V210H0Z" className="room-wall-color" fill={wallColors[custom.wall]}/><path d="M0 0H320V167H0Z" fill={`url(#${uid}wall)`}/>
  <path d="M0 0H320V5H0Z" fill="var(--room-ceiling, #d4b4ce)"/><path d="M0 5H320V7H0Z" fill="var(--room-ceiling-light, #fff1eb)"/>
  <RoomWindow shape={custom.window} curtainStyle={custom.curtainStyle} curtainColor={custom.curtainColor}
    curtainPattern={custom.curtainPattern}/>
- <g className="day-sky room-daylight" opacity=".4"><path d="M74 81L145 156H89L45 81Z" fill="#fff5ce"/></g>
- <g className="night-sky room-lamplight">
-   <path d="M251 129H257V124H270V129H277V140H251Z" fill="#e4b880" opacity=".28"/>
-   <path d="M262 133H266V136H270V143H258V136H262Z" fill="#f9cf8d"/>
-   <path d="M262 136H266V140H262Z" fill="#fff3c4"/>
- </g>
  <path d="M233 55H305V60H233Z" fill="#b99cac"/><path d="M237 60V67H241V60M296 60V67H300V60" stroke="#a68a9b" fill="none"/>
  <Plant x={249} y={21}/><path d="M267 36H275V54H267Z" fill="#efd1a7" stroke="#ac929e"/><path d="M277 31H284V54H277Z" fill="#bbcddd" stroke="#ac929e"/><path d="M287 38H294V54H287Z" fill="#d0b8dd" stroke="#ac929e"/>
  <path d="M279 5V12H271V21H278V28H270V36" stroke="#89a47c" strokeWidth="2" fill="none"/><path d="M272 12H266V7H272ZM278 18H284V13H278ZM272 28H267V24H272Z" fill="#b1c598"/>

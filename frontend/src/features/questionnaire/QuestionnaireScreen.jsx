@@ -31,7 +31,7 @@ export default function QuestionnaireScreen({
         </span>)}
     </div>
     <p className="reference-period">{referencePeriodLabel}</p>
-    <h2 className="reflection-question" key={question.id}>{question.text}</h2>
+    <h2 className="reflection-question" key={question.id}>{question.text.normalize('NFC')}</h2>
     <div className="answer-choices" role="radiogroup" aria-label={`Câu hỏi ${step + 1}, tần suất trong hai tuần gần đây`}>
       {levels.map(level => <label className={`answer-option ${selectedValue === level.value ? 'chosen' : ''}`} key={level.value}>
         <input
@@ -41,7 +41,7 @@ export default function QuestionnaireScreen({
           onChange={() => onSelect(question.id, level.value)}
           disabled={busy}
         />
-        <span>{level.label}</span>
+        <span>{level.label.normalize('NFC')}</span>
         <span className="answer-marker" aria-hidden="true">{selectedValue === level.value ? '✓' : ''}</span>
       </label>)}
     </div>

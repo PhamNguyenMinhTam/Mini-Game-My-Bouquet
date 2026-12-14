@@ -30,7 +30,7 @@ export default function LetterExperience({network, load, play, onRead, onDone}) 
   }
 
   if (phase === 'reading') {
-    const text = network.data.letter?.fullText ?? network.data.text;
+    const text = (network.data.letter?.fullText ?? network.data.text).normalize('NFC');
     const paragraphs = text.split(/\r?\n\s*\r?\n/);
     return <>
       <article className="letter-paper invitation-paper">

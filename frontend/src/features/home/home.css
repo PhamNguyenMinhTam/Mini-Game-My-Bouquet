@@ -21,11 +21,11 @@
 
 .title-screen[data-theme="night"] {
   --title-ink: #fff0d5;
-  --title-panel: #302b49;
-  --title-edge: #8877a2;
-  --title-shadow: #1e1c31;
-  --title-control: #524568;
-  --title-highlight: #b2a0ce;
+  --title-panel: #30364f;
+  --title-edge: #7885a6;
+  --title-shadow: #13192b;
+  --title-control: #414967;
+  --title-highlight: #9ba6c3;
   --title-bubble: #fff0d3;
   --title-bubble-ink: #533c62;
   --title-bubble-edge: #a585ae;
@@ -266,7 +266,7 @@
   padding: 0;
   border: 3px solid var(--title-edge);
   box-shadow: 5px 6px var(--title-shadow), inset 0 3px var(--title-highlight);
-  background: var(--title-panel);
+  background: var(--game-dialog, var(--title-panel));
   color: var(--title-ink);
 }
 

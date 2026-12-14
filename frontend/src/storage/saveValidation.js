@@ -1,3 +1,4 @@
+import {normalizeNotifications} from '../features/notifications/notifications.js';
 import {SAVE_VERSION, createDefaultSave, customizationSizes} from './saveSchema.js';
 import {arrangementDefaults, flowerIds as resolveFlowerIndexes} from '../features/bouquet/utils/arrangement.js';
 import {careQuestions} from '../features/daily-care/dailyCareData.js';
@@ -179,6 +180,7 @@ export function normalizeSave(raw) {
   if (raw.version !== SAVE_VERSION || !supportedKnowledgeBaseVersions.has(raw.knowledgeBaseVersion)) return base;
 
   const migrated = normalizeV3Save(raw, base);
+  migrated.notifications = normalizeNotifications(raw.notifications);
   for (const [field, size] of Object.entries(customizationSizes)) {
     if (Number.isInteger(raw.custom?.[field]) && raw.custom[field] >= 0 && raw.custom[field] < size) {
       migrated.custom[field] = raw.custom[field];

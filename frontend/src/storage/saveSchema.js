@@ -51,6 +51,7 @@ export function createDefaultSave() {
     positions: arrangementDefaults.map(position => ({...position})),
     hasVase: false,
     complete: false,
+    notifications: {items: []},
     careDate: '',
     care: Array(careQuestions.length).fill(null),
     sound: true,

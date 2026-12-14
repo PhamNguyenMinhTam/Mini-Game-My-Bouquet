@@ -1,7 +1,8 @@
 import React from 'react';
 import {homeThemes, sceneVariables} from '../../config/homeThemes.js';
 import Cottage from '../../graphics/scene/Cottage.jsx';
-import GameNavigation, {TitleIcon} from './GameNavigation.jsx';
+import GameNavigation from './GameNavigation.jsx';
+import {TitleIcon} from './TitleIcon.jsx';
 import './home.css';
 
 export default function HomeScreen({theme, canContinue, onStart, ...navigation}) {

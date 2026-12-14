@@ -1,0 +1,293 @@
+@font-face {
+  font-family: "Handjet";
+  src: url("/fonts/Handjet.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.gameplay-screen { --game-pixel-font: "Handjet", monospace; }
+.gameplay-screen .care-card h3 { font: 700 clamp(22px, 2vw, 26px)/1.4 var(--game-pixel-font); }
+.gameplay-screen .yes-no button { font: 600 17px/1.4 var(--game-pixel-font); }
+
+.palette-journal { --button-bg: #f2b5d0; --button-highlight: #ffe0ec; --button-shadow: #c780a2; --button-edge: #985575; --button-ink: #65354e; --button-icon-shadow: #b26f92; }
+.palette-bell { --button-bg: #f5d778; --button-highlight: #fff0b4; --button-shadow: #c49b42; --button-edge: #94682d; --button-ink: #79501e; --button-icon-shadow: #cc9c40; }
+.palette-sound { --button-bg: #fffdf5; --button-highlight: #fff; --button-shadow: #c9c0b5; --button-edge: #8b7c70; --button-ink: #49352e; --button-icon-shadow: #98796b; }
+.palette-settings { --button-bg: #c8c9ce; --button-highlight: #e7e8ed; --button-shadow: #999aa4; --button-edge: #666875; --button-ink: #454752; --button-icon-shadow: #858796; }
+.palette-mode { --button-bg: #ffdf91; --button-highlight: #fff5c5; --button-shadow: #c5a46f; --button-edge: #a67639; --button-ink: #745018; --button-icon-shadow: #cf9440; }
+[data-theme="night"] .palette-mode { --button-bg: #bfa8e4; --button-highlight: #ece0ff; --button-shadow: #9375b8; --button-edge: #654984; --button-ink: #55336d; --button-icon-shadow: #9573bc; }
+.palette-yellow { --button-icon-shadow: #a3844b; --button-bg: #f2db98; --button-highlight: #fff0bd; --button-shadow: #c3a565; --button-edge: #967b45; --button-ink: #594321; }
+.palette-pink { --button-icon-shadow: #b57395; --button-bg: #f2b9d0; --button-highlight: #ffe1eb; --button-shadow: #c987a5; --button-edge: #a66487; --button-ink: #61314d; }
+.palette-green { --button-icon-shadow: #7b9b68; --button-bg: #bbddb0; --button-highlight: #e1f2d5; --button-shadow: #82ad78; --button-edge: #64885b; --button-ink: #355230; }
+
+.palette-blue { --button-bg: #c5def5; --button-highlight: #e7f3ff; --button-shadow: #8eafd0; --button-edge: #567a9e; --button-ink: #294967; }
+.palette-lavender { --button-bg: #e0d3f4; --button-highlight: #f4eaff; --button-shadow: #b7a0d5; --button-edge: #796492; --button-ink: #4d3869; }
+.palette-peach { --button-bg: #f6d0b9; --button-highlight: #ffe9d7; --button-shadow: #d3a68c; --button-edge: #a2745d; --button-ink: #603d31; }
+
+.pixel-raised {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid var(--button-edge);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  box-shadow: inset 0 2px var(--button-highlight), inset 0 -2px var(--button-shadow), 0 4px var(--button-shadow);
+  transition: transform 120ms, box-shadow 120ms;
+}
+.pixel-raised:hover { transform: translateY(-2px); }
+.pixel-raised:active { transform: translateY(2px); box-shadow: inset 0 2px var(--button-highlight), 0 1px var(--button-shadow); }
+.pixel-raised:active svg { transform: scale(.92); }
+.pixel-raised svg { width: 24px; height: 24px; flex: none; }
+.game-nav-button { width: 48px; height: 48px; padding: 0; position: relative; }
+.game-nav-button.palette-journal { width: auto; padding-inline: 10px; white-space: nowrap; font: 750 14px/1.1 system-ui, sans-serif; }
+
+.game-nav-button.palette-journal svg { width: 26px; height: 26px; }
+.game-nav-button.palette-journal small { font-size: 11px; }
+
+.game-notification { position: relative; }
+.notification-count {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  min-width: 19px;
+  padding: 1px 3px;
+  border: 1px solid #542638;
+  background: #782d49;
+  color: #fff8ee;
+  font: 800 12px/1.2 system-ui, sans-serif;
+}
+.game-notification-panel, .flower-journal-dialog {
+  background: var(--game-dialog);
+  color: var(--game-ink);
+  border: 3px solid var(--game-edge);
+  box-shadow: 4px 4px var(--game-shadow);
+  font: 400 14px/1.5 system-ui, sans-serif;
+}
+.game-notification-panel {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 12px);
+  inset-inline-end: -72px;
+  width: min(350px, calc(100dvw - 30px));
+  max-height: min(65dvh, 470px);
+  padding: 12px;
+  overflow: auto;
+}
+.game-notification-panel header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.game-notification-panel h2, .flower-journal-dialog h2 { margin: 0; font: 700 25px/1.3 var(--game-pixel-font); }
+.game-notification-panel h3 { margin: 14px 0 5px; font-size: 14px; }
+.game-notification-panel ul, .flower-journal-dialog ul { list-style: none; padding: 0; margin: 0; }
+.game-notification-panel li + li { margin-top: 6px; }
+.game-notification-panel .notification-item { display: grid; width: 100%; text-align: left; gap: 3px; }
+.game-notification-panel .notification-item[data-unread="true"] { border-inline-start: 5px solid var(--game-accent); }
+.unread-label { font-size: 11px; }
+.game-notification-panel button {
+  font: inherit;
+  color: inherit;
+  background: var(--game-raised);
+  border: 2px solid var(--game-edge);
+  padding: 5px 8px;
+  min-height: 36px;
+}
+.game-notification-panel header button { min-width: 44px; min-height: 44px; font-size: 22px; }
+.overlay-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px; }
+.overlay-filters button[aria-pressed="true"] { background: var(--game-selected); border-color: var(--game-accent); }
+:where(.game-navigation, .flower-journal-dialog, .bouquet-actions) :is(button, input, select):focus-visible {
+  outline: 2px solid var(--game-ink);
+  outline-offset: 3px;
+}
+
+.flower-journal-dialog {
+  position: fixed;
+  width: min(980px, calc(100% - 24px));
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  background: var(--game-journal);
+  overflow: hidden;
+}
+body:has(.flower-journal-dialog[open]) { overflow: hidden; }
+.flower-journal-dialog::backdrop { background: #171b30ad; }
+.flower-journal-shell {
+  --journal-gutter: clamp(10px, 2.5vw, 22px);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(90dvh - 6px);
+}
+.journal-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px var(--journal-gutter);
+  background: var(--game-journal-header);
+  border-bottom: 2px solid var(--button-shadow);
+}
+.flower-journal-dialog .journal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 32px;
+  line-height: 1;
+}
+.journal-header h2 svg { width: 31px; height: 31px; color: var(--button-edge); }
+.journal-close { width: 44px; height: 44px; font-size: 24px; }
+.journal-progress { grid-column: 1 / -1; display: grid; gap: 4px; color: var(--game-ink); }
+.journal-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border: 1px solid var(--button-edge);
+  background: var(--game-input);
+  accent-color: var(--button-bg);
+}
+.journal-progress progress::-webkit-progress-bar { background: var(--game-input); }
+.journal-progress progress::-webkit-progress-value { background: var(--button-bg); }
+.journal-progress progress::-moz-progress-bar { background: var(--button-bg); }
+
+.journal-controls { display: grid; gap: 8px; padding: 10px var(--journal-gutter) 3px; }
+.journal-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-inline: 10px 2px;
+  border: 2px solid var(--game-edge);
+  background: var(--game-input);
+  color: var(--game-ink);
+}
+.journal-search:focus-within { border-color: var(--game-accent); }
+.journal-search svg { width: 18px; height: 18px; flex: none; }
+.journal-search input, .journal-search button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+}
+.journal-search input { flex: 1; min-width: 0; min-height: 42px; padding: 0; }
+.journal-search input::placeholder { color: var(--game-muted); }
+.journal-search input::-webkit-search-cancel-button { appearance: none; }
+.journal-search button { width: 44px; min-height: 42px; font-size: 22px; }
+.journal-filter-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.journal-filter-row .pixel-raised { min-height: 46px; min-width: 0; padding: 3px 4px; font: 700 19px/1 var(--game-pixel-font); }
+.journal-filter-row [aria-pressed="true"], .journal-filter-row [data-active="true"] {
+  outline: 2px solid var(--button-ink);
+  outline-offset: -5px;
+}
+.journal-select { flex-direction: column; gap: 1px; }
+.journal-select span { display: flex; align-items: center; gap: 4px; }
+.journal-select select {
+  background: transparent;
+  color: inherit;
+  font: 650 16px/1 var(--game-pixel-font);
+  border: 0;
+  width: auto;
+  max-width: 100%;
+  cursor: pointer;
+}
+.journal-select option { background: var(--button-bg); color: var(--button-ink); }
+.journal-swatch {
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+  background: linear-gradient(90deg, #e889a8 33%, #f4c361 33% 66%, #84afe1 66%);
+}
+.journal-result-count { margin: 3px 0 0; color: var(--game-muted); }
+.flower-journal-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 8px var(--journal-gutter) 16px; }
+.flower-journal-dialog .flower-journal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+}
+.flower-journal-dialog .flower-journal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 195px;
+  padding: 8px 5px;
+  border: 2px solid var(--game-edge);
+  background: var(--game-card);
+  color: var(--game-ink);
+  font: 550 18px/1.14 var(--game-pixel-font);
+  overflow-wrap: anywhere;
+  text-align: center;
+  transition: transform 120ms;
+}
+.flower-journal-card.unlocked { box-shadow: 0 3px var(--game-shadow); }
+.flower-journal-card.unlocked:hover { transform: translateY(-2px); }
+.flower-journal-card.unlocked:active { transform: translateY(1px); }
+.flower-journal-dialog div.flower-journal-card {
+  justify-content: center;
+  background: var(--game-raised);
+  border-style: dashed;
+  color: var(--game-muted);
+}
+.flower-journal-card strong { font-size: 20px; }
+.flower-journal-card small { color: var(--game-muted); font-size: 16px; margin: 3px 0; }
+.flower-journal-card p { margin: 2px 0 0; line-height: 1.18; }
+.flower-journal-card .flower-icon { height: 108px; width: 90px; max-width: 100%; margin-bottom: 5px; }
+.journal-silhouette { height: 108px; display: grid; place-items: center; position: relative; }
+.journal-silhouette svg { opacity: .28; }
+.journal-silhouette b { position: absolute; font: 700 30px var(--game-pixel-font); }
+.journal-detail > button {
+  padding: 6px 10px;
+  min-height: 44px;
+  border: 2px solid var(--game-edge);
+  background: var(--game-raised);
+  color: var(--game-ink);
+  font: inherit;
+}
+.journal-detail > div { display: flex; align-items: flex-start; gap: 16px; margin: 14px 0; }
+.journal-detail .flower-icon { width: clamp(70px, 16vw, 150px); height: auto; flex: none; }
+
+.bouquet-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+.bouquet-actions .pixel-raised { padding: 7px; min-height: 48px; font: 700 14px/1.2 system-ui, sans-serif; }
+.bouquet-action-wide { grid-column: 1 / -1; }
+.gameplay-screen .screen-home .daily-note { margin: 0 0 12px; }
+
+@media (min-width: 841px) {
+  .gameplay-screen .screen-home .play-layout { align-items: stretch; }
+  .gameplay-screen .screen-home .room-panel { display: contents; }
+  .screen-home .room { grid-area: 1 / 1; align-self: start; }
+  .screen-home .room-collection { grid-area: 2 / 1; }
+  .gameplay-screen .screen-home .interaction-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    contain: size;
+    overflow: auto;
+    grid-area: 1 / 2;
+    align-self: stretch;
+    padding: clamp(12px, 1.5vw, 24px);
+  }
+  .screen-home .bouquet-actions { flex: none; grid-auto-rows: minmax(48px, 1fr); min-height: clamp(164px, 46%, 235px); }
+}
+
+@media (max-width: 880px) {
+  .flower-journal-dialog .flower-journal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 660px) {
+  .flower-journal-dialog .flower-journal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-height: 500px) {
+  .flower-journal-shell { overflow: auto; }
+  .flower-journal-body { overflow: visible; }
+}
+@media (max-width: 580px) {
+  .game-navigation.title-nav { flex-direction: column; align-items: stretch; padding: 8px 10px 13px; }
+  .game-navigation .title-controls { justify-content: space-between; gap: 5px; }
+  .game-nav-button { width: 44px; height: 44px; }
+  .game-nav-button svg { width: 21px; height: 21px; }
+  .game-nav-button.palette-journal { padding-inline: 7px; gap: 4px; }
+  .game-nav-button.palette-journal small { display: block; }
+  .game-notification { position: static; }
+  .game-notification-panel { inset-inline-end: 10px; inset-block-start: 100%; }
+  .flower-journal-dialog .flower-journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-raised, .flower-journal-dialog .flower-journal-card { transition: none; }
+  .pixel-raised:is(:hover, :active), .pixel-raised:active svg, .flower-journal-dialog .flower-journal-card.unlocked:is(:hover, :active) { transform: none; }
+}
