@@ -1,5 +1,6 @@
 import React, {memo} from 'react';
 import {Blossom} from '../pixel-art.jsx';
+import {SkyLights, Stars} from './SkyDetails.jsx';
 const landscape = [-480, -320, -160, 0, 160, 320, 480, 640, 800];
 const stars = landscape.flatMap((origin, index) => [
   [origin + 48, -108 + index % 4 * 13, 1],
@@ -20,11 +21,7 @@ function Cottage() {
    {landscape.filter(x => x < 0 || x >= 320).map((x, i) =>
      <path key={x} transform={`translate(${x} ${i % 3 * 18 - 14})`} d="M31 34H49V27H67V31H81V38H93V44H31Z"/>)}
  </g>
- <g className="night-sky" fill="var(--scene-sparkle)" aria-hidden="true">
-   {stars.map(([x, y, size], index) => <path key={x} className="night-star"
-     style={{animationDelay: `${-(index % 9) * .53}s`}} transform={`translate(${x} ${y})`}
-     d={size === 3 ? 'M0-3H1V-1H3V1H1V3H0V1H-2V-1H0Z' : `M0 0h${size}v${size}H0Z`}/>)}
- </g>
+ <Stars points={stars}/>
  <g stroke="var(--scene-treeEdge)" strokeWidth="1.4">
    {landscape.filter(x => x < 0 || x >= 320).map((x, index) =>
      <g key={x} transform={`translate(${x} 0)`}>
@@ -42,12 +39,7 @@ function Cottage() {
      </g>)}
  </g>
  <g className="cottage-clouds" fill="var(--scene-cloud)" stroke="var(--scene-cloudEdge)"><path d="M24 36H31V29H45V33H54V40H61V47H24Z"/><path d="M245 52H252V43H267V47H276V55H283V61H245Z"/></g>
- <g className="day-sky"><path className="cottage-sun" d="M268 21H282V25H287V39H282V43H268V39H263V25H268Z" fill="var(--scene-sun)"/></g>
- <g className="night-sky">
-   <path d="M260 20H264V16H285V20H290V43H286V48H264V44H260Z" fill="var(--scene-sun)" opacity=".12"/>
-   <path d="M270 21H280V24H275V28H272V35H276V38H284V34H288V40H284V43H271V40H266V35H264V28H267V24H270Z"
-     fill="var(--scene-sun)"/>
- </g>
+ <SkyLights x={275} y={32}/>
  <g stroke="var(--scene-treeEdge)" strokeWidth="2"><path d="M45 138V70H55V56H81V64H95V137Z" fill="var(--scene-tree)"/><path d="M225 140V80H231V63H259V73H270V138Z" fill="var(--scene-treeLight)"/></g>
  <g fill="var(--scene-bush)"><path d="M0 120h18v-8h29v14h31v15H0ZM266 122h19v-12h35v34h-54Z"/></g>
  <path d="M61 107H260V157H61Z" fill="var(--scene-hedge)"/>

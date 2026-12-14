@@ -212,27 +212,34 @@ test('Default state is not persisted and deletion removes saved answers and lega
   assert.equal(deleteSavedData({removeItem: () => {throw new Error('blocked');}}), false);
 });
 
-test('Home theme round-trips through the existing save and defaults safely in older saves', () => {
+test('The shared theme and curtains round-trip through the save and migrate older preferences', () => {
   const save = createDefaultSave();
   save.questionnaire.status = 'in_progress';
   save.questionnaire.answers.Q01 = 0;
   save.custom.color = 2;
   save.sound = false;
-  save.homeTheme = 'night';
+  save.theme = 'night';
+  save.custom.curtainStyle = 5;
+  save.custom.curtainColor = 11;
+  save.custom.curtainPattern = 7;
   const entries = new Map();
   const storage = {
     setItem: (key, value) => entries.set(key, value),
     getItem: key => entries.get(key) ?? null,
   };
 
-  assert.equal(hasPersistableData({...createDefaultSave(), homeTheme: 'night'}), true);
+  assert.equal(hasPersistableData({...createDefaultSave(), theme: 'night'}), true);
   assert.equal(writeSave(save, storage), true);
   const restored = readSave(storage);
-  assert.equal(restored.homeTheme, 'night');
+  assert.equal(restored.theme, 'night');
   assert.equal(restored.questionnaire.answers.Q01, 0);
   assert.equal(restored.custom.color, 2);
   assert.equal(restored.sound, false);
-  assert.equal(normalizeSave({...save, homeTheme: 'automatic'}).homeTheme, 'day');
-  assert.equal(normalizeSave({...save, homeTheme: undefined}).homeTheme, 'day');
-  assert.equal(normalizeSave({version: 2, answers: [0, 1], sound: false}).homeTheme, 'day');
+  assert.deepEqual(restored.custom, save.custom);
+  assert.equal(normalizeSave({...save, theme: 'automatic'}).theme, 'day');
+  assert.equal(normalizeSave({...save, theme: undefined, homeTheme: 'night'}).theme, 'night');
+  assert.equal(normalizeSave({...save, theme: 'day', homeTheme: 'night'}).theme, 'day');
+  assert.equal(normalizeSave({version: 2, answers: [0, 1], sound: false}).theme, 'day');
+  const defaults = createDefaultSave().custom;
+  assert.deepEqual(normalizeSave({...save, custom: {curtainStyle: 6, curtainColor: -1, curtainPattern: '7'}}).custom, defaults);
 });

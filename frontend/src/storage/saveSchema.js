@@ -54,7 +54,7 @@ export function createDefaultSave() {
     careDate: '',
     care: Array(careQuestions.length).fill(null),
     sound: true,
-    homeTheme: defaultHomeTheme,
+    theme: defaultHomeTheme,
   };
 }
 

@@ -34,3 +34,6 @@ export const homeThemes = {
 export function normalizeHomeTheme(theme) {
   return theme === 'night' ? 'night' : defaultHomeTheme;
 }
+
+export const sceneVariables = Object.fromEntries(Object.entries(homeThemes).map(([mode, {palette}]) =>
+  [mode, Object.fromEntries(Object.entries(palette).map(([role, color]) => [`--scene-${role}`, color]))]));

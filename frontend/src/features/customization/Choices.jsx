@@ -2,18 +2,20 @@ import React from 'react';
 import {Icon, SideItem, VaseIcon} from '../../graphics/pixel-art.jsx';
 
 export default function Choices({save, customize, label, field, items, type = 'text'}) {
-  return <fieldset className="custom-group">
+  const swatches = type === 'color' || type === 'named-color';
+  return <fieldset className="custom-group" data-choice-field={field}>
     <legend>{label}</legend>
-    <div className={`choice-grid ${type === 'color' ? 'color-grid' : type === 'vase' ? 'vase-grid' : ''}`}>
+    <div className={`choice-grid ${swatches ? 'color-grid' : type === 'vase' ? 'vase-grid' : ''}`}>
       {items.map((item, index) => <button
         key={index}
         className={`choice-tile ${save.custom[field] === index ? 'chosen' : ''}`}
-        aria-label={type === 'color' ? `${label} ${index + 1}` : item}
+        aria-label={type === 'named-color' ? item[0] : type === 'color' ? `${label} ${index + 1}` : item}
         aria-pressed={save.custom[field] === index}
+        title={type === 'named-color' ? item[0] : undefined}
         onClick={() => customize(field, index)}
       >
-        {type === 'color'
-          ? <span className="swatch" style={{backgroundColor: item}}>{save.custom[field] === index ? '✓' : ''}</span>
+        {swatches
+          ? <span className="swatch" style={{backgroundColor: type === 'named-color' ? item[1] : item}}>{save.custom[field] === index ? '✓' : ''}</span>
           : type === 'vase'
             ? <><VaseIcon custom={{...save.custom, shape: index}}/><span>{item}</span></>
             : type === 'item'

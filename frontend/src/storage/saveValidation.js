@@ -169,7 +169,7 @@ export function normalizeSave(raw) {
       }
     }
     migrated.sound = raw.sound !== false;
-    migrated.homeTheme = normalizeHomeTheme(raw.homeTheme);
+    migrated.theme = normalizeHomeTheme(raw.theme ?? raw.homeTheme);
     migrated.careDate = typeof raw.careDate === 'string' ? raw.careDate : '';
     if (Array.isArray(raw.care) && raw.care.length === careQuestions.length) {
       migrated.care = raw.care.map(value => typeof value === 'boolean' ? value : null);
@@ -185,7 +185,7 @@ export function normalizeSave(raw) {
     }
   }
   migrated.sound = raw.sound !== false;
-  migrated.homeTheme = normalizeHomeTheme(raw.homeTheme);
+  migrated.theme = normalizeHomeTheme(raw.theme ?? raw.homeTheme);
   migrated.careDate = typeof raw.careDate === 'string' ? raw.careDate : '';
   if (Array.isArray(raw.care) && raw.care.length === careQuestions.length) {
     migrated.care = raw.care.map(value => typeof value === 'boolean' ? value : null);
